@@ -46,37 +46,47 @@ def load_token(kind):
         api.CredFree(result)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["builder", "dolphin"], default="builder", nargs="?")
-    parser.add_argument("--remove", action="store_true")
-    args = parser.parse_args()
-    api = windows_api()
-    name = TARGET.format(args.kind)
-    if args.remove:
-        if not api.CredDeleteW(name, 1, 0) and ct.get_last_error() != 1168:
-            raise RuntimeError("Windows could not remove the credential.")
-        print("Local credential removed.")
-        return
+def prompt_token(kind):
     if not sys.stdin.isatty():
         raise RuntimeError("Open the launcher directly from File Explorer or Windows Terminal.")
-    if args.kind == "builder":
-        print("CSUCI Server Builder application " + BUILDER_ID)
     with warnings.catch_warnings():
         warnings.simplefilter("error", GetPassWarning)
-        token = getpass(f"Paste the {args.kind} bot token (input hidden), then press Enter: ").strip()
+        token = getpass(f"Paste {kind.upper()} bot token (hidden), then press Enter: ").strip()
     if not TOKEN_PATTERN.fullmatch(token):
         raise RuntimeError("Input did not match the expected Discord bot token format.")
+    return token
+
+
+def save_token(kind, token):
+    if kind not in {"builder", "dolphin"} or not TOKEN_PATTERN.fullmatch(token):
+        raise RuntimeError("Cannot save a credential with an invalid name or token format.")
+    api = windows_api()
     buf = ct.create_string_buffer(token.encode("ascii"))
-    credential = Credential(type=1, target=name, size=len(token),
+    credential = Credential(type=1, target=TARGET.format(kind), size=len(token),
                             blob=ct.cast(buf, ct.POINTER(ct.c_ubyte)),
-                            persist=2, username=args.kind)
+                            persist=2, username=kind)
     try:
         if not api.CredWriteW(ct.byref(credential), 0):
             raise RuntimeError("Windows could not save the credential.")
     finally:
         ct.memset(buf, 0, len(buf))
     print("Saved in Windows Credential Manager for your Windows account.")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("kind", choices=["builder", "dolphin"], default="builder", nargs="?")
+    parser.add_argument("--remove", action="store_true")
+    args = parser.parse_args()
+    if args.remove:
+        api = windows_api()
+        if not api.CredDeleteW(TARGET.format(args.kind), 1, 0) and ct.get_last_error() != 1168:
+            raise RuntimeError("Windows could not remove the credential.")
+        print("Local credential removed.")
+        return
+    if args.kind == "builder":
+        print("CSUCI Server Builder application " + BUILDER_ID)
+    save_token(args.kind, prompt_token(args.kind))
 
 
 if __name__ == "__main__":

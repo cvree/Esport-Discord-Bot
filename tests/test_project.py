@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 from urllib.error import HTTPError
-from urllib.parse import urlsplit, unquote
+from urllib.parse import parse_qs, urlsplit, unquote
 
 from PIL import Image
 import discord
@@ -23,7 +23,8 @@ from src.lfg import ClubStore, cleaned, start_time
 from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, channel_map,
                        load_config, overwrites, read_json, save_json)
 from src.resources import resources
-from src.rest import Rest
+from src.rest import APIError, Rest
+from src.setup_dolphin import check_install, install_url
 
 
 class StructureTests(unittest.TestCase):
@@ -342,6 +343,32 @@ class LfgTests(unittest.TestCase):
             self.assertEqual(len(trivia.children[0].options), 3)
             await bot.close()
         asyncio.run(check())
+
+    def test_dolphin_setup_invite_and_token_checks(self):
+        application = "1189123456789012345"
+        link = urlsplit(install_url(application))
+        self.assertEqual((link.scheme, link.netloc, link.path),
+                         ("https", "discord.com", "/oauth2/authorize"))
+        params = {key: values[0] for key, values in parse_qs(link.query).items()}
+        self.assertEqual(params, {"client_id": application, "integration_type": "0",
+                                  "scope": "bot applications.commands", "permissions": "0",
+                                  "guild_id": GUILD, "disable_guild_select": "true"})
+        for invalid in (BUILDER, "not-an-id"):
+            with self.assertRaises(ValueError):
+                install_url(invalid)
+
+        rest = Mock()
+        rest.request.side_effect = [{"bot": True, "id": application}, {"id": GUILD}]
+        check_install(rest, application)
+        self.assertEqual([call.args for call in rest.request.call_args_list],
+                         [("GET", "/users/@me"), ("GET", f"/guilds/{GUILD}")])
+        rest.request.side_effect = [{"bot": True, "id": BUILDER}]
+        with self.assertRaisesRegex(RuntimeError, "different app"):
+            check_install(rest, application)
+        rest.request.side_effect = [{"bot": True, "id": application},
+                                    APIError("GET", f"/guilds/{GUILD}", 403)]
+        with self.assertRaisesRegex(RuntimeError, "complete Authorize"):
+            check_install(rest, application)
 
     def test_personal_game_choices_and_private_help(self):
         async def check():

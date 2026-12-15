@@ -25,10 +25,12 @@ The default run preserves the uploaded icon. If its slot is empty and the owner 
 
 ## DOLPHIN app and local hosting
 
-1. Create a separate app named **DOLPHIN** in the [Discord Developer Portal](https://discord.com/developers/applications). Disable Public Bot and leave all privileged intents off. Use Guild Install with `bot` and `applications.commands` and permission integer `0`. In the guild chooser select staging only. An officer may install a private app with an owner-scoped custom OAuth2 URL using the [official OAuth2 documentation](https://docs.discord.com/developers/topics/oauth2#bot-authorization-flow).
-2. Copy its Application ID from **General Information**, and create **.local/dolphin.json** with `{"application_id":"PASTE_APPLICATION_ID_HERE"}`. The ID is public metadata. Save its separate bot token using `SETUP_CREDENTIALS.bat dolphin`.
-3. Run the staging builder verification first. In Discord, allow DOLPHIN **View Channel**, **Send Messages**, **Embed Links**, and **Read Message History** in **#looking-for-group**, **#gaming-clips**, and **#bot-commands**. In **#suggestions** allow **View Channel**, **Send Messages**, and **Send Messages in Threads**. Verify **Attach Files** in **#bot-commands** if using mascot replies. Keep staff, team and membership channels hidden from the app.
-4. Run `RUN_DOLPHIN.bat --sync` once to register commands in staging, then double-click **RUN_DOLPHIN.bat** for subsequent launches. Keep the Windows session awake when you want the bot available. Stop with Ctrl+C. Recurring costs are zero services or subscriptions.
+1. Open the [Discord Developer Portal](https://discord.com/developers/applications), click **New Application**, enter **DOLPHIN**, and click **Create**.
+2. In **Installation**, check **Guild Install**, clear **User Install** if selected, set **Install Link** to **None**, and save. In **Bot**, turn **Public Bot** off and save. Leave privileged intents off.
+3. Double-click **CONNECT_DOLPHIN.bat**. In the portal, open **DOLPHIN > General Information** and copy **Application ID**. Paste it in the setup window at **Paste DOLPHIN Application ID here**, then press **Enter**.
+4. The setup file opens the Discord install page for **CSUCI Esport 2027**. Click **Continue**, then **Authorize**. Return to the setup window and press **Enter**. The setup link requests zero extra permissions. [Discord bot authorization](https://docs.discord.com/developers/topics/oauth2#bot-authorization-flow)
+5. The setup file opens the **DOLPHIN Bot** page. Under **Token**, click **Reset Token**, confirm, and click **Copy**. Paste into the setup window at **Paste DOLPHIN bot token (hidden)**, then press **Enter**. Windows Credential Manager stores the token. The launcher starts DOLPHIN and registers the commands.
+6. When the window says DOLPHIN is online, try **/help** in **#bot-commands**. Keep the window open while the bot is running. Use **RUN_DOLPHIN.bat** the next time you want to start it.
 
 Members pick games in **Channels & Roles**. DOLPHIN shows those games in private **/help** replies and lists them first in **/lfg** and **/duo**. Members can use **/randomgame** with **my_games** set to **True** to draw from their picks. Run the sync command again after updating the command options.
 

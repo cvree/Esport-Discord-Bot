@@ -151,8 +151,11 @@ class Dolphin(discord.Client):
             self.add_view(LobbyView(self, group), message_id=message)
         if self.sync:
             await self.tree.sync(guild=GUILD_OBJECT)
-            print("Registered the DOLPHIN slash commands in staging.")
+            print("DOLPHIN commands are ready in CSUCI Esport 2027.", flush=True)
         self.sweep.start()
+
+    async def on_ready(self):
+        print("DOLPHIN is online. Try /help in #bot-commands.", flush=True)
 
     async def mapped_channel(self, key):
         cid = self.channel_ids[key]
