@@ -30,6 +30,8 @@ The default run preserves the uploaded icon. If its slot is empty and the owner 
 3. Run the staging builder verification first. In Discord, allow DOLPHIN **View Channel**, **Send Messages**, **Embed Links**, and **Read Message History** in **#looking-for-group**, **#gaming-clips**, and **#bot-commands**. In **#suggestions** allow **View Channel**, **Send Messages**, and **Send Messages in Threads**. Verify **Attach Files** in **#bot-commands** if using mascot replies. Keep staff, team and membership channels hidden from the app.
 4. Run `RUN_DOLPHIN.bat --sync` once to register commands in staging, then double-click **RUN_DOLPHIN.bat** for subsequent launches. Keep the Windows session awake when you want the bot available. Stop with Ctrl+C. Recurring costs are zero services or subscriptions.
 
+Members pick games in **Channels & Roles**. DOLPHIN shows those games in private **/help** replies and lists them first in **/lfg** and **/duo**. Members can use **/randomgame** with **my_games** set to **True** to draw from their picks. Run the sync command again after updating the command options.
+
 Users can still use plain-text LFG, forums, native Events, polls, Discord reporting, CI Sync, and permanent voice rooms when DOLPHIN is offline.
 
 ## Files to operate

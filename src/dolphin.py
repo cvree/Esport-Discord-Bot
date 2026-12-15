@@ -228,13 +228,27 @@ class Dolphin(discord.Client):
                 logging.getLogger("dolphin").warning("Temporary voice action returned %s", error.status)
 
 
+def game_preferences(game_roles, role_ids, member):
+    held_roles = {role.id for role in getattr(member, "roles", ())}
+    return [name for name, role_key in game_roles.items()
+            if role_ids.get(role_key) in held_roles]
+
+
 def register(bot):
     cfg, links = bot.cfg, bot.cfg["links"]
     tree = bot.tree
-    names = [game["name"] for game in cfg["games"]]
     game_roles = {game["name"]: game["role"] for game in cfg["games"]}
-    game_choices = [app_commands.Choice(name=n, value=n) for n in names]
+    names = list(game_roles)
     pace_choices = [app_commands.Choice(name=n, value=n) for n in ("Casual", "Competitive")]
+
+    async def suggest_game(interaction: discord.Interaction, current: str):
+        if interaction.guild_id != int(GUILD):
+            return []
+        preferences = set(game_preferences(game_roles, bot.role_ids, interaction.user))
+        query = current.strip().casefold()
+        matches = [name for name in names if query in name.casefold()]
+        matches.sort(key=lambda name: name not in preferences)
+        return [app_commands.Choice(name=name, value=name) for name in matches[:25]]
 
     def command(name, description):
         return tree.command(name=name, description=description, guild=GUILD_OBJECT)
@@ -250,10 +264,15 @@ def register(bot):
         if delay:
             raise ValueError(f"Try again in {delay} seconds.")
 
-    @command("help", "List DOLPHIN commands.")
+    @command("help", "See your games, useful channels and DOLPHIN commands.")
     async def help_command(interaction: discord.Interaction):
-        await reply(interaction, "Commands", " ".join(f"`/{name}`" for name in COMMANDS) +
-                    "\nUse Discord Events, Channels & Roles and channel posts any time.")
+        name = discord.utils.escape_mentions(discord.utils.escape_markdown(interaction.user.display_name))
+        preferences = game_preferences(game_roles, bot.role_ids, interaction.user)
+        games = (f"**Your games** · {', '.join(preferences)}"
+                 if preferences else "Pick your games in **Channels & Roles**.")
+        await reply(interaction, f"Hi {name}!", games + "\n" +
+                    f"<#{bot.channel_ids['looking-for-group']}> · <#{bot.channel_ids['event-announcements']}>",
+                    fields=[{"name": "Commands", "value": " ".join(f"`/{name}`" for name in COMMANDS)}])
 
     @command("lounge", "Get official CSUCI Esports Lounge hours and directions.")
     async def lounge(interaction: discord.Interaction):
@@ -326,8 +345,14 @@ def register(bot):
         await interaction.followup.send("Clip shared.", ephemeral=True)
 
     @command("randomgame", "Pick a game at random.")
-    async def random_game(interaction: discord.Interaction):
-        await reply(interaction, "Game pick", random.choice(names[:-1]))
+    @app_commands.describe(my_games="Pick only from the games you chose in Channels & Roles")
+    async def random_game(interaction: discord.Interaction, my_games: bool = False):
+        pool = game_preferences(game_roles, bot.role_ids, interaction.user) if my_games else names
+        games = [name for name in pool if name != "Other Games"]
+        if not games:
+            await reply(interaction, "Pick your games", "Choose a game in **Channels & Roles** and try again.")
+            return
+        await reply(interaction, "Game pick", random.choice(games))
 
     @command("coinflip", "Flip a coin to settle a friendly choice.")
     async def coinflip(interaction: discord.Interaction):
@@ -352,6 +377,9 @@ def register(bot):
                     f"Talk in <#{bot.channel_ids['game-forum']}>. [Community Overwatch stats]({links['stats']}).")
 
     async def publish(interaction, game, mode, pace, rank, count, time, description, notify):
+        game = next((name for name in names if name.casefold() == game.strip().casefold()), None)
+        if game is None:
+            raise ValueError("Choose a game from the list.")
         delay = bot.store.cooldown((f"lfg:{interaction.user.id}", bot.settings["lfg_cooldown_seconds"]))
         if delay:
             raise ValueError(f"Try again in {delay} seconds.")
@@ -381,7 +409,8 @@ def register(bot):
         await interaction.followup.send(f"[Lobby posted]({post.jump_url}).{note}", ephemeral=True)
 
     @command("lfg", "Post a lobby other members can join or leave.")
-    @app_commands.choices(game=game_choices, pace=pace_choices)
+    @app_commands.autocomplete(game=suggest_game)
+    @app_commands.choices(pace=pace_choices)
     @app_commands.describe(time="Enter now or YYYY-MM-DDTHH:MM-08:00 with the applicable UTC offset")
     async def lfg(interaction: discord.Interaction, game: str, mode: str, pace: str,
                   count: app_commands.Range[int, 1, 9], time: str = "now", rank: str = "",
@@ -389,7 +418,8 @@ def register(bot):
         await publish(interaction, game, mode, pace, rank, count, time, description, notify)
 
     @command("duo", "Find one partner for a game.")
-    @app_commands.choices(game=game_choices, pace=pace_choices)
+    @app_commands.autocomplete(game=suggest_game)
+    @app_commands.choices(pace=pace_choices)
     async def duo(interaction: discord.Interaction, game: str, mode: str = "Duo",
                   pace: str = "Casual", time: str = "now", rank: str = "", description: str = ""):
         await publish(interaction, game, mode, pace, rank, 1, time, description, False)

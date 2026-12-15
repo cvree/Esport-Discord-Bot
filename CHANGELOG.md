@@ -1,5 +1,10 @@
 # Changelog
 
+## Member personalization
+
+- Use members’ Discord names in the Server Guide welcome and DOLPHIN’s private help reply.
+- Put members’ selected games first in the lobby game picker. Give members the option to draw a random game from their own picks.
+
 ## Initial staging implementation
 
 - Added declarative Discord architecture, protected credential entry, reviewed plan approval, resumable staging builder and verification.

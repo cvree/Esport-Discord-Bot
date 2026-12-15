@@ -7,8 +7,9 @@ import json
 from pathlib import Path
 import re
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, unquote
 
@@ -340,6 +341,44 @@ class LfgTests(unittest.TestCase):
             trivia = TriviaView(1, cfg["trivia"][0])
             self.assertEqual(len(trivia.children[0].options), 3)
             await bot.close()
+        asyncio.run(check())
+
+    def test_personal_game_choices_and_private_help(self):
+        async def check():
+            cfg = read_json(ROOT / "config/dolphin.json")
+            guild = discord.Object(id=int(GUILD))
+            channels = {"looking-for-group": 123, "event-announcements": 456}
+            with patch("src.dolphin.ClubStore", return_value=self.store):
+                bot = Dolphin(cfg, channels, {"game-fortnite": 77}, "123456789012345678")
+            send = AsyncMock()
+            member = SimpleNamespace(display_name="@everyone", roles=[SimpleNamespace(id=77)])
+            interaction = SimpleNamespace(user=member, guild_id=guild.id,
+                                          response=SimpleNamespace(send_message=send))
+            try:
+                for name in ("lfg", "duo"):
+                    command = bot.tree.get_command(name, guild=guild)
+                    parameter = next(p for p in command.parameters if p.name == "game")
+                    self.assertTrue(parameter.autocomplete)
+                    autocomplete = command._params["game"].autocomplete
+                    choices = await autocomplete(interaction, "")
+                    self.assertEqual(choices[0].value, "Fortnite")
+                    self.assertEqual(len(choices), len(bot.cfg["games"]))
+                    query = await autocomplete(interaction, "over")
+                    self.assertEqual([choice.value for choice in query], ["Overwatch"])
+                help_command = bot.tree.get_command("help", guild=guild)
+                await help_command.callback(interaction)
+                self.assertTrue(send.call_args.kwargs["ephemeral"])
+                welcome = send.call_args.kwargs["embed"]
+                self.assertIn("Fortnite", welcome.description)
+                self.assertNotIn("@everyone", welcome.title)
+                random_pick = bot.tree.get_command("randomgame", guild=guild)
+                await random_pick.callback(interaction, my_games=True)
+                self.assertEqual(send.call_args.kwargs["embed"].description, "Fortnite")
+                lfg = bot.tree.get_command("lfg", guild=guild)
+                with self.assertRaisesRegex(ValueError, "Choose a game"):
+                    await lfg.callback(interaction, game="unknown", mode="Duo", pace="Casual", count=1)
+            finally:
+                await bot.close()
         asyncio.run(check())
 
 
