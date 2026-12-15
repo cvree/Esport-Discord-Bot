@@ -5,7 +5,7 @@ from math import cos, pi, sin
 import sys
 from urllib.parse import urlsplit
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import qrcode
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -174,6 +174,30 @@ def qr_poster(cfg):
     save(code, "graphics/export", "campus-qr")
 
 
+def dolphin_app_icon():
+    size = (1024, 1024)
+    image = Image.new("RGBA", size, "#091725")
+    draw = ImageDraw.Draw(image)
+    draw.ellipse((76, 76, 948, 948), fill="#102D43", outline="#235475", width=5)
+    draw.ellipse((131, 131, 893, 893), fill="#154460")
+    draw.arc((112, 112, 912, 912), 192, 281, fill=AQUA, width=12)
+    draw.arc((112, 112, 912, 912), 26, 107, fill="#2688C1", width=7)
+    draw.arc((160, 160, 864, 864), 63, 144, fill="#287799", width=5)
+    for x, y, r in ((264, 275, 16), (761, 733, 21), (721, 783, 8)):
+        draw.ellipse((x-r, y-r, x+r, y+r), outline=AQUA, width=5)
+
+    character = mascot("welcome", 860)
+    character = character.crop(character.getbbox())
+    sticker = Image.new("RGBA", size)
+    sticker.alpha_composite(character, ((size[0] - character.width) // 2,
+                                        (size[1] - character.height) // 2))
+    outline = Image.new("RGBA", size, PAPER)
+    outline.putalpha(sticker.getchannel("A").filter(ImageFilter.MaxFilter(21)))
+    image.alpha_composite(outline)
+    image.alpha_composite(sticker)
+    save(image.convert("RGB"), "graphics/export", "dolphin-app-icon")
+
+
 def main():
     spec = read_json(ROOT / "config/graphics.json")
     cfg = load_config()
@@ -184,6 +208,7 @@ def main():
     for emotion in spec["stickers"]:
         save(mascot(emotion,320), "stickers", "dolphin_" + emotion)
     qr_poster(cfg)
+    dolphin_app_icon()
     samples = Image.open(ROOT / LOGO).convert("RGB").quantize(colors=8).getpalette()
     print("Logo palette sample:", ", ".join("#"+"".join(f"{v:02X}" for v in samples[i:i+3])
                                             for i in range(0,24,3)))

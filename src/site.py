@@ -99,7 +99,9 @@ def dashboard(cfg):
 <section id="art"><h2>Graphics gallery</h2><ul class="clean palette">{palette}</ul>
 <div class="gallery">{cards}
 <figure>{link("../graphics/export/spring-2027-qr.png","Spring 2027 recruitment poster","download")}
-<img loading="lazy" width="1080" height="1350" alt="Spring recruitment poster with a QR code to campus esports resources" src="../graphics/export/spring-2027-qr.png"></figure></div>
+<img loading="lazy" width="1080" height="1350" alt="Spring recruitment poster with a QR code to campus esports resources" src="../graphics/export/spring-2027-qr.png"></figure>
+<figure>{link("../graphics/export/dolphin-app-icon.png","DOLPHIN app icon","download")}
+<img loading="lazy" width="1024" height="1024" alt="Smiling blue dolphin on a navy background" src="../graphics/export/dolphin-app-icon.png"></figure></div>
 <h3>Mascot expressions</h3><div class="mascots">{emoji}</div></section>
 <section id="apps"><h2>Free integrations</h2>{apps}</section>
 <section id="ready"><h2>Readiness</h2><div class="tiles">

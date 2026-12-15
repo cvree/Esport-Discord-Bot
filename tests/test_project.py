@@ -442,6 +442,9 @@ class ArtifactTests(unittest.TestCase):
                     self.assertEqual(art.getchannel("A").getextrema(), (0,255))
         with Image.open(ROOT / "graphics/export/spring-2027-qr.png") as poster:
             self.assertEqual(poster.size, (1080,1350))
+        with Image.open(ROOT / "graphics/export/dolphin-app-icon.png") as icon:
+            self.assertEqual(icon.size, (1024, 1024))
+            self.assertEqual(icon.format, "PNG")
 
     def test_dashboard_local_links_and_responsive_contract(self):
         for folder in ("preview", "link-hub"):
