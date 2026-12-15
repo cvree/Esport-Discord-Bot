@@ -1,0 +1,111 @@
+"""Minimal Discord v10 REST transport for the staging builder."""
+
+import json
+import os
+from threading import Lock
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+import uuid
+
+from src.model import API
+
+
+class APIError(RuntimeError):
+    def __init__(self, method, route, status, code=None, fields=()):
+        self.status = status
+        self.code = code
+        fields_text = f"; check fields {', '.join(fields)}" if fields else ""
+        super().__init__(f"Discord {method} {route} returned HTTP {status} (code {code}){fields_text}.")
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def multipart(body, asset, attachment_id="0"):
+    boundary = uuid.uuid4().hex
+    content = json.dumps(body, ensure_ascii=False).encode()
+    name = asset.name
+    payload = (
+        f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\n'
+        f'Content-Type: application/json\r\n\r\n'.encode()
+        + content + b"\r\n"
+        + (f'--{boundary}\r\nContent-Disposition: form-data; name="files[{attachment_id}]"; '
+           f'filename="{name}"\r\nContent-Type: image/png\r\n\r\n').encode()
+        + asset.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
+    )
+    return f"multipart/form-data; boundary={boundary}", payload
+
+
+def sticker_multipart(body, asset):
+    boundary = uuid.uuid4().hex
+    fields = b"".join(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode()
+        for key, value in body.items()
+    )
+    file_header = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; '
+                   f'filename="{asset.name}"\r\nContent-Type: image/png\r\n\r\n').encode()
+    return (f"multipart/form-data; boundary={boundary}",
+            fields + file_header + asset.read_bytes() + f"\r\n--{boundary}--\r\n".encode())
+
+
+class Rest:
+    def __init__(self, token, *, writable=False, opener=None, sleep=time.sleep):
+        self._authorization = "Bot " + token
+        self.writable = writable
+        self.opener = opener or build_opener(NoRedirect())
+        self.sleep = sleep
+        self._lock = Lock()
+
+    def request(self, method, route, body=None, *, file=None, sticker=False, nonce_safe=False):
+        if not route.startswith("/") or route.startswith("//") or ".." in route:
+            raise ValueError("Invalid Discord API route.")
+        if method != "GET" and not self.writable:
+            raise RuntimeError("Dry run attempted a write.")
+        # An ambiguous POST may have succeeded. A fresh snapshot is safer than blindly retrying it.
+        can_retry = method != "POST" or nonce_safe
+        headers = {"Authorization": self._authorization,
+                   "User-Agent": "DiscordBot (https://www.csuci.edu/, 1.0)"}
+        if method != "GET":
+            headers["X-Audit-Log-Reason"] = "CSUCI Esport 2027 approved staging build"
+        data = None
+        if body is not None:
+            if file:
+                content_type, data = (sticker_multipart if sticker else multipart)(body, file)
+            else:
+                content_type, data = "application/json", json.dumps(body).encode()
+            headers["Content-Type"] = content_type
+        request = Request(API + route, headers=headers, data=data, method=method)
+        with self._lock:
+            for attempt in range(5):
+                try:
+                    with self.opener.open(request, timeout=20) as response:
+                        raw = response.read()
+                        return json.loads(raw) if raw else None
+                except HTTPError as error:
+                    try:
+                        raw = json.loads(error.read())
+                    except (ValueError, OSError):
+                        raw = {}
+                    if not isinstance(raw, dict):
+                        raw = {}
+                    if error.code == 429 and attempt < 4:
+                        delay = float(raw.get("retry_after", error.headers.get("Retry-After", 1)))
+                        if not 0 <= delay <= 90:
+                            raise APIError(method, route, 429, raw.get("code")) from None
+                        self.sleep(max(delay, 0.1))
+                        continue
+                    if 500 <= error.code < 600 and can_retry and attempt < 4:
+                        self.sleep(2 ** attempt)
+                        continue
+                    fields = tuple(key for key in raw.get("errors", {}) if key.isidentifier())
+                    raise APIError(method, route, error.code, raw.get("code"), fields) from None
+                except (TimeoutError, URLError, ConnectionError, OSError):
+                    if can_retry and attempt < 4:
+                        self.sleep(2 ** attempt)
+                        continue
+                    raise RuntimeError(f"Discord connection failed for {method} {route}. "
+                                       "Make a new live preview before resuming.") from None
+        raise RuntimeError("Discord retry budget exhausted.")

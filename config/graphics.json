@@ -1,0 +1,32 @@
+{
+  "palette": {"Midnight Ocean":"#091725","Deep Pacific":"#163348","Dolphin Blue":"#175C89","Electric Blue":"#168EFF","Neon Aqua":"#4ECAFF","Seafoam White":"#E8F7FF","Sunshine":"#FFD65C","Sea Glass":"#8BE2D0"},
+  "cards": [
+    ["welcome","Welcome to\nCSUCI Esports","","welcome","light"],
+    ["join","Join the Club","Register through CI Sync.","joy","mint"],
+    ["rules","Server Rules","","determined","light"],
+    ["officers","Meet Your Officers","Fall 2026 – Spring 2027","grateful","yellow"],
+    ["teams","Competitive\nTeams","Overwatch · VALORANT · Marvel Rivals","determined","dark"],
+    ["lounge","Esports Lounge","Trinity Hall · CSU Channel Islands","curious","mint"],
+    ["events","Upcoming Events","See the campus calendar and Discord Events.","excited","light"],
+    ["game-nights","Game Nights","RSVP in Discord Events.","joy","yellow"],
+    ["resources","Community\nResources","Club, campus, and game links","curious","light"],
+    ["lfg","Looking for\nGroup","Post your game, time, and open slots.","excited","mint"],
+    ["creators","Broadcast & Media","Casting, streaming, and design","celebrate","light"],
+    ["socials","Links & Socials","ciesports.com · Instagram · Twitch · YouTube","welcome","yellow"],
+    ["suggestions","Suggestions","","curious","mint"],
+    ["recruitment","Join CSUCI\nEsports","Spring 2027","excited","light"],
+    ["lounge-hours","Lounge Hours","See the official campus schedule.","welcome","mint"],
+    ["lounge-closure","Lounge Closure","Check the announcement for details.","sad","yellow"],
+    ["tournaments","Tournaments","Format and sign-ups in Discord Events.","determined","dark"],
+    ["tryouts","Team Tryouts","See the announcement for dates and eligibility.","determined","dark"],
+    ["clip","Clip of the Week","Share a play you have permission to post.","surprise","light"],
+    ["dolphin-of-month","Dolphin of\nthe Month","","grateful","yellow"],
+    ["victory","Match Results","","celebrate","dark"],
+    ["watch-parties","Watch Party","","surprise","mint"],
+    ["study","Study and Chill","","tired","light"],
+    ["partnerships","Club Partnerships","","grateful","mint"],
+    ["migration","New Discord","Invitation in the migration announcement.","welcome","yellow"]
+  ],
+  "emotions": ["excited","joy","celebrate","determined","confused","sad","embarrassed","tired","curious","grateful","surprise","welcome"],
+  "stickers": ["welcome","celebrate","determined","confused","grateful"]
+}

@@ -1,0 +1,159 @@
+"""Canonical server model, shared by the builder, bot, preview and tests."""
+
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+GUILD = "1582189447003246694"
+BUILDER = "1582190403208216689"
+API = "https://discord.com/api/v10"
+LOGO = "csuci-esports-logo.jpg"
+
+P = {name: 1 << bit for name, bit in {
+    "invite": 0, "admin": 3, "channels": 4, "guild": 5, "react": 6, "audit": 7,
+    "view": 10, "send": 11, "manage_messages": 13, "embed": 14, "attach": 15,
+    "history": 16, "mass_mention": 17, "connect": 20, "speak": 21,
+    "move": 24, "roles": 28, "webhooks": 29, "commands": 31, "events": 33,
+    "threads_manage": 34, "threads_create": 35, "threads_private": 36,
+    "threads_send": 38, "activities": 39, "timeout": 40, "create_events": 44, "polls": 49,
+}.items()}
+
+
+def bits(*names):
+    return sum(P[name] for name in set(names))
+
+
+EVERYONE = bits("view", "send", "react", "embed", "attach", "history", "connect",
+                "speak", "commands", "threads_send")
+ROLE_BITS = {
+    "moderator": bits("manage_messages", "threads_manage", "timeout", "audit"),
+    "event-coordinator": bits("create_events", "events"),
+}
+POST = bits("send", "threads_send", "threads_create", "threads_private", "polls", "react")
+EXEC = {"president", "vice-president", "treasurer", "secretary", "club-advisor"}
+PUBLISHERS = EXEC | {"officer", "moderator", "event-coordinator",
+                    "esports-lounge-director", "social-media-marketing-lead"}
+PRIVATE = {
+    "officer": EXEC | {"officer", "moderator", "esports-lounge-director"},
+    "executive": EXEC,
+    "event": EXEC | {"officer", "event-coordinator", "esports-lounge-director"},
+    "media": EXEC | {"officer", "social-media-marketing-lead", "content-manager",
+                      "graphic-designer", "broadcast-team"},
+    "competitive": EXEC | {"officer", "team-captain"},
+    "moderation": EXEC | {"moderator"},
+}
+for _team in ("overwatch-team", "valorant-team", "marvel-rivals-team"):
+    PRIVATE[_team] = EXEC | {"moderator", _team}
+
+SELF = {"identity", "game", "notification", "pronoun"}
+ALLOWED_MENTIONS = {"parse": [], "replied_user": False}
+SNOWFLAKE = re.compile(r"\d{17,20}")
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_pairs)
+
+
+def unique_pairs(pairs):
+    found = {}
+    for key, value in pairs:
+        if key in found:
+            raise ValueError(f"Repeated JSON field: {key}")
+        found[key] = value
+    return found
+
+
+def save_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def digest(data):
+    return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode()).hexdigest()
+
+
+def channel_map(cfg):
+    return {ch["key"]: ch for category in cfg["categories"] for ch in category["channels"]}
+
+
+def check_unique(items, field):
+    values = [item[field] for item in items]
+    if len(values) != len(set(values)):
+        raise ValueError(f"Repeated configuration value for {field}.")
+
+
+def load_config(path=ROOT / "config/server.json"):
+    cfg = read_json(path)
+    if cfg["guild_id"] != GUILD or cfg["builder_id"] != BUILDER:
+        raise ValueError("Target and builder IDs must match the staging safety lock.")
+    roles = {r["key"]: r for r in cfg["roles"]}
+    cats = cfg["categories"]
+    channels = channel_map(cfg)
+    for sequence in (cfg["roles"], cats, [c for cat in cats for c in cat["channels"]]):
+        for field in ("name", "key"):
+            check_unique(sequence, field)
+    if len(roles) > 249 or len(channels) + len(cats) > 500:
+        raise ValueError("Discord role or channel limit exceeded.")
+    logo_hash = hashlib.sha256((ROOT / LOGO).read_bytes()).hexdigest()
+    if cfg["icon_sha256"] != logo_hash:
+        raise ValueError("The supplied server icon differs from the recorded original.")
+    for cat in cats:
+        if len(cat["channels"]) > 50:
+            raise ValueError("Category contains too many channels.")
+        for ch in cat["channels"]:
+            if ch["type"] not in (0, 2, 5, 15) or len(ch.get("topic", "")) > 1024:
+                raise ValueError(f"Invalid type or topic for {ch['key']}.")
+    for item in list(channels.values()) + cats:
+        if item["policy"] not in {"read", "talk", *PRIVATE}:
+            raise ValueError(f"Unknown access policy for {item['key']}.")
+    if any(role not in roles for group in PRIVATE.values() for role in group):
+        raise ValueError("An access-policy role is missing.")
+    defaults = cfg["onboarding"]["defaults"]
+    if (len(set(defaults)) != len(defaults) or len(defaults) < 7
+            or any(channels[key]["policy"] not in ("talk", "read") for key in defaults)
+            or sum(channels[key]["policy"] == "talk" for key in defaults) < 5):
+        raise ValueError("Onboarding needs seven public defaults, five writable.")
+    check_unique(cfg["onboarding"]["prompts"], "title")
+    for prompt in cfg["onboarding"]["prompts"]:
+        check_unique(prompt["options"], "title")
+        for option in prompt["options"]:
+            if any(roles[key]["kind"] not in SELF or ROLE_BITS.get(key) for key in option["roles"]):
+                raise ValueError("Unsafe self-selection mapping.")
+            if any(channels[key]["policy"] in PRIVATE for key in option["channels"]):
+                raise ValueError("Private channel included in onboarding.")
+    for name, link in cfg["links"].items():
+        if name == "stagingInvite" and link is None:
+            continue
+        u = urlsplit(link)
+        if u.scheme != "https" or not u.hostname or u.username or u.password:
+            raise ValueError(f"Invalid HTTPS resource: {name}.")
+    return cfg
+
+
+def overwrites(policy, ids, channel_type):
+    def role(key, allow=0, deny=0):
+        return {"id": ids[key], "type": 0, "allow": str(allow), "deny": str(deny)}
+    if policy == "read":
+        return [role("everyone", deny=POST)] + [
+            role(key, allow=bits("send", "threads_send", "react")) for key in sorted(PUBLISHERS)
+        ]
+    if policy in PRIVATE:
+        return [role("everyone", deny=bits("view"))] + [
+            role(key, allow=bits("view", "send", "connect")) for key in sorted(PRIVATE[policy])
+        ]
+    if channel_type == 15:
+        return [role("everyone", allow=bits("threads_send"))]
+    return [role("everyone", allow=bits("polls"))] if channel_type == 0 else []
+
+
+def officer_fields(cfg):
+    return [
+        {"name": group, "value": "\n".join(f"**{role}** · {name}" for role, name in officers)}
+        for group, officers in cfg["roster"].items() if group != "term"
+    ]

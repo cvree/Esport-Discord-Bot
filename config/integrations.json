@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Native Discord",
+    "decision": "Launch",
+    "free": "Community roles, rules, AutoMod, scheduled events, polls and forum tags.",
+    "limits": "Separate Rules Screening and Server Guide setup. Activities vary by client and availability.",
+    "permissions": "Owner for first setup. Staff scoped to their workflows.",
+    "privacy": "Discord handles its own moderation and events. Keep alerts private.",
+    "maintenance": "Low",
+    "url": "https://support.discord.com/hc/en-us/articles/11074987197975-Community-Onboarding-FAQ"
+  },
+  {
+    "name": "DOLPHIN",
+    "decision": "Launch",
+    "free": "Local slash commands, LFG, trivia, clips and other Clubhouse utilities.",
+    "limits": "Runs while a Windows host is awake. Native and channel workflows cover offline periods.",
+    "permissions": "Guild install and designated channel rights. Optional voice and pings need explicit channel overrides.",
+    "privacy": "Local SQLite holds ticket-free LFG participant IDs and cooldown keys. No message-content intent.",
+    "maintenance": "Medium",
+    "url": "local"
+  },
+  {
+    "name": "Carl-bot",
+    "decision": "Unnecessary",
+    "free": "Standard reaction roles and automation documented.",
+    "limits": "Premium adds higher limits and extra commands. No reaction-role bot required.",
+    "permissions": "Role assignment needs Manage Roles and hierarchy above assignable roles.",
+    "privacy": "Third-party processing of reactions, role membership and any enabled logs.",
+    "maintenance": "Medium",
+    "url": "https://carl.gg/premium"
+  },
+  {
+    "name": "Streamcord",
+    "decision": "Optional",
+    "free": "One official public Twitch feed is within the documented standard notification workflow.",
+    "limits": "Pro has expanded capacity and filters. Verify the dashboard shows a zero-cost slot before authorization.",
+    "permissions": "View, Send and Embed in #live-now. Add Attach Files only if needed. Keep mass mentions disabled.",
+    "privacy": "Public stream data, channel ID and delivery messages.",
+    "maintenance": "Low",
+    "url": "https://docs.streamcord.io/notifications/add-twitch"
+  },
+  {
+    "name": "PatchBot",
+    "decision": "Unnecessary",
+    "free": "Supported games and update feeds are documented.",
+    "limits": "Free limit sufficient for the full game list was not confirmed. Keep publisher links and staff-curated posts.",
+    "permissions": "Provider posting access if later approved, scoped to one channel.",
+    "privacy": "Third-party access to feed destinations and subscribed titles.",
+    "maintenance": "Low",
+    "url": "https://patchbot.io/games"
+  },
+  {
+    "name": "Sesh",
+    "decision": "Unnecessary",
+    "free": "Basic event posting and RSVPs are documented.",
+    "limits": "Premium covers sync, advanced templates and other expanded features.",
+    "permissions": "Posting and event-related permissions tied to the configured workflow.",
+    "privacy": "Third-party event titles, times, RSVP data and calendar links.",
+    "maintenance": "Medium",
+    "url": "https://sesh.fyi/manual/"
+  },
+  {
+    "name": "Raid-Helper",
+    "decision": "Unnecessary",
+    "free": "Sign-ups, participant management and event templates with its bot messages.",
+    "limits": "Native Event sync and recurring events are Premium.",
+    "permissions": "Event roles and scoped posting. Do not grant server-wide administration.",
+    "privacy": "Stores event and participant data via a third-party service.",
+    "maintenance": "Medium",
+    "url": "https://raid-helper.dev/premium/"
+  },
+  {
+    "name": "VoiceMaster",
+    "decision": "Unnecessary",
+    "free": "Join-to-create pattern has a free open-source implementation.",
+    "limits": "Hosted free caps and defaults not independently confirmed. Use DOLPHIN’s optional local workflow.",
+    "permissions": "Channel management and Move Members for join-to-create.",
+    "privacy": "Reads voice occupancy and assigned room IDs.",
+    "maintenance": "Medium",
+    "url": "https://voicemaster.xyz/"
+  },
+  {
+    "name": "Ticket Tool",
+    "decision": "Rejected",
+    "free": "Private tickets and transcript workflows.",
+    "limits": "Provider’s free transcript dashboard retention is 30 days.",
+    "permissions": "Private channel or thread creation, content reads and staff access.",
+    "privacy": "Provider processing and transcript retention are inappropriate for student records.",
+    "maintenance": "High",
+    "url": "https://ticket-tool.app/docs/concepts/transcripts"
+  },
+  {
+    "name": "Wick",
+    "decision": "Unnecessary",
+    "free": "Standard moderation commands, logging and customizable filters.",
+    "limits": "Advanced anti-raid and anti-nuke features are listed as Premium.",
+    "permissions": "Moderation permissions and hierarchy needed; advanced modules request broad control.",
+    "privacy": "Member and audit event processing by a third party.",
+    "maintenance": "High",
+    "url": "https://docs.wick.bot/intro/what-is-wick/"
+  },
+  {
+    "name": "Statbot",
+    "decision": "Rejected",
+    "free": "Basic message and voice activity statistics.",
+    "limits": "Free visible history up to 30 days. Activity tracking has paid features.",
+    "permissions": "Broad visibility into channels participating in measurement.",
+    "privacy": "Individual participation tracking exceeds the Clubhouse need.",
+    "maintenance": "Medium",
+    "url": "https://docs.statbot.net/docs/faq/general/delete-data/"
+  },
+  {
+    "name": "GarticBOT",
+    "decision": "Optional",
+    "free": "Official free drawing game entry point. Prefer a native drawing Activity when available.",
+    "limits": "Provider scale limits were not verified. No recurring paid feature is planned.",
+    "permissions": "Allow app commands and posting in one activity channel if separately approved.",
+    "privacy": "Provider can see game input and participant IDs.",
+    "maintenance": "Low",
+    "url": "https://beta.gartic.com/en/garticbot"
+  },
+  {
+    "name": "Counting",
+    "decision": "Unnecessary",
+    "free": "Counting-style games can be run manually or in an Activity.",
+    "limits": "No individual hosted plan selected. Caps and data retention unverified.",
+    "permissions": "Message access for score tracking if a hosted bot were used.",
+    "privacy": "Avoid continuous message processing for a low-priority game.",
+    "maintenance": "Low",
+    "url": "https://discord.com/discovery/applications"
+  },
+  {
+    "name": "Trivia and word-game bots",
+    "decision": "Unnecessary",
+    "free": "Local DOLPHIN trivia and native Discord Activities cover casual games.",
+    "limits": "Game catalog depends on supported client and region.",
+    "permissions": "Use Activities only in approved voice channels.",
+    "privacy": "Native activities may share information with the activity vendor.",
+    "maintenance": "Low",
+    "url": "https://support.discord.com/hc/en-us/articles/4422142836759-Discord-Activities"
+  },
+  {
+    "name": "Music bots",
+    "decision": "Rejected",
+    "free": "Use member-led watch parties and permitted native Activities.",
+    "limits": "Provider catalogs and availability change. No hosted music dependency is included.",
+    "permissions": "Hosted music bots generally require voice Connect and Speak.",
+    "privacy": "Music service and rights terms apply. Approved links and native playback are adequate.",
+    "maintenance": "Low",
+    "url": "https://support.discord.com/hc/en-us/articles/4422142836759-Discord-Activities"
+  },
+  {
+    "name": "Discord Activities",
+    "decision": "Optional",
+    "free": "Native client launch and selected free games.",
+    "limits": "Catalog, region and device availability vary. Pick games members can open at zero cost.",
+    "permissions": "Activities permission in a public voice space only where enabled.",
+    "privacy": "Check the individual activity privacy information before use.",
+    "maintenance": "Low",
+    "url": "https://support.discord.com/hc/en-us/articles/4422142836759-Discord-Activities"
+  },
+  {
+    "name": "Tournament bracket tools",
+    "decision": "Optional",
+    "free": "Use a local bracket or verify the free bracket tier for a specific event.",
+    "limits": "No external tournament account or participant import is required.",
+    "permissions": "No Discord access necessary for a shared bracket link.",
+    "privacy": "Use handles with consent. Avoid CSV uploads of student contacts.",
+    "maintenance": "Low",
+    "url": "https://challonge.com/"
+  },
+  {
+    "name": "GitHub",
+    "decision": "Unnecessary",
+    "free": "GitHub repository webhooks and Pages are available in eligible configurations.",
+    "limits": "Free public Pages availability differs from private repo plans. Keep link hub local pending publication approval.",
+    "permissions": "No guild access needed. A webhook would be authorized for one developer channel.",
+    "privacy": "Webhook secrets and repository events must remain private.",
+    "maintenance": "Medium",
+    "url": "https://docs.github.com/en/webhooks"
+  },
+  {
+    "name": "Google Calendar",
+    "decision": "Unnecessary",
+    "free": "University event calendar link plus native Discord Events.",
+    "limits": "Calendar API or Apps Script adds account setup, quotas and credential upkeep.",
+    "permissions": "No calendar OAuth needed for public links.",
+    "privacy": "No calendars or attendance records are sent to Discord.",
+    "maintenance": "Medium",
+    "url": "https://developers.google.com/workspace/calendar/api/guides/overview"
+  },
+  {
+    "name": "Twitch and YouTube",
+    "decision": "Optional",
+    "free": "Use supplied public channels, subscriber opt-ins and native link embeds. Streamcord is a Twitch-only candidate for launch follow-up.",
+    "limits": "Twitch EventSub and YouTube push delivery introduce separate service credentials or callback setup. Private Discord stream activity is out of scope.",
+    "permissions": "No third-party posting rights for manual club posts.",
+    "privacy": "Public video and stream metadata only. Obtain consent for member submissions.",
+    "maintenance": "Low",
+    "url": "https://support.discord.com/hc/en-us/articles/360045093012-Server-Integrations-Page"
+  }
+]

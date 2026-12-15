@@ -1,0 +1,407 @@
+import asyncio
+from copy import deepcopy
+from email.message import Message
+from html.parser import HTMLParser
+import io
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
+from urllib.parse import urlsplit, unquote
+
+from PIL import Image
+import discord
+
+from src.builder import BASE, Planner, empty_snapshot, execute, inspect
+from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
+from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, public_clip
+from src.lfg import ClubStore, cleaned, start_time
+from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, channel_map,
+                       load_config, overwrites, read_json, save_json)
+from src.resources import resources
+from src.rest import Rest
+
+
+class StructureTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = load_config()
+
+    def test_configuration_parses_design(self):
+        self.assertEqual(len(self.cfg["games"]), 13)
+        self.assertEqual(len(self.cfg["competitive"]), 3)
+        self.assertEqual(len(self.cfg["onboarding"]["prompts"]), 5)
+        self.assertTrue(all(ch in channel_map(self.cfg) for ch in resources(self.cfg)))
+
+    def test_other_server_and_duplicate_config_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "config.json"
+            cfg = deepcopy(self.cfg)
+            cfg["guild_id"] = "123456789012345678"
+            save_json(target, cfg)
+            with self.assertRaisesRegex(ValueError, "safety lock"):
+                load_config(target)
+            cfg["guild_id"] = GUILD
+            cfg["roles"].append(cfg["roles"][0])
+            save_json(target, cfg)
+            with self.assertRaisesRegex(ValueError, "Repeated"):
+                load_config(target)
+            target.write_text('{"a":1,"a":2}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Repeated JSON"):
+                read_json(target)
+
+    def test_public_defaults_five_writable(self):
+        channels = channel_map(self.cfg)
+        defaults = self.cfg["onboarding"]["defaults"]
+        self.assertEqual(sum(channels[k]["policy"] == "talk" for k in defaults), 5)
+        self.assertTrue(EVERYONE & P["view"] and EVERYONE & P["send"])
+        for danger in ("admin", "role", "invite", "mass_mention", "webhooks", "channels"):
+            self.assertFalse(EVERYONE & P.get(danger, P["roles"]), danger)
+
+    def test_private_competitive_and_staff_isolation(self):
+        ids = {"everyone": GUILD} | {r["key"]: r["key"] for r in self.cfg["roles"]}
+        self_select = {r["key"] for r in self.cfg["roles"] if r["kind"] in SELF}
+        for policy, allowed in PRIVATE.items():
+            table = overwrites(policy, ids, 0)
+            self.assertEqual(int(table[0]["deny"]), P["view"])
+            self.assertEqual({entry["id"] for entry in table[1:]}, allowed)
+            self.assertTrue(allowed.isdisjoint(self_select | {"verified-club-member"}))
+        for team in self.cfg["competitive"]:
+            roster = {r["roster_role"] for r in self.cfg["competitive"]}
+            self.assertEqual(PRIVATE[team["roster_role"]] & roster, {team["roster_role"]})
+
+    def test_read_only_and_notification_role_isolation(self):
+        plan = Planner(self.cfg, empty_snapshot()).build(live=False)
+        every = plan["actions"][0]["body"]
+        self.assertEqual(int(every["permissions"]), EVERYONE)
+        role_kinds = {r["name"]: r["kind"] for r in self.cfg["roles"]}
+        for action in plan["actions"]:
+            if action["label"].startswith("Create role") and role_kinds[action["body"]["name"]] in SELF:
+                self.assertEqual(action["body"]["permissions"], "0")
+                self.assertFalse(action["body"]["mentionable"])
+        onboarding = next(a["body"] for a in plan["actions"] if a["route"].endswith("/onboarding"))
+        external_id = [p["id"] for p in onboarding["prompts"]] + [
+            o["id"] for p in onboarding["prompts"] for o in p["options"]]
+        self.assertEqual(len(external_id), len(set(external_id)))
+
+    def test_offline_plan_constrains_target_and_icon(self):
+        plan = Planner(self.cfg, empty_snapshot()).build(live=False)
+        self.assertEqual(plan["guild_id"], GUILD)
+        self.assertTrue(all(a["route"].startswith((BASE, "/channels/")) for a in plan["actions"]))
+        self.assertTrue(all(a.get("upload") != "icon" for a in plan["actions"]))
+        snap = empty_snapshot()
+        snap["guild"]["icon"] = "uploaded"
+        self.assertTrue(all(a.get("upload") != "icon"
+                            for a in Planner(self.cfg, snap).build(live=True, icon=True)["actions"]))
+
+    def test_duplicate_live_objects_fail_closed(self):
+        snapshot = empty_snapshot()
+        snapshot["channels"] = [dict(id=str(i), type=0, name="welcome") for i in (4, 5)]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            Planner(self.cfg, snapshot).build(live=True)
+
+    def test_app_id_checked_before_guild_api(self):
+        rest = Mock()
+        rest.request.return_value = {"id": "123456789012345678", "bot": True}
+        with self.assertRaisesRegex(ValueError, "credential"):
+            inspect(rest, self.cfg)
+        rest.request.assert_called_once_with("GET", "/users/@me")
+
+
+class FakeDiscord:
+    """Minimal remote model with server-generated IDs and onboarding response format."""
+
+    def __init__(self, state, *, interrupt=None):
+        self.state = state
+        self.count = 500000000000000000
+        self.interrupt = interrupt
+        self.calls = []
+
+    def make(self, body, **extra):
+        self.count += 1
+        return {"id": str(self.count), **body, **extra}
+
+    def request(self, method, route, body, **kwargs):
+        self.calls.append((method, route))
+        if self.interrupt and len(self.calls) == self.interrupt:
+            raise RuntimeError("simulated interruption")
+        s, p = self.state, deepcopy(body)
+        if route == BASE:
+            s["guild"].update(p)
+            return s["guild"]
+        if route.startswith(BASE + "/roles"):
+            if method == "POST":
+                row = self.make(p, position=1, managed=False)
+                s["roles"].append(row)
+                return row
+            if isinstance(p, list):
+                for row in p:
+                    next(r for r in s["roles"] if r["id"] == row["id"]).update(row)
+            else:
+                next(r for r in s["roles"] if r["id"] == route.split("/")[-1]).update(p)
+            return None
+        if route.startswith(BASE + "/auto-moderation/rules"):
+            if method == "POST":
+                s["rules"].append(self.make(p))
+            else:
+                next(r for r in s["rules"] if r["id"] == route.split("/")[-1]).update(p)
+            return None
+        if route == BASE + "/channels":
+            if method == "POST":
+                if p.get("parent_id"):
+                    assert any(c["id"] == p["parent_id"] and c["type"] == 4
+                               for c in s["channels"]), p["name"]
+                if "available_tags" in p:
+                    p["available_tags"] = [self.make(tag) for tag in p["available_tags"]]
+                row = self.make(p, position=len(s["channels"]))
+                s["channels"].append(row)
+                return row
+            for row in p:
+                next(c for c in s["channels"] if c["id"] == row["id"]).update(row)
+            return None
+        if route == BASE + "/onboarding":
+            for prompt in p["prompts"]:
+                for option in prompt["options"]:
+                    option["emoji"] = {"name": option.pop("emoji_name")}
+            s["onboarding"] = p
+            return None
+        if route == BASE + "/widget":
+            s["widget"].update(p)
+            return None
+        if route in (BASE + "/stickers", BASE + "/emojis"):
+            s[route.split("/")[-1]].append(self.make({"name": p["name"]}))
+            return None
+        if "/messages" in route:
+            key = p["embeds"][0]["footer"]["text"].split(" · ")[1]
+            row = self.make({"embeds": p["embeds"], "components": p["components"]})
+            s["messages"][key] = [row]
+            return row
+        if route.startswith("/channels/"):
+            next(c for c in s["channels"] if c["id"] == route.split("/")[-1]).update(p)
+            return None
+        raise AssertionError(route)
+
+
+class BuilderIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = load_config()
+        self.state = empty_snapshot()
+        self.state["guild"]["name"] = self.cfg["name"]
+        self.state["guild"]["icon"] = "existing-logo"
+
+    def run_once(self, server):
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build(live=True)
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        return plan
+
+    def test_fake_discord_first_run_and_noop_rerun(self):
+        server = FakeDiscord(self.state)
+        plan = self.run_once(server)
+        self.assertGreater(len(plan["actions"]), 100)
+        self.assertEqual(self.state["guild"]["icon"], "existing-logo")
+        self.assertEqual(Planner(self.cfg, self.state).build(live=True)["actions"], [])
+
+    def test_partial_execution_resumes_without_duplicates(self):
+        server = FakeDiscord(self.state, interrupt=57)
+        with self.assertRaisesRegex(RuntimeError, "interruption"):
+            self.run_once(server)
+        server.interrupt = None
+        self.run_once(server)
+        self.assertEqual(len({r["name"] for r in self.state["roles"]}), len(self.cfg["roles"]) + 1)
+        self.assertEqual(len(self.state["messages"]), len(resources(self.cfg)))
+        self.assertEqual(Planner(self.cfg, self.state).build(live=True)["actions"], [])
+
+    def test_live_plan_changes_after_state_change(self):
+        draft = Planner(self.cfg, self.state).build(live=True)
+        self.state["guild"]["verification_level"] = 4
+        self.assertNotEqual(draft["approval"], Planner(self.cfg, self.state).build(live=True)["approval"])
+
+
+class TransportTests(unittest.TestCase):
+    def mock_error(self, code, payload):
+        return HTTPError("https://discord.com/api/v10/", code, "error", Message(),
+                         io.BytesIO(json.dumps(payload).encode()))
+
+    def test_dry_run_blocks_writes_and_redirect_rejected(self):
+        opener = Mock()
+        rest = Rest("fake", opener=opener)
+        with self.assertRaisesRegex(RuntimeError, "Dry run"):
+            rest.request("PATCH", "/target", {})
+        with self.assertRaises(ValueError):
+            rest.request("GET", "//other/path")
+        opener.open.assert_not_called()
+
+    def test_rate_limit_and_safe_retry(self):
+        opener, sleep, response = Mock(), Mock(), Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock()
+        response.read.return_value = b'{"ok":true}'
+        opener.open.side_effect = [self.mock_error(429, {"retry_after": 1.25}),
+                                   self.mock_error(502, {}), response]
+        result = Rest("fake", opener=opener, sleep=sleep).request("GET", "/sample")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.25, 2])
+
+    def test_ambiguous_create_not_retried_and_no_server_error_body(self):
+        opener = Mock()
+        opener.open.side_effect = self.mock_error(502, {"message": "TOKEN_SENTINEL", "code": 3})
+        with self.assertRaises(RuntimeError) as error:
+            Rest("TOKEN_SENTINEL", writable=True, opener=opener).request("POST", "/sample", {})
+        self.assertNotIn("TOKEN_SENTINEL", str(error.exception))
+        self.assertEqual(opener.open.call_count, 1)
+
+    def test_credential_launcher_contract(self):
+        self.assertEqual(BUILDER_ID, BUILDER)
+        self.assertEqual(TARGET.format("builder"), "CSUCI-Esports-2027/builder")
+        self.assertFalse(TOKEN_PATTERN.fullmatch("Bot arbitrary token"))
+        self.assertIn("-m src.credentials", (ROOT / "SETUP_CREDENTIALS.bat").read_text())
+        self.assertIn("!.env.example", (ROOT / ".gitignore").read_text())
+        self.assertNotIn("DISCORD_TOKEN=", (ROOT / ".env.example").read_text())
+
+
+class LfgTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.now = 1800000000
+        self.path = Path(self.temp.name) / "state.sqlite"
+        self.store = ClubStore(self.path, clock=lambda: self.now)
+
+    def group(self):
+        return self.store.create(1, "Overwatch", "Quick Play", "Casual", "Open", 1, "now", "Warm up.")
+
+    def test_join_leave_close_and_capacity(self):
+        group = self.group()
+        self.store.act(group, 2, "join")
+        self.assertEqual(self.store.get(group)["players"], [2])
+        self.assertIn("already", self.store.act(group, 2, "join"))
+        with self.assertRaisesRegex(ValueError, "full"):
+            self.store.act(group, 3, "join")
+        self.store.act(group, 2, "leave")
+        self.store.act(group, 3, "join")
+        with self.assertRaisesRegex(ValueError, "host"):
+            self.store.act(group, 3, "close")
+        self.store.act(group, 1, "close")
+        self.assertTrue(self.store.get(group)["inactive"])
+
+    def test_restart_and_expiry(self):
+        group = self.group()
+        self.store.bind(group, 10)
+        retry = ClubStore(self.path, clock=lambda: self.now)
+        self.assertEqual(retry.active_message_ids(), [(group, 10)])
+        self.now += 10801
+        self.assertEqual(retry.expired_posts(), [(group, 10)])
+        self.assertTrue(retry.get(group)["inactive"])
+        with self.assertRaisesRegex(ValueError, "closed"):
+            retry.act(group, 2, "join")
+
+    def test_atomic_notification_cooldowns(self):
+        self.assertEqual(self.store.cooldown(("game", 1800), ("user", 3600)), 0)
+        self.assertEqual(self.store.cooldown(("fresh", 10), ("user", 3600)), 3600)
+        self.assertEqual(self.store.cooldown(("fresh", 10)), 0)
+        self.now += 1800
+        self.assertEqual(self.store.cooldown(("game", 1800)), 0)
+
+    def test_input_validation_and_public_clip_allowlist(self):
+        with self.assertRaises(ValueError):
+            cleaned("@everyone", 60)
+        with self.assertRaises(ValueError):
+            cleaned("https://example.org/", 60)
+        with self.assertRaises(ValueError):
+            start_time("2027-01-01T07:00", self.now)
+        with self.assertRaises(ValueError):
+            public_clip("https://youtube.com@bad.example/video")
+        self.assertEqual(public_clip("https://youtu.be/abc"), "https://youtu.be/abc")
+
+    def test_slash_catalog_schema_buttons_and_gateway_intents(self):
+        async def check():
+            cfg = read_json(ROOT / "config/dolphin.json")
+            with patch("src.dolphin.ClubStore", return_value=self.store):
+                bot = Dolphin(cfg, {}, {}, "123456789012345678")
+            self.assertEqual({c.name for c in bot.tree.get_commands(guild=discord.Object(id=int(GUILD)))},
+                             set(COMMANDS))
+            self.assertFalse(bot.intents.members or bot.intents.message_content or bot.intents.presences)
+            live = LobbyView(bot, self.group())
+            self.assertEqual([c.label for c in live.children], ["Join", "Leave", "Close"])
+            self.assertTrue(live.is_persistent())
+            self.assertIn("DOLPHIN lobby", group_embed(self.store.get(live.group)).footer.text)
+            trivia = TriviaView(1, cfg["trivia"][0])
+            self.assertEqual(len(trivia.children[0].options), 3)
+            await bot.close()
+        asyncio.run(check())
+
+
+class MarkupCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = []
+        self.alts = []
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        for key in ("href", "src"):
+            if key in data:
+                self.targets.append(data[key])
+        if tag == "img":
+            self.alts.append("alt" in data)
+
+
+class ArtifactTests(unittest.TestCase):
+    def test_graphic_exports_dimensions_caps_and_readability(self):
+        spec = read_json(ROOT / "config/graphics.json")
+        for key, *_ in spec["cards"]:
+            with Image.open(ROOT / "graphics/export" / f"{key}.png") as art:
+                self.assertEqual(art.size, (1280,640))
+                light, bright = art.resize((320,160)).convert("L").getextrema()
+                self.assertGreater(bright - light, 135)
+        for folder, dims, limit, names in (("emojis", (128,128), 256*1024, spec["emotions"]),
+                                          ("stickers", (320,320), 512*1024, spec["stickers"])):
+            for emotion in names:
+                path = ROOT / folder / f"dolphin_{emotion}.png"
+                self.assertLessEqual(path.stat().st_size, limit)
+                with Image.open(path) as art:
+                    self.assertEqual(art.size, dims)
+                    self.assertEqual(art.getchannel("A").getextrema(), (0,255))
+        with Image.open(ROOT / "graphics/export/spring-2027-qr.png") as poster:
+            self.assertEqual(poster.size, (1080,1350))
+
+    def test_dashboard_local_links_and_responsive_contract(self):
+        for folder in ("preview", "link-hub"):
+            with self.subTest(folder=folder):
+                path = ROOT / folder / "index.html"
+                source = path.read_text(encoding="utf-8")
+                self.assertIn("width=device-width", source)
+                self.assertIn('lang="en"', source)
+                self.assertIn('<main', source)
+                if folder == "link-hub":
+                    self.assertIn(load_config()["links"]["club"], source)
+                self.assertNotIn("find your way", source.lower())
+                parser = MarkupCollector()
+                parser.feed(source)
+                self.assertTrue(all(parser.alts))
+                for target in parser.targets:
+                    url = urlsplit(target)
+                    if not url.scheme and url.path:
+                        self.assertTrue((path.parent / unquote(url.path)).exists(), target)
+                    elif url.scheme:
+                        self.assertEqual(url.scheme, "https")
+                style = (path.parent / "style.css").read_text(encoding="utf-8")
+                self.assertIn("@media(max-width:660px)", style)
+                for asset in re.findall(r'url\("([^"]+)"\)', style):
+                    self.assertTrue((path.parent / asset).is_file(), asset)
+
+    def test_core_offline_functions_have_native_channels(self):
+        cfg = load_config()
+        channels = channel_map(cfg)
+        for key in ("looking-for-group", "general-hangout", "game-forum", "suggestions",
+                    "community-polls", "report-a-problem", "join-the-club", "event-announcements"):
+            self.assertIn(key, channels)
+        self.assertIsNone(cfg["links"]["stagingInvite"])
+
+
+if __name__ == "__main__":
+    unittest.main()

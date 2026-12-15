@@ -1,0 +1,12 @@
+.local/
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.sqlite*
+logs/*
+!logs/.gitkeep
+backups/*
+!backups/.gitkeep

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Game Night",
+    "art": "game-nights",
+    "destination": "event-announcements",
+    "copy": "Game night is [day] at [time and time zone]. We’re playing [title or poll winner]. Meet in [voice room]. RSVP in [Discord Event]. New players are welcome."
+  },
+  {
+    "title": "Watch Party",
+    "art": "watch-parties",
+    "destination": "event-announcements",
+    "copy": "Watch [match] with the Clubhouse on [date] at [time and zone]. Join Watch Party voice and open [official stream]. RSVP in [Discord Event]."
+  },
+  {
+    "title": "Casual Tournament",
+    "art": "tournaments",
+    "destination": "event-announcements",
+    "copy": "Sign up for [game and format] by [deadline and zone]. Play starts [date and time]. See [rules and bracket]. Contact [organizer route] for accommodations."
+  },
+  {
+    "title": "Clip of the Week",
+    "art": "clip",
+    "destination": "gaming-clips",
+    "copy": "This week’s clip is [title] by [approved display name]. [Public clip link]. Have a highlight? Post it with permission from anyone involved."
+  },
+  {
+    "title": "Dolphin of the Month",
+    "art": "dolphin-of-month",
+    "destination": "announcements",
+    "copy": "This month we’re thanking [consenting member] for [specific contribution]. Their contribution helped [concrete outcome]."
+  },
+  {
+    "title": "Creator Spotlight",
+    "art": "creators",
+    "destination": "bulletin-board",
+    "copy": "Meet [consenting creator]. They made [project]. See [approved public link]. Interested in joining the media crew? Visit #content-creation."
+  },
+  {
+    "title": "Study and Chill",
+    "art": "study",
+    "destination": "event-announcements",
+    "copy": "Drop in to Study and Chill on [date] at [time and zone]. Quiet focus and optional breaks. No registration required."
+  },
+  {
+    "title": "Welcome and Introductions",
+    "art": "welcome",
+    "destination": "introductions",
+    "copy": "New here? Share a nickname, a game you enjoy and what you hope to find here. You can skip any detail. Glad you’re here."
+  },
+  {
+    "title": "Looking for Group",
+    "art": "lfg",
+    "destination": "looking-for-group",
+    "copy": "[Game] · [mode] · [casual or competitive] · [rank or open] · [players needed] · [time and time zone]. Reply here to join."
+  },
+  {
+    "title": "Trivia",
+    "art": "game-nights",
+    "destination": "trivia",
+    "copy": "Trivia prompt: [question]. Post guesses until [time]. The answer and source will be posted in a follow-up."
+  },
+  {
+    "title": "Community Vote",
+    "art": "suggestions",
+    "destination": "community-polls",
+    "copy": "What should we choose for [specific decision]? Vote by [time and zone]. The options are [choices]. We’ll share the result in [channel]."
+  },
+  {
+    "title": "Lounge Event",
+    "art": "lounge",
+    "destination": "lounge-updates",
+    "copy": "Come to Trinity Hall for [event] on [date] at [time and zone]. Campus access and current hours: [official lounge page]."
+  },
+  {
+    "title": "Lounge Closure",
+    "art": "lounge-closure",
+    "destination": "lounge-updates",
+    "copy": "The Esports Lounge will be closed [known window] for [approved reason]. Follow [campus lounge page] for updated hours."
+  },
+  {
+    "title": "Recruitment",
+    "art": "recruitment",
+    "destination": "bulletin-board",
+    "copy": "Join CSUCI Esports this Spring 2027. Explore campus gaming, club events and competitive teams. Register through CI Sync or contact the university esports program."
+  },
+  {
+    "title": "Competitive Match",
+    "art": "teams",
+    "destination": "match-schedules",
+    "copy": "[CSUCI team] vs. [opponent] on [date] at [time and zone]. Follow [league/stream link]. Result updates will appear in #competitive-updates."
+  },
+  {
+    "title": "Tryout Announcement",
+    "art": "tryouts",
+    "destination": "tryouts",
+    "copy": "[Team] tryouts are [date, time and zone]. Read [requirements] and submit [approved sign-up] by [deadline]. Keep personal information in approved university forms."
+  },
+  {
+    "title": "Celebration",
+    "art": "victory",
+    "destination": "competitive-updates",
+    "copy": "GGs to [team] for [result]. Thanks to [consenting contributors]. [Public score or match recap]."
+  },
+  {
+    "title": "Club Partnership",
+    "art": "partnerships",
+    "destination": "bulletin-board",
+    "copy": "CSUCI Esports and [approved partner] are hosting [activity] on [date and time]. See [authorized event link] for accessibility and registration details."
+  },
+  {
+    "title": "Migration Announcement",
+    "art": "migration",
+    "destination": "announcements",
+    "copy": "The Dolphin Clubhouse is moving. Join the approved new Discord at [owner-approved link]. Choose your interests and say hello. Register through CI Sync for official club membership."
+  },
+  {
+    "title": "Legacy Redirect",
+    "art": "migration",
+    "destination": "legacy Discord (authorized human post)",
+    "copy": "CSUCI Esports is using a new Discord Clubhouse at [owner-approved link]. Please join there for current events and team updates. For official membership use [CI Sync link]."
+  }
+]

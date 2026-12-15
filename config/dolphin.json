@@ -1,0 +1,14 @@
+{
+  "allow_game_notifications": false,
+  "enable_temporary_voice": false,
+  "temporary_voice_category": "Temporary Voice",
+  "lfg_cooldown_seconds": 90,
+  "ping_per_game_seconds": 1800,
+  "ping_per_member_seconds": 3600,
+  "trivia": [
+    ["Which Rocket League mode uses a puck?","Snow Day","Hoops","Dropshot"],
+    ["What item is used to ignite a Nether portal in Minecraft?","Flint and steel","Compass","Shears"],
+    ["Which game has a hero named Tracer?","Overwatch","VALORANT","Deadlock"],
+    ["What does GG usually stand for?","Good game","Go group","Game gear"]
+  ]
+}

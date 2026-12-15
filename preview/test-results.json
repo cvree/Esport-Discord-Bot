@@ -1,0 +1,7 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "skipped": 0,
+  "automated": "Local unit and simulated Discord integration",
+  "live": "See PROJECT_STATUS.md"
+}

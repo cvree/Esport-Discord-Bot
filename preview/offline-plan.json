@@ -1,0 +1,6852 @@
+{
+  "mode": "offline-rehearsal",
+  "guild_id": "1582189447003246694",
+  "icon_hash": null,
+  "manual": [
+    "Rules Screening",
+    "Server Guide",
+    "Moderator 2FA",
+    "Raid alerts and security review",
+    "Officer and roster role assignment",
+    "Mobile and non-admin acceptance"
+  ],
+  "unmanaged_channels": [],
+  "actions": [
+    {
+      "label": "Harden @everyone permissions",
+      "method": "PATCH",
+      "route": "/guilds/1582189447003246694/roles/1582189447003246694",
+      "body": {
+        "permissions": "277028654144"
+      }
+    },
+    {
+      "label": "Create role President",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "President",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 16766556,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:president"
+    },
+    {
+      "label": "Create role Vice President",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Vice President",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 16766556,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:vice-president"
+    },
+    {
+      "label": "Create role Treasurer",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Treasurer",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 16766556,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:treasurer"
+    },
+    {
+      "label": "Create role Secretary",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Secretary",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 16766556,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:secretary"
+    },
+    {
+      "label": "Create role Club Advisor",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Club Advisor",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 16766556,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:club-advisor"
+    },
+    {
+      "label": "Create role Esports Lounge Director",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Esports Lounge Director",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:esports-lounge-director"
+    },
+    {
+      "label": "Create role Officer",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Officer",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:officer"
+    },
+    {
+      "label": "Create role Moderator",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Moderator",
+        "permissions": "1116691505280",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:moderator"
+    },
+    {
+      "label": "Create role Event Coordinator",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Event Coordinator",
+        "permissions": "17600775979008",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:event-coordinator"
+    },
+    {
+      "label": "Create role Social Media / Marketing Lead",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Social Media / Marketing Lead",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:social-media-marketing-lead"
+    },
+    {
+      "label": "Create role Content Manager",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Content Manager",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:content-manager"
+    },
+    {
+      "label": "Create role Graphic Designer",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Graphic Designer",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:graphic-designer"
+    },
+    {
+      "label": "Create role Broadcast Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Broadcast Team",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:broadcast-team"
+    },
+    {
+      "label": "Create role Team Captain",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Team Captain",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 5163775,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:team-captain"
+    },
+    {
+      "label": "Create role Overwatch Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Overwatch Team",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 6597375,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:overwatch-team"
+    },
+    {
+      "label": "Create role VALORANT Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "VALORANT Team",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 6597375,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:valorant-team"
+    },
+    {
+      "label": "Create role Marvel Rivals Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Marvel Rivals Team",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 6597375,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:marvel-rivals-team"
+    },
+    {
+      "label": "Create role Verified Club Member",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Verified Club Member",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 9167568,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:verified-club-member"
+    },
+    {
+      "label": "Create role Current Dolphin",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Current Dolphin",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:current-dolphin"
+    },
+    {
+      "label": "Create role Future Dolphin",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Future Dolphin",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:future-dolphin"
+    },
+    {
+      "label": "Create role Alumni Dolphin",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Alumni Dolphin",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:alumni-dolphin"
+    },
+    {
+      "label": "Create role Dolphin Friend",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Dolphin Friend",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:dolphin-friend"
+    },
+    {
+      "label": "Create role CSUCI Staff / Faculty",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "CSUCI Staff / Faculty",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:csuci-staff-faculty"
+    },
+    {
+      "label": "Create role Game · Overwatch",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Overwatch",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-overwatch"
+    },
+    {
+      "label": "Create role Game · VALORANT",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · VALORANT",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-valorant"
+    },
+    {
+      "label": "Create role Game · Marvel Rivals",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Marvel Rivals",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-marvel-rivals"
+    },
+    {
+      "label": "Create role Game · Deadlock",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Deadlock",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-deadlock"
+    },
+    {
+      "label": "Create role Game · League of Legends",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · League of Legends",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-league-of-legends"
+    },
+    {
+      "label": "Create role Game · Rocket League",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Rocket League",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-rocket-league"
+    },
+    {
+      "label": "Create role Game · Fortnite",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Fortnite",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-fortnite"
+    },
+    {
+      "label": "Create role Game · Minecraft",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Minecraft",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-minecraft"
+    },
+    {
+      "label": "Create role Game · Super Smash Bros.",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Super Smash Bros.",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-super-smash-bros"
+    },
+    {
+      "label": "Create role Game · Counter-Strike 2",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Counter-Strike 2",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-counter-strike-2"
+    },
+    {
+      "label": "Create role Game · Apex Legends",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Apex Legends",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-apex-legends"
+    },
+    {
+      "label": "Create role Game · Fighting Games",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Fighting Games",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-fighting-games"
+    },
+    {
+      "label": "Create role Game · Other Games",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game · Other Games",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-other-games"
+    },
+    {
+      "label": "Create role Event Updates",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Event Updates",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:event-updates"
+    },
+    {
+      "label": "Create role Lounge Updates",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Lounge Updates",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:lounge-updates"
+    },
+    {
+      "label": "Create role Competitive Updates",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Competitive Updates",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:competitive-updates"
+    },
+    {
+      "label": "Create role Tryout Updates",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Tryout Updates",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:tryout-updates"
+    },
+    {
+      "label": "Create role Stream Alerts",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Stream Alerts",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:stream-alerts"
+    },
+    {
+      "label": "Create role Game Night Alerts",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Game Night Alerts",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:game-night-alerts"
+    },
+    {
+      "label": "Create role Looking for Group",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Looking for Group",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:looking-for-group"
+    },
+    {
+      "label": "Create role Content Creator Opportunities",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Content Creator Opportunities",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:content-creator-opportunities"
+    },
+    {
+      "label": "Create role She / Her",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "She / Her",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:she-her"
+    },
+    {
+      "label": "Create role He / Him",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "He / Him",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:he-him"
+    },
+    {
+      "label": "Create role They / Them",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "They / Them",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:they-them"
+    },
+    {
+      "label": "Create role Any Pronouns",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Any Pronouns",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:any-pronouns"
+    },
+    {
+      "label": "Create role Ask Me",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Ask Me",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:ask-me"
+    },
+    {
+      "label": "Order the project role hierarchy",
+      "method": "PATCH",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": [
+        {
+          "id": "@role:ask-me",
+          "position": 1
+        },
+        {
+          "id": "@role:any-pronouns",
+          "position": 2
+        },
+        {
+          "id": "@role:they-them",
+          "position": 3
+        },
+        {
+          "id": "@role:he-him",
+          "position": 4
+        },
+        {
+          "id": "@role:she-her",
+          "position": 5
+        },
+        {
+          "id": "@role:content-creator-opportunities",
+          "position": 6
+        },
+        {
+          "id": "@role:looking-for-group",
+          "position": 7
+        },
+        {
+          "id": "@role:game-night-alerts",
+          "position": 8
+        },
+        {
+          "id": "@role:stream-alerts",
+          "position": 9
+        },
+        {
+          "id": "@role:tryout-updates",
+          "position": 10
+        },
+        {
+          "id": "@role:competitive-updates",
+          "position": 11
+        },
+        {
+          "id": "@role:lounge-updates",
+          "position": 12
+        },
+        {
+          "id": "@role:event-updates",
+          "position": 13
+        },
+        {
+          "id": "@role:game-other-games",
+          "position": 14
+        },
+        {
+          "id": "@role:game-fighting-games",
+          "position": 15
+        },
+        {
+          "id": "@role:game-apex-legends",
+          "position": 16
+        },
+        {
+          "id": "@role:game-counter-strike-2",
+          "position": 17
+        },
+        {
+          "id": "@role:game-super-smash-bros",
+          "position": 18
+        },
+        {
+          "id": "@role:game-minecraft",
+          "position": 19
+        },
+        {
+          "id": "@role:game-fortnite",
+          "position": 20
+        },
+        {
+          "id": "@role:game-rocket-league",
+          "position": 21
+        },
+        {
+          "id": "@role:game-league-of-legends",
+          "position": 22
+        },
+        {
+          "id": "@role:game-deadlock",
+          "position": 23
+        },
+        {
+          "id": "@role:game-marvel-rivals",
+          "position": 24
+        },
+        {
+          "id": "@role:game-valorant",
+          "position": 25
+        },
+        {
+          "id": "@role:game-overwatch",
+          "position": 26
+        },
+        {
+          "id": "@role:csuci-staff-faculty",
+          "position": 27
+        },
+        {
+          "id": "@role:dolphin-friend",
+          "position": 28
+        },
+        {
+          "id": "@role:alumni-dolphin",
+          "position": 29
+        },
+        {
+          "id": "@role:future-dolphin",
+          "position": 30
+        },
+        {
+          "id": "@role:current-dolphin",
+          "position": 31
+        },
+        {
+          "id": "@role:verified-club-member",
+          "position": 32
+        },
+        {
+          "id": "@role:marvel-rivals-team",
+          "position": 33
+        },
+        {
+          "id": "@role:valorant-team",
+          "position": 34
+        },
+        {
+          "id": "@role:overwatch-team",
+          "position": 35
+        },
+        {
+          "id": "@role:team-captain",
+          "position": 36
+        },
+        {
+          "id": "@role:broadcast-team",
+          "position": 37
+        },
+        {
+          "id": "@role:graphic-designer",
+          "position": 38
+        },
+        {
+          "id": "@role:content-manager",
+          "position": 39
+        },
+        {
+          "id": "@role:social-media-marketing-lead",
+          "position": 40
+        },
+        {
+          "id": "@role:event-coordinator",
+          "position": 41
+        },
+        {
+          "id": "@role:moderator",
+          "position": 42
+        },
+        {
+          "id": "@role:officer",
+          "position": 43
+        },
+        {
+          "id": "@role:esports-lounge-director",
+          "position": 44
+        },
+        {
+          "id": "@role:club-advisor",
+          "position": 45
+        },
+        {
+          "id": "@role:secretary",
+          "position": 46
+        },
+        {
+          "id": "@role:treasurer",
+          "position": 47
+        },
+        {
+          "id": "@role:vice-president",
+          "position": 48
+        },
+        {
+          "id": "@role:president",
+          "position": 49
+        }
+      ]
+    },
+    {
+      "label": "Create category Start Here",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Start Here",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:start-here"
+    },
+    {
+      "label": "Create text welcome",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "welcome",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Rules, introductions, and game roles.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:welcome"
+    },
+    {
+      "label": "Create text join-the-club",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "join-the-club",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Register through CI Sync and learn how club membership works.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:join-the-club"
+    },
+    {
+      "label": "Create text rules",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "rules",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Community rules and reporting routes.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:rules"
+    },
+    {
+      "label": "Create text resources",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "resources",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Official university and community links.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:resources"
+    },
+    {
+      "label": "Create text meet-the-crew",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "meet-the-crew",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Fall 2026–Spring 2027 officer directory and contact routes.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:meet-the-crew"
+    },
+    {
+      "label": "Create text socials",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "socials",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Club social media and streams.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:socials"
+    },
+    {
+      "label": "Create text faq",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "faq",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "Answers about joining, practice, lounge access and roles.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:faq"
+    },
+    {
+      "label": "Create category Announcements",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Announcements",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:announcements"
+    },
+    {
+      "label": "Create text bulletin-board",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "bulletin-board",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:announcements",
+        "topic": "Campus announcements and club opportunities.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:bulletin-board"
+    },
+    {
+      "label": "Create category Community",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Community",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:community"
+    },
+    {
+      "label": "Create text general",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "general",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Talk games, campus and club life.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:general"
+    },
+    {
+      "label": "Create text introductions",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "introductions",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Introduce yourself with a nickname and favorite game. Share only what feels comfortable.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:introductions"
+    },
+    {
+      "label": "Create text looking-for-group",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "looking-for-group",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Post the game, mode, players needed, and time zone.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:looking-for-group"
+    },
+    {
+      "label": "Create text gaming-clips",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "gaming-clips",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Share a clip you have permission to post.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:gaming-clips"
+    },
+    {
+      "label": "Create text media-and-memes",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "media-and-memes",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Share gaming memes and community media.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:media-and-memes"
+    },
+    {
+      "label": "Create text game-night-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "game-night-chat",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Talk about club game nights.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:game-night-chat"
+    },
+    {
+      "label": "Create forum suggestions",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "suggestions",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "274877906944",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Start one discussion per suggestion.",
+        "nsfw": false,
+        "type": 15
+      },
+      "capture": "@channel:suggestions"
+    },
+    {
+      "label": "Create text self-promo",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "self-promo",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Share your own gaming or creative work.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:self-promo"
+    },
+    {
+      "label": "Create category Esports Lounge",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Esports Lounge",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:esports-lounge"
+    },
+    {
+      "label": "Create text lounge-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "lounge-chat",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:esports-lounge",
+        "topic": "Talk with lounge visitors and share campus gaming plans.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:lounge-chat"
+    },
+    {
+      "label": "Create text lounge-information",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "lounge-information",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:esports-lounge",
+        "topic": "Find the official university lounge location and hours.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:lounge-information"
+    },
+    {
+      "label": "Create text lounge-support",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "lounge-support",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:esports-lounge",
+        "topic": "Ask general lounge questions. Keep account and student information private.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:lounge-support"
+    },
+    {
+      "label": "Create category Games",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Games",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:games"
+    },
+    {
+      "label": "Create forum game-forum",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "game-forum",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "274877906944",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:games",
+        "topic": "Browse by game tag. Use #looking-for-group to recruit players.",
+        "nsfw": false,
+        "available_tags": [
+          {
+            "name": "Overwatch",
+            "moderated": false
+          },
+          {
+            "name": "VALORANT",
+            "moderated": false
+          },
+          {
+            "name": "Marvel Rivals",
+            "moderated": false
+          },
+          {
+            "name": "Deadlock",
+            "moderated": false
+          },
+          {
+            "name": "League of Legends",
+            "moderated": false
+          },
+          {
+            "name": "Rocket League",
+            "moderated": false
+          },
+          {
+            "name": "Fortnite",
+            "moderated": false
+          },
+          {
+            "name": "Minecraft",
+            "moderated": false
+          },
+          {
+            "name": "Super Smash Bros.",
+            "moderated": false
+          },
+          {
+            "name": "Counter-Strike 2",
+            "moderated": false
+          },
+          {
+            "name": "Apex Legends",
+            "moderated": false
+          },
+          {
+            "name": "Fighting Games",
+            "moderated": false
+          },
+          {
+            "name": "Other Games",
+            "moderated": false
+          }
+        ],
+        "type": 15
+      },
+      "capture": "@channel:game-forum"
+    },
+    {
+      "label": "Create category Competitive Esports",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Competitive Esports",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:competitive-esports"
+    },
+    {
+      "label": "Create text team-information",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "team-information",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:competitive-esports",
+        "topic": "Learn how official team rosters and practices work.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:team-information"
+    },
+    {
+      "label": "Create text tryouts",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "tryouts",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:competitive-esports",
+        "topic": "Official tryout dates and instructions.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:tryouts"
+    },
+    {
+      "label": "Create text match-schedules",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "match-schedules",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:competitive-esports",
+        "topic": "Match dates, opponents, and streams.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:match-schedules"
+    },
+    {
+      "label": "Create category Overwatch Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Overwatch Team",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:overwatch-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:overwatch-team"
+    },
+    {
+      "label": "Create text overwatch-team-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "overwatch-team-chat",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:overwatch-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:overwatch-team",
+        "topic": "Private roster discussion.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:overwatch-team-chat"
+    },
+    {
+      "label": "Create text overwatch-practice-plans",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "overwatch-practice-plans",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:overwatch-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:overwatch-team",
+        "topic": "Practice plans, scrims and review.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:overwatch-practice-plans"
+    },
+    {
+      "label": "Create voice Overwatch Practice",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Overwatch Practice",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:overwatch-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:overwatch-team",
+        "type": 2
+      },
+      "capture": "@channel:overwatch-practice"
+    },
+    {
+      "label": "Create category VALORANT Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "VALORANT Team",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:valorant-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:valorant-team"
+    },
+    {
+      "label": "Create text valorant-team-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "valorant-team-chat",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:valorant-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:valorant-team",
+        "topic": "Private roster discussion.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:valorant-team-chat"
+    },
+    {
+      "label": "Create text valorant-practice-plans",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "valorant-practice-plans",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:valorant-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:valorant-team",
+        "topic": "Practice plans, scrims and review.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:valorant-practice-plans"
+    },
+    {
+      "label": "Create voice VALORANT Practice",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "VALORANT Practice",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:valorant-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:valorant-team",
+        "type": 2
+      },
+      "capture": "@channel:valorant-practice"
+    },
+    {
+      "label": "Create category Marvel Rivals Team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Marvel Rivals Team",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:marvel-rivals-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:marvel-rivals-team"
+    },
+    {
+      "label": "Create text marvel-rivals-team-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "marvel-rivals-team-chat",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:marvel-rivals-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:marvel-rivals-team",
+        "topic": "Private roster discussion.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:marvel-rivals-team-chat"
+    },
+    {
+      "label": "Create text marvel-rivals-practice-plans",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "marvel-rivals-practice-plans",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:marvel-rivals-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:marvel-rivals-team",
+        "topic": "Practice plans, scrims and review.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:marvel-rivals-practice-plans"
+    },
+    {
+      "label": "Create voice Marvel Rivals Practice",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Marvel Rivals Practice",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:marvel-rivals-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:marvel-rivals-team",
+        "type": 2
+      },
+      "capture": "@channel:marvel-rivals-practice"
+    },
+    {
+      "label": "Create category Broadcast and Media",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Broadcast and Media",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:broadcast-and-media"
+    },
+    {
+      "label": "Create text broadcast-information",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "broadcast-information",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:broadcast-and-media",
+        "topic": "Club broadcast workflow and links.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:broadcast-information"
+    },
+    {
+      "label": "Create text casting-opportunities",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "casting-opportunities",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:broadcast-and-media",
+        "topic": "Find casting opportunities.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:casting-opportunities"
+    },
+    {
+      "label": "Create text content-creation",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "content-creation",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:broadcast-and-media",
+        "topic": "Collaborate on streams, videos and graphics.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:content-creation"
+    },
+    {
+      "label": "Create text live-now",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "live-now",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:broadcast-and-media",
+        "topic": "Official streams and approved public links.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:live-now"
+    },
+    {
+      "label": "Create text media-team",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "media-team",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:broadcast-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:content-manager",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:graphic-designer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:broadcast-and-media",
+        "topic": "Private media and broadcast coordination.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:media-team"
+    },
+    {
+      "label": "Create category Play Together",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Play Together",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:play-together"
+    },
+    {
+      "label": "Create voice General Hangout",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "General Hangout",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "549755813888",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:play-together",
+        "type": 2
+      },
+      "capture": "@channel:general-hangout"
+    },
+    {
+      "label": "Create voice Gaming Lounge",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Gaming Lounge",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "549755813888",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:play-together",
+        "type": 2
+      },
+      "capture": "@channel:gaming-lounge"
+    },
+    {
+      "label": "Create voice Study and Chill",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Study and Chill",
+        "permission_overwrites": [],
+        "parent_id": "@category:play-together",
+        "type": 2
+      },
+      "capture": "@channel:study-and-chill"
+    },
+    {
+      "label": "Create voice Watch Party",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Watch Party",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "549755813888",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:play-together",
+        "type": 2
+      },
+      "capture": "@channel:watch-party"
+    },
+    {
+      "label": "Create voice Join to Create",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Join to Create",
+        "permission_overwrites": [],
+        "parent_id": "@category:play-together",
+        "type": 2
+      },
+      "capture": "@channel:join-to-create"
+    },
+    {
+      "label": "Create category Community Activities",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Community Activities",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:community-activities"
+    },
+    {
+      "label": "Create text bot-commands",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "bot-commands",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community-activities",
+        "topic": "DOLPHIN commands and bot activities.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:bot-commands"
+    },
+    {
+      "label": "Create text trivia",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "trivia",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community-activities",
+        "topic": "Post a gaming trivia question or play with DOLPHIN.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:trivia"
+    },
+    {
+      "label": "Create text community-polls",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "community-polls",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community-activities",
+        "topic": "Discuss and vote in Discord polls.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:community-polls"
+    },
+    {
+      "label": "Create category Support",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Support",
+        "permission_overwrites": [],
+        "type": 4
+      },
+      "capture": "@category:support"
+    },
+    {
+      "label": "Create text get-help",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "get-help",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:support",
+        "topic": "Ask public questions without sharing registration or personal details.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:get-help"
+    },
+    {
+      "label": "Create text report-a-problem",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "report-a-problem",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:support",
+        "topic": "Use Discord’s report feature or contact club staff privately.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:report-a-problem"
+    },
+    {
+      "label": "Create category Officers and Staff",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Officers and Staff",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "type": 4
+      },
+      "capture": "@category:officers-and-staff"
+    },
+    {
+      "label": "Create text officer-hub",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "officer-hub",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Officer reference messages and handover.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:officer-hub"
+    },
+    {
+      "label": "Create text officer-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "officer-chat",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Private officer discussion.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:officer-chat"
+    },
+    {
+      "label": "Create text event-planning",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "event-planning",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Plan club events.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:event-planning"
+    },
+    {
+      "label": "Create text marketing-planning",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "marketing-planning",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:broadcast-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:content-manager",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:graphic-designer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Plan club promotion.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:marketing-planning"
+    },
+    {
+      "label": "Create text competitive-planning",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "competitive-planning",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:team-captain",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Captains’ coordination for official teams.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:competitive-planning"
+    },
+    {
+      "label": "Create text membership-administration",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "membership-administration",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Discuss workflows. Student records stay in CI Sync.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:membership-administration"
+    },
+    {
+      "label": "Create text moderation-alerts",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "moderation-alerts",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Private AutoMod alerts.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:moderation-alerts"
+    },
+    {
+      "label": "Create text moderation-logs",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "moderation-logs",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Minimal operational moderation records.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:moderation-logs"
+    },
+    {
+      "label": "Create text bot-management",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "bot-management",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Deployment notes and bot permissions.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:bot-management"
+    },
+    {
+      "label": "Configure Community, alert routing and safety settings",
+      "method": "PATCH",
+      "route": "/guilds/1582189447003246694",
+      "body": {
+        "features": [
+          "COMMUNITY"
+        ],
+        "verification_level": 2,
+        "explicit_content_filter": 2,
+        "default_message_notifications": 1,
+        "rules_channel_id": "@channel:rules",
+        "public_updates_channel_id": "@channel:officer-hub",
+        "safety_alerts_channel_id": "@channel:moderation-alerts",
+        "description": "CSUCI Esports Club Discord for games, competitive teams, campus events, and the Esports Lounge."
+      }
+    },
+    {
+      "label": "Create announcement announcements",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "announcements",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:announcements",
+        "topic": "Club announcements and important notices.",
+        "nsfw": false,
+        "type": 5
+      },
+      "capture": "@channel:announcements"
+    },
+    {
+      "label": "Create announcement lounge-updates",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "lounge-updates",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:announcements",
+        "topic": "Hours changes, closures and lounge events.",
+        "nsfw": false,
+        "type": 5
+      },
+      "capture": "@channel:lounge-updates"
+    },
+    {
+      "label": "Create announcement event-announcements",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "event-announcements",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:announcements",
+        "topic": "Upcoming club events and RSVP details.",
+        "nsfw": false,
+        "type": 5
+      },
+      "capture": "@channel:event-announcements"
+    },
+    {
+      "label": "Create announcement competitive-updates",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "competitive-updates",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:announcements",
+        "topic": "Match results and official competition announcements.",
+        "nsfw": false,
+        "type": 5
+      },
+      "capture": "@channel:competitive-updates"
+    },
+    {
+      "label": "Order categories and channels",
+      "method": "PATCH",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": [
+        {
+          "id": "@category:start-here",
+          "position": 1
+        },
+        {
+          "id": "@category:announcements",
+          "position": 2
+        },
+        {
+          "id": "@category:community",
+          "position": 3
+        },
+        {
+          "id": "@category:esports-lounge",
+          "position": 4
+        },
+        {
+          "id": "@category:games",
+          "position": 5
+        },
+        {
+          "id": "@category:competitive-esports",
+          "position": 6
+        },
+        {
+          "id": "@category:overwatch-team",
+          "position": 7
+        },
+        {
+          "id": "@category:valorant-team",
+          "position": 8
+        },
+        {
+          "id": "@category:marvel-rivals-team",
+          "position": 9
+        },
+        {
+          "id": "@category:broadcast-and-media",
+          "position": 10
+        },
+        {
+          "id": "@category:play-together",
+          "position": 11
+        },
+        {
+          "id": "@category:community-activities",
+          "position": 12
+        },
+        {
+          "id": "@category:support",
+          "position": 13
+        },
+        {
+          "id": "@category:officers-and-staff",
+          "position": 14
+        },
+        {
+          "id": "@channel:welcome",
+          "position": 0
+        },
+        {
+          "id": "@channel:join-the-club",
+          "position": 1
+        },
+        {
+          "id": "@channel:rules",
+          "position": 2
+        },
+        {
+          "id": "@channel:resources",
+          "position": 3
+        },
+        {
+          "id": "@channel:meet-the-crew",
+          "position": 4
+        },
+        {
+          "id": "@channel:socials",
+          "position": 5
+        },
+        {
+          "id": "@channel:faq",
+          "position": 6
+        },
+        {
+          "id": "@channel:announcements",
+          "position": 0
+        },
+        {
+          "id": "@channel:lounge-updates",
+          "position": 1
+        },
+        {
+          "id": "@channel:event-announcements",
+          "position": 2
+        },
+        {
+          "id": "@channel:competitive-updates",
+          "position": 3
+        },
+        {
+          "id": "@channel:bulletin-board",
+          "position": 4
+        },
+        {
+          "id": "@channel:general",
+          "position": 0
+        },
+        {
+          "id": "@channel:introductions",
+          "position": 1
+        },
+        {
+          "id": "@channel:looking-for-group",
+          "position": 2
+        },
+        {
+          "id": "@channel:gaming-clips",
+          "position": 3
+        },
+        {
+          "id": "@channel:media-and-memes",
+          "position": 4
+        },
+        {
+          "id": "@channel:game-night-chat",
+          "position": 5
+        },
+        {
+          "id": "@channel:suggestions",
+          "position": 6
+        },
+        {
+          "id": "@channel:self-promo",
+          "position": 7
+        },
+        {
+          "id": "@channel:lounge-chat",
+          "position": 0
+        },
+        {
+          "id": "@channel:lounge-information",
+          "position": 1
+        },
+        {
+          "id": "@channel:lounge-support",
+          "position": 2
+        },
+        {
+          "id": "@channel:game-forum",
+          "position": 0
+        },
+        {
+          "id": "@channel:team-information",
+          "position": 0
+        },
+        {
+          "id": "@channel:tryouts",
+          "position": 1
+        },
+        {
+          "id": "@channel:match-schedules",
+          "position": 2
+        },
+        {
+          "id": "@channel:overwatch-team-chat",
+          "position": 0
+        },
+        {
+          "id": "@channel:overwatch-practice-plans",
+          "position": 1
+        },
+        {
+          "id": "@channel:overwatch-practice",
+          "position": 0
+        },
+        {
+          "id": "@channel:valorant-team-chat",
+          "position": 0
+        },
+        {
+          "id": "@channel:valorant-practice-plans",
+          "position": 1
+        },
+        {
+          "id": "@channel:valorant-practice",
+          "position": 0
+        },
+        {
+          "id": "@channel:marvel-rivals-team-chat",
+          "position": 0
+        },
+        {
+          "id": "@channel:marvel-rivals-practice-plans",
+          "position": 1
+        },
+        {
+          "id": "@channel:marvel-rivals-practice",
+          "position": 0
+        },
+        {
+          "id": "@channel:broadcast-information",
+          "position": 0
+        },
+        {
+          "id": "@channel:casting-opportunities",
+          "position": 1
+        },
+        {
+          "id": "@channel:content-creation",
+          "position": 2
+        },
+        {
+          "id": "@channel:live-now",
+          "position": 3
+        },
+        {
+          "id": "@channel:media-team",
+          "position": 4
+        },
+        {
+          "id": "@channel:general-hangout",
+          "position": 0
+        },
+        {
+          "id": "@channel:gaming-lounge",
+          "position": 1
+        },
+        {
+          "id": "@channel:study-and-chill",
+          "position": 2
+        },
+        {
+          "id": "@channel:watch-party",
+          "position": 3
+        },
+        {
+          "id": "@channel:join-to-create",
+          "position": 4
+        },
+        {
+          "id": "@channel:bot-commands",
+          "position": 0
+        },
+        {
+          "id": "@channel:trivia",
+          "position": 1
+        },
+        {
+          "id": "@channel:community-polls",
+          "position": 2
+        },
+        {
+          "id": "@channel:get-help",
+          "position": 0
+        },
+        {
+          "id": "@channel:report-a-problem",
+          "position": 1
+        },
+        {
+          "id": "@channel:officer-hub",
+          "position": 0
+        },
+        {
+          "id": "@channel:officer-chat",
+          "position": 1
+        },
+        {
+          "id": "@channel:event-planning",
+          "position": 2
+        },
+        {
+          "id": "@channel:marketing-planning",
+          "position": 3
+        },
+        {
+          "id": "@channel:competitive-planning",
+          "position": 4
+        },
+        {
+          "id": "@channel:membership-administration",
+          "position": 5
+        },
+        {
+          "id": "@channel:moderation-alerts",
+          "position": 6
+        },
+        {
+          "id": "@channel:moderation-logs",
+          "position": 7
+        },
+        {
+          "id": "@channel:bot-management",
+          "position": 8
+        }
+      ]
+    },
+    {
+      "label": "Create CSUCI · Spam content",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/auto-moderation/rules",
+      "body": {
+        "name": "CSUCI · Spam content",
+        "enabled": true,
+        "event_type": 1,
+        "trigger_metadata": {},
+        "actions": [
+          {
+            "type": 1
+          },
+          {
+            "type": 2,
+            "metadata": {
+              "channel_id": "@channel:moderation-alerts"
+            }
+          }
+        ],
+        "exempt_roles": [],
+        "exempt_channels": [],
+        "trigger_type": 3
+      }
+    },
+    {
+      "label": "Create CSUCI · Harassment presets",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/auto-moderation/rules",
+      "body": {
+        "name": "CSUCI · Harassment presets",
+        "enabled": true,
+        "event_type": 1,
+        "trigger_metadata": {
+          "presets": [
+            2,
+            3
+          ]
+        },
+        "actions": [
+          {
+            "type": 1
+          },
+          {
+            "type": 2,
+            "metadata": {
+              "channel_id": "@channel:moderation-alerts"
+            }
+          }
+        ],
+        "exempt_roles": [],
+        "exempt_channels": [],
+        "trigger_type": 4
+      }
+    },
+    {
+      "label": "Create CSUCI · Mention spam",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/auto-moderation/rules",
+      "body": {
+        "name": "CSUCI · Mention spam",
+        "enabled": true,
+        "event_type": 1,
+        "trigger_metadata": {
+          "mention_total_limit": 5,
+          "mention_raid_protection_enabled": true
+        },
+        "actions": [
+          {
+            "type": 1
+          },
+          {
+            "type": 2,
+            "metadata": {
+              "channel_id": "@channel:moderation-alerts"
+            }
+          }
+        ],
+        "exempt_roles": [],
+        "exempt_channels": [],
+        "trigger_type": 5
+      }
+    },
+    {
+      "label": "Set the native Onboarding questions and defaults",
+      "method": "PUT",
+      "route": "/guilds/1582189447003246694/onboarding",
+      "body": {
+        "enabled": true,
+        "mode": 0,
+        "prompts": [
+          {
+            "title": "What best describes you?",
+            "required": true,
+            "single_select": true,
+            "in_onboarding": true,
+            "options": [
+              {
+                "id": "100000000000000101",
+                "title": "Current Dolphin",
+                "description": "Current CSUCI student.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:current-dolphin"
+                ]
+              },
+              {
+                "id": "100000000000000102",
+                "title": "Future Dolphin",
+                "description": "Interested in attending CSUCI.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:future-dolphin"
+                ]
+              },
+              {
+                "id": "100000000000000103",
+                "title": "Alumni Dolphin",
+                "description": "Former CSUCI student.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:alumni-dolphin"
+                ]
+              },
+              {
+                "id": "100000000000000104",
+                "title": "Dolphin Friend",
+                "description": "Friend or community member.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:dolphin-friend"
+                ]
+              },
+              {
+                "id": "100000000000000105",
+                "title": "CSUCI Staff / Faculty",
+                "description": "University employee.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:csuci-staff-faculty"
+                ]
+              }
+            ],
+            "id": "100000000000000100",
+            "type": 0
+          },
+          {
+            "title": "What games are you interested in?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": true,
+            "options": [
+              {
+                "id": "100000000000000201",
+                "title": "Overwatch",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🛡️",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-overwatch"
+                ]
+              },
+              {
+                "id": "100000000000000202",
+                "title": "VALORANT",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🎯",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-valorant"
+                ]
+              },
+              {
+                "id": "100000000000000203",
+                "title": "Marvel Rivals",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "⚡",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-marvel-rivals"
+                ]
+              },
+              {
+                "id": "100000000000000204",
+                "title": "Deadlock",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🚦",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-deadlock"
+                ]
+              },
+              {
+                "id": "100000000000000205",
+                "title": "League of Legends",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🏆",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-league-of-legends"
+                ]
+              },
+              {
+                "id": "100000000000000206",
+                "title": "Rocket League",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🚗",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-rocket-league"
+                ]
+              },
+              {
+                "id": "100000000000000207",
+                "title": "Fortnite",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🪂",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-fortnite"
+                ]
+              },
+              {
+                "id": "100000000000000208",
+                "title": "Minecraft",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🧱",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-minecraft"
+                ]
+              },
+              {
+                "id": "100000000000000209",
+                "title": "Super Smash Bros.",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🥊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-super-smash-bros"
+                ]
+              },
+              {
+                "id": "100000000000000210",
+                "title": "Counter-Strike 2",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "💣",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-counter-strike-2"
+                ]
+              },
+              {
+                "id": "100000000000000211",
+                "title": "Apex Legends",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🛰️",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-apex-legends"
+                ]
+              },
+              {
+                "id": "100000000000000212",
+                "title": "Fighting Games",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🕹️",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-fighting-games"
+                ]
+              },
+              {
+                "id": "100000000000000213",
+                "title": "Other Games",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🎮",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-other-games"
+                ]
+              }
+            ],
+            "id": "100000000000000200",
+            "type": 0
+          },
+          {
+            "title": "What brings you to CSUCI Esports?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": true,
+            "options": [
+              {
+                "id": "100000000000000301",
+                "title": "Make friends and meet people",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:introductions"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000302",
+                "title": "Play casually",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-night-chat"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000303",
+                "title": "Compete on a team",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:team-information"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000304",
+                "title": "Attend campus events",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:event-announcements"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000305",
+                "title": "Visit the esports lounge",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:lounge-chat"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000306",
+                "title": "Create content or stream",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:content-creation"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000307",
+                "title": "Cast or broadcast esports",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:casting-opportunities"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000308",
+                "title": "Help organize the club",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:bulletin-board"
+                ],
+                "role_ids": []
+              }
+            ],
+            "id": "100000000000000300",
+            "type": 0
+          },
+          {
+            "title": "What updates would you like?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": false,
+            "options": [
+              {
+                "id": "100000000000000401",
+                "title": "Club events",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:event-announcements"
+                ],
+                "role_ids": [
+                  "@role:event-updates"
+                ]
+              },
+              {
+                "id": "100000000000000402",
+                "title": "Lounge updates",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:lounge-updates"
+                ],
+                "role_ids": [
+                  "@role:lounge-updates"
+                ]
+              },
+              {
+                "id": "100000000000000403",
+                "title": "Competitive matches",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:competitive-updates"
+                ],
+                "role_ids": [
+                  "@role:competitive-updates"
+                ]
+              },
+              {
+                "id": "100000000000000404",
+                "title": "Tryout opportunities",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:tryouts"
+                ],
+                "role_ids": [
+                  "@role:tryout-updates"
+                ]
+              },
+              {
+                "id": "100000000000000405",
+                "title": "Member streams",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:live-now"
+                ],
+                "role_ids": [
+                  "@role:stream-alerts"
+                ]
+              },
+              {
+                "id": "100000000000000406",
+                "title": "Game nights",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-night-chat"
+                ],
+                "role_ids": [
+                  "@role:game-night-alerts"
+                ]
+              },
+              {
+                "id": "100000000000000407",
+                "title": "Content creation opportunities",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:content-creation"
+                ],
+                "role_ids": [
+                  "@role:content-creator-opportunities"
+                ]
+              },
+              {
+                "id": "100000000000000408",
+                "title": "Looking for group",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:looking-for-group"
+                ],
+                "role_ids": [
+                  "@role:looking-for-group"
+                ]
+              }
+            ],
+            "id": "100000000000000400",
+            "type": 0
+          },
+          {
+            "title": "Want to share your pronouns?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": false,
+            "options": [
+              {
+                "id": "100000000000000501",
+                "title": "She / Her",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:she-her"
+                ]
+              },
+              {
+                "id": "100000000000000502",
+                "title": "He / Him",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:he-him"
+                ]
+              },
+              {
+                "id": "100000000000000503",
+                "title": "They / Them",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:they-them"
+                ]
+              },
+              {
+                "id": "100000000000000504",
+                "title": "Any Pronouns",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:any-pronouns"
+                ]
+              },
+              {
+                "id": "100000000000000505",
+                "title": "Ask Me",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:ask-me"
+                ]
+              }
+            ],
+            "id": "100000000000000500",
+            "type": 0
+          }
+        ],
+        "default_channel_ids": [
+          "@channel:welcome",
+          "@channel:rules",
+          "@channel:general",
+          "@channel:introductions",
+          "@channel:looking-for-group",
+          "@channel:lounge-chat",
+          "@channel:get-help"
+        ]
+      }
+    },
+    {
+      "label": "Upload emoji dolphin_celebrate",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_celebrate"
+      },
+      "file": "emojis\\dolphin_celebrate.png",
+      "sha256": "04801b633dde2af38dfb3c4a26bc881f892f57c882ad36b2f2695f2755e00778",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_confused",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_confused"
+      },
+      "file": "emojis\\dolphin_confused.png",
+      "sha256": "131f37982c260724d5ba5f2ef69483a65f4c6202b4f9203eed2b349a82da6926",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_curious",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_curious"
+      },
+      "file": "emojis\\dolphin_curious.png",
+      "sha256": "0a68c0622076d9999e4ff3d6271a266816856a31624615dbc4c26c0b398aea4c",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_determined",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_determined"
+      },
+      "file": "emojis\\dolphin_determined.png",
+      "sha256": "31cffd26cce6ea1e63d0c1af61a4322609f7a408a3d9d2e3780a322161001290",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_embarrassed",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_embarrassed"
+      },
+      "file": "emojis\\dolphin_embarrassed.png",
+      "sha256": "848d55ee4520dad29cc2f5dd62b281cf3cc3b20d2fc9943bce538423e2d2ed15",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_excited",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_excited"
+      },
+      "file": "emojis\\dolphin_excited.png",
+      "sha256": "cb7a65b09d9bc9d672e721ab6e27cc64abe75e8c4e1a486a513ab52fb539aeed",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_grateful",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_grateful"
+      },
+      "file": "emojis\\dolphin_grateful.png",
+      "sha256": "724453024d96b0feb9ca8ad6909272096578b1459cbe7c1841d1f757a33942bc",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_joy",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_joy"
+      },
+      "file": "emojis\\dolphin_joy.png",
+      "sha256": "fcaf917787d17bd9425ba2a4e2007e2e17df45ad8876a2db96ba21d44a39b070",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_sad",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_sad"
+      },
+      "file": "emojis\\dolphin_sad.png",
+      "sha256": "607d2cd19feeb68a141b9b4cc46933532c13f2b126fba351a63a89b66db4b8e8",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_surprise",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_surprise"
+      },
+      "file": "emojis\\dolphin_surprise.png",
+      "sha256": "914958279ee514b5d12de1f738db1bf9417115aa2a2f3f8a5c59605206f657a6",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_tired",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_tired"
+      },
+      "file": "emojis\\dolphin_tired.png",
+      "sha256": "ed0e20b7bb7900228f3760726c9f76df1d09385e116f615db9f3f27ec2a142cb",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji dolphin_welcome",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "dolphin_welcome"
+      },
+      "file": "emojis\\dolphin_welcome.png",
+      "sha256": "e0e8203b487fabd2de279f2abbe455025a9e9caea3323c9b11b16232c5d877d9",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload sticker Dolphin Celebrate",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/stickers",
+      "body": {
+        "name": "Dolphin Celebrate",
+        "description": "CSUCI Clubhouse mascot: Celebrate",
+        "tags": "🐬"
+      },
+      "file": "stickers\\dolphin_celebrate.png",
+      "sha256": "59a0e21bfd4cb4c746e10b7efa335203788b652e484791b7879af9e6a1a15cea",
+      "upload": "sticker"
+    },
+    {
+      "label": "Upload sticker Dolphin Confused",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/stickers",
+      "body": {
+        "name": "Dolphin Confused",
+        "description": "CSUCI Clubhouse mascot: Confused",
+        "tags": "🐬"
+      },
+      "file": "stickers\\dolphin_confused.png",
+      "sha256": "088dd97e4719233d1ed2c61ca27c2ac7f8d1584a8f58b996260be51b94e533e9",
+      "upload": "sticker"
+    },
+    {
+      "label": "Upload sticker Dolphin Determined",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/stickers",
+      "body": {
+        "name": "Dolphin Determined",
+        "description": "CSUCI Clubhouse mascot: Determined",
+        "tags": "🐬"
+      },
+      "file": "stickers\\dolphin_determined.png",
+      "sha256": "46fe22ab8ed29e88f17249448d2b879076a2a5caed9d233dad68d6d19406deef",
+      "upload": "sticker"
+    },
+    {
+      "label": "Upload sticker Dolphin Grateful",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/stickers",
+      "body": {
+        "name": "Dolphin Grateful",
+        "description": "CSUCI Clubhouse mascot: Grateful",
+        "tags": "🐬"
+      },
+      "file": "stickers\\dolphin_grateful.png",
+      "sha256": "405f8db29a62b7fecf88ad7ed834b17997d4513a6c652e7592ebf064663d3827",
+      "upload": "sticker"
+    },
+    {
+      "label": "Upload sticker Dolphin Welcome",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/stickers",
+      "body": {
+        "name": "Dolphin Welcome",
+        "description": "CSUCI Clubhouse mascot: Welcome",
+        "tags": "🐬"
+      },
+      "file": "stickers\\dolphin_welcome.png",
+      "sha256": "3eb80e3459fcd8ae08d6e5ef855b5eff9354172914cf35768bc41ba4390583c4",
+      "upload": "sticker"
+    },
+    {
+      "label": "Post resource: Welcome to CSUCI Esports",
+      "method": "POST",
+      "route": "/channels/@channel:welcome/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Welcome to CSUCI Esports",
+            "color": 1478399,
+            "description": "Pick your games in **Channels & Roles**. Introduce yourself in [[introductions]] or join a game in [[looking-for-group]].",
+            "image": {
+              "url": "attachment://welcome.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · welcome · 09af67af6103d560e5"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Club website",
+                "url": "https://www.ciesports.com/"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Campus esports",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "09af67af6103d560e5",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "welcome.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\welcome.png",
+      "sha256": "4dc59fecf93364877ddd26af288f4e305afe7e8fd25959979884b73dbc3e372e",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Join the Club",
+      "method": "POST",
+      "route": "/channels/@channel:join-the-club/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Join the Club",
+            "color": 1478399,
+            "description": "Current CSUCI students can register through CI Sync. Contact officers through the university esports page if you need help. A Discord profile role is self-selected and does not verify club membership.",
+            "image": {
+              "url": "attachment://join.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · join-the-club · 4b047136308f418c91"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Register in CI Sync",
+                "url": "https://csuci.campuslabs.com/engage/organization/ci-esports"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Contact CSUCI Esports",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "4b047136308f418c91",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "join.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\join.png",
+      "sha256": "7327104079aea77589c643b6b94d14b5bb5a85ed2bd80e032213daccbba42ddc",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Server Rules",
+      "method": "POST",
+      "route": "/channels/@channel:rules/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Server Rules",
+            "color": 1478399,
+            "description": "1. Treat others with respect. Harassment, threats, slurs and discriminatory behavior are prohibited.\n2. Keep school and personal information private. Never share student IDs, login credentials or anyone else’s information.\n3. Keep content appropriate for a campus community. Do not post sexual content, gore or graphic violence.\n4. No spam, scam links, cheating services or unsolicited advertising. Use designated promotion channels.\n5. Respect consent when recording, streaming or sharing someone else’s clips or messages.\n6. Contact moderators privately for help. Use CSUCI’s official channels for university or student conduct matters.\n7. Follow Discord’s Community Guidelines and applicable CSUCI policies.",
+            "image": {
+              "url": "attachment://rules.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · rules · 026243ad9de6960aec"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Discord Guidelines",
+                "url": "https://discord.com/guidelines"
+              }
+            ]
+          }
+        ],
+        "nonce": "026243ad9de6960aec",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "rules.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\rules.png",
+      "sha256": "f442bdd2ee7f63ce3e309edba46ce9c4fd472d8d82fa360e05d7e1bc8d2d3d90",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Resources",
+      "method": "POST",
+      "route": "/channels/@channel:resources/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Resources",
+            "color": 1478399,
+            "image": {
+              "url": "attachment://resources.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · resources · 6a1c7cb4141be6958c"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Club website",
+                "url": "https://www.ciesports.com/"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Campus esports",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Events",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Lounge",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Overwatch stats",
+                "url": "https://cvree.github.io/StatSparrOW/stats.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "6a1c7cb4141be6958c",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "resources.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\resources.png",
+      "sha256": "3f2dcc2150a7203697da8f5dccc7fe27a5d6beeee8834d38e094615fa30799b6",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Meet Your Officers",
+      "method": "POST",
+      "route": "/channels/@channel:meet-the-crew/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Meet Your Officers",
+            "color": 1478399,
+            "description": "Fall 2026–Spring 2027. Ask general questions in [[get-help]]. For private matters or officer contact, use the campus contact page.",
+            "fields": [
+              {
+                "name": "Executive Board",
+                "value": "**President** · cvree (Connor)\n**Vice President** · Nick\n**Treasurer** · Gabby | Mahina\n**Club Advisor** · sykeademic\n**Secretary** · Vacant"
+              },
+              {
+                "name": "Marketing and Media",
+                "value": "**Event Coordinator** · ChaosWolf113 (Zack)\n**Social Media / Marketing Lead** · frandon\n**Content Managers** · frandon, cvree (Connor), Will\n**Graphic Designers** · A_alienz0803, Farkuzu, Lucent"
+              },
+              {
+                "name": "Competitive Teams",
+                "value": "**Overwatch Captains** · soarin, Nick\n**Marvel Rivals Captain** · Lucent\n**VALORANT Captain** · Gabby | Mahina\n**League of Legends Captain** · Vacant"
+              },
+              {
+                "name": "Esports Lounge",
+                "value": "**Esports Lounge Director** · Lance Grange"
+              }
+            ],
+            "image": {
+              "url": "attachment://officers.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · meet-the-crew · 66c204aff014a8fd81"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Campus contact",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "66c204aff014a8fd81",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "officers.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\officers.png",
+      "sha256": "1df4ee1385e98b9d85f3010994dcc098ca9a4e5a5e27392ed2fa52b331b2bee9",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Club links",
+      "method": "POST",
+      "route": "/channels/@channel:socials/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Club links",
+            "color": 1478399,
+            "image": {
+              "url": "attachment://socials.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · socials · 2df182a46da5602ae5"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Club website",
+                "url": "https://www.ciesports.com/"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Instagram",
+                "url": "https://www.instagram.com/esportscsuci/"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Twitch",
+                "url": "https://www.twitch.tv/csuci_esports"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "YouTube",
+                "url": "https://www.youtube.com/@CSUCIesports"
+              }
+            ]
+          }
+        ],
+        "nonce": "2df182a46da5602ae5",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "socials.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\socials.png",
+      "sha256": "ab4f10db458b9a86cab330904aede7366fcc3c1e74d3ef9f2f6fdd40bf2fa034",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: FAQ",
+      "method": "POST",
+      "route": "/channels/@channel:faq/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "FAQ",
+            "color": 1478399,
+            "description": "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-information]].",
+            "footer": {
+              "text": "CSUCI resource · faq · 8d54ee41144e93741a"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "8d54ee41144e93741a",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Club Updates",
+      "method": "POST",
+      "route": "/channels/@channel:announcements/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Club Updates",
+            "color": 1478399,
+            "description": "Club news appears here. Adjust your update preferences in Channels & Roles.",
+            "footer": {
+              "text": "CSUCI resource · announcements · 879f11afbd3669a6de"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "879f11afbd3669a6de",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Upcoming Events",
+      "method": "POST",
+      "route": "/channels/@channel:event-announcements/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Upcoming Events",
+            "color": 1478399,
+            "description": "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.",
+            "image": {
+              "url": "attachment://events.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · event-announcements · 089f629b64b8aff43f"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Campus event calendar",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "089f629b64b8aff43f",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "events.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\events.png",
+      "sha256": "c9248b927ce85fae23cd3dc690b1cddbd4936d146ea1243ea9c7e11492d3264b",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Esports Lounge",
+      "method": "POST",
+      "route": "/channels/@channel:lounge-information/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Esports Lounge",
+            "color": 1478399,
+            "description": "The CSUCI Esports Lounge is in Trinity Hall. Check the university page for current hours and closures before visiting.",
+            "image": {
+              "url": "attachment://lounge.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · lounge-information · 4279514379e3dcf3d0"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Location and lounge hours",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "4279514379e3dcf3d0",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "lounge.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\lounge.png",
+      "sha256": "9d1458b71fa924aed3814ecca5502b6471b5194f45fbaf36c0313c3d8ff4be37",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Lounge Updates",
+      "method": "POST",
+      "route": "/channels/@channel:lounge-updates/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Lounge Updates",
+            "color": 1478399,
+            "description": "Check the university page for current hours. Officers can post day-of closures and schedule changes here.",
+            "footer": {
+              "text": "CSUCI resource · lounge-updates · 02b13bd16f4b0aac04"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Lounge hours",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "02b13bd16f4b0aac04",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Competitive Teams",
+      "method": "POST",
+      "route": "/channels/@channel:team-information/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Competitive Teams",
+            "color": 1478399,
+            "description": "The official spaces cover Overwatch, VALORANT and Marvel Rivals. Once a captain verifies your place on the roster, an officer can grant access. Game-interest roles are for community discovery.",
+            "image": {
+              "url": "attachment://teams.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · team-information · 0f5d7c27f52997de6a"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Get involved",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "0f5d7c27f52997de6a",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "teams.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\teams.png",
+      "sha256": "f2d986ba618cc20ba0e3ab70e14dc01cde757fa33760136ca3de60608e2d04ec",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Tryouts",
+      "method": "POST",
+      "route": "/channels/@channel:tryouts/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Tryouts",
+            "color": 1478399,
+            "description": "Official tryout windows and sign-up instructions will be posted here when confirmed. Choose Tryout Updates in Channels & Roles if you want reminders.",
+            "image": {
+              "url": "attachment://tryouts.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · tryouts · 3f60293ae5a0bcbe88"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "3f60293ae5a0bcbe88",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "tryouts.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\tryouts.png",
+      "sha256": "adfa73e6a179ee8475589f0279f3521816c069f2b6a50446d245085b478954a2",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Match Schedules",
+      "method": "POST",
+      "route": "/channels/@channel:match-schedules/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Match Schedules",
+            "color": 1478399,
+            "description": "Look here for confirmed fixtures. Match announcements should include date, time zone, opponent and a stream link when available.",
+            "footer": {
+              "text": "CSUCI resource · match-schedules · 825fb7fe6e9adc3f58"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "825fb7fe6e9adc3f58",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Competition Updates",
+      "method": "POST",
+      "route": "/channels/@channel:competitive-updates/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Competition Updates",
+            "color": 1478399,
+            "description": "Find confirmed results, fixtures and club team news. See [[team-information]] for roster access.",
+            "footer": {
+              "text": "CSUCI resource · competitive-updates · a15c8b57bffa3804a7"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "a15c8b57bffa3804a7",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Broadcast & Media",
+      "method": "POST",
+      "route": "/channels/@channel:broadcast-information/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Broadcast & Media",
+            "color": 1478399,
+            "description": "Start with [[casting-opportunities]] or [[content-creation]]. Get consent before recording other people or sharing their clips.",
+            "image": {
+              "url": "attachment://creators.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · broadcast-information · 01f3e60346f7641e8c"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Official Twitch",
+                "url": "https://www.twitch.tv/csuci_esports"
+              }
+            ]
+          }
+        ],
+        "nonce": "01f3e60346f7641e8c",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "creators.png"
+          }
+        ]
+      },
+      "file": "graphics\\export\\creators.png",
+      "sha256": "4a71cb8afa4758cc9c6b899b9fc91c74172a7521f5669e2130211cfea24a793c",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Club Streams",
+      "method": "POST",
+      "route": "/channels/@channel:live-now/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Club Streams",
+            "color": 1478399,
+            "description": "The official CSUCI Esports Twitch channel is linked below. Officers can share approved public streams here.",
+            "footer": {
+              "text": "CSUCI resource · live-now · 78a98e9356d8562350"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Watch on Twitch",
+                "url": "https://www.twitch.tv/csuci_esports"
+              }
+            ]
+          }
+        ],
+        "nonce": "78a98e9356d8562350",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Report a Problem",
+      "method": "POST",
+      "route": "/channels/@channel:report-a-problem/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Report a Problem",
+            "color": 1478399,
+            "description": "Use Discord’s built-in Report action on the relevant message when appropriate. Contact a moderator privately or use CSUCI’s official esports contact page. Keep reports, personal information and student records out of public channels.",
+            "footer": {
+              "text": "CSUCI resource · report-a-problem · 4b471237f02d5ed73f"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Campus contact",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html"
+              }
+            ]
+          }
+        ],
+        "nonce": "4b471237f02d5ed73f",
+        "enforce_nonce": true
+      }
+    },
+    {
+      "label": "Post resource: Officer Handover",
+      "method": "POST",
+      "route": "/channels/@channel:officer-hub/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Officer Handover",
+            "color": 1478399,
+            "description": "Review the local officer handbook for role assignment, event planning, private moderation and CI Sync procedures.",
+            "footer": {
+              "text": "CSUCI resource · officer-hub · d4d0126817c574780e"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "d4d0126817c574780e",
+        "enforce_nonce": true
+      }
+    }
+  ],
+  "approval": "622ffc8f56411b58efe8e3358770a506f01b5cb08babde5c5069b48507be0fa7"
+}

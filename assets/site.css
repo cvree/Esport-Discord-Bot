@@ -1,0 +1,55 @@
+@font-face{font-family:Fredoka;src:url("FONT_PATHFredoka.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:DM Sans;src:url("FONT_PATHDMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
+:root{color:#091725;background:#f2faff;font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;scroll-behavior:smooth}
+*{box-sizing:border-box}
+a{color:#154f85;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ad6500;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;width:calc(100% - 2rem);margin-inline:auto}
+.top{min-height:88px;display:flex;align-items:center;gap:.8rem;font-weight:800;flex-wrap:wrap;padding-block:.8rem}
+.top nav{margin-left:auto}
+.logo{border-radius:20px}
+.nav{display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}
+.hero .nav{margin-top:1.25rem}
+.hero{min-height:min(450px,70vh);padding:clamp(1.4rem,6vw,5rem);border:1px solid #95c9ef;border-radius:clamp(1.4rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.72fr);align-items:center;background:radial-gradient(ellipse at 90% 34%,#bae9fa 0,#e0f2ff 54%,#dcf8ef 100%);overflow:hidden}
+.hero img{width:min(96%,370px);justify-self:center}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.03;margin:0;font-weight:650}
+h1{font-size:clamp(3.1rem,9.8vw,7.2rem);letter-spacing:-.044em}
+h2{font-size:clamp(2rem,4.7vw,3.45rem);margin-bottom:1.1rem;letter-spacing:-.025em}
+h3{font-size:1.42rem;margin:1.35rem 0 .6rem}
+p{margin:.65rem 0 1rem}
+.hero p{font-size:clamp(.98rem,2.3vw,1.28rem);max-width:32ch;color:#163348}
+.button,.pill{display:inline-block;border-radius:999px;padding:.55rem .95rem;min-height:44px;align-content:center;text-decoration:none;font-weight:750}
+.button{background:#091725;color:white}
+.pill{border:1px solid #74a9cb;background:#f5fbff}
+.pill:hover,.button:hover{text-decoration:underline}
+.tiles,.gallery,.split{display:grid;gap:1rem}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));margin:1.35rem 0}
+.tile{display:grid;align-content:start;min-height:114px;border:1px solid #c6e0f1;background:white;border-radius:1.3rem;padding:1rem;color:#091725;text-decoration:none}
+a.tile:hover{border-color:#167bb7;background:#e8f7ff}
+.tile strong{font-size:1.15rem}.tile small{color:#29495e;font-size:.92rem}.tile span{font-size:1.25rem}
+.socials{justify-content:center;margin-top:1.5rem}
+section:not(.hero){margin-top:clamp(2.3rem,6vw,5rem);scroll-margin-top:2rem}
+.split,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+details{border:1px solid #c6e0f1;background:white;border-radius:.9rem;margin-bottom:.5rem}
+summary{cursor:pointer;padding:.7rem .9rem;font-weight:750;min-height:44px}
+summary span,li>span{float:right;color:#254e68;font-size:.84rem;font-weight:650}
+.clean{list-style:none;margin:0;padding:0}
+.clean li{padding:.45rem .9rem;border-top:1px solid #e3f0fa;overflow:auto}
+.clean small{display:block;color:#29495e}
+.clean i{display:inline-block;width:1rem;height:1rem;border-radius:50%;background:var(--role);border:1px solid #97afc0;vertical-align:-.1em;margin-right:.55rem}
+.scroll{max-height:335px;overflow:auto;background:white;border-radius:.8rem}
+.palette{background:white;border-radius:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr));margin-bottom:1rem}
+.gallery figure,.mascots figure{margin:0;background:white;border-radius:1.2rem;overflow:hidden;border:1px solid #c6e0f1}
+.gallery figure img{aspect-ratio:auto;width:100%}
+.download{display:block;padding:.65rem 1rem;font-weight:700;min-height:44px}
+.mascots{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:.7rem}
+.mascots figure{text-align:center;padding:.55rem}
+.mascots img{max-width:86px;margin:auto}
+.app{padding:0 1rem 1rem;max-width:75ch}
+footer{padding:2rem 0;color:#163348}
+.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:1rem;z-index:4}
+.skip:focus{top:1rem}
+@media(max-width:660px){.split,.gallery{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hero img{max-width:225px;margin-top:.5rem}.top nav{width:100%;margin-left:0}.top{min-height:0}.hero h1{line-height:.93}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}

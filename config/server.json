@@ -1,0 +1,1420 @@
+{
+  "name": "CSUCI Esport 2027",
+  "guild_id": "1582189447003246694",
+  "builder_id": "1582190403208216689",
+  "description": "CSUCI Esports Club Discord for games, competitive teams, campus events, and the Esports Lounge.",
+  "icon_sha256": "bd6b621f0aff4f0cf2c69f61d334647658682b4f50d39a7f26c6fb13afa94718",
+  "roles": [
+    {
+      "key": "president",
+      "name": "President",
+      "kind": "executive",
+      "color": 16766556
+    },
+    {
+      "key": "vice-president",
+      "name": "Vice President",
+      "kind": "executive",
+      "color": 16766556
+    },
+    {
+      "key": "treasurer",
+      "name": "Treasurer",
+      "kind": "executive",
+      "color": 16766556
+    },
+    {
+      "key": "secretary",
+      "name": "Secretary",
+      "kind": "executive",
+      "color": 16766556
+    },
+    {
+      "key": "club-advisor",
+      "name": "Club Advisor",
+      "kind": "executive",
+      "color": 16766556
+    },
+    {
+      "key": "esports-lounge-director",
+      "name": "Esports Lounge Director",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "officer",
+      "name": "Officer",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "moderator",
+      "name": "Moderator",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "event-coordinator",
+      "name": "Event Coordinator",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "social-media-marketing-lead",
+      "name": "Social Media / Marketing Lead",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "content-manager",
+      "name": "Content Manager",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "graphic-designer",
+      "name": "Graphic Designer",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "broadcast-team",
+      "name": "Broadcast Team",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "team-captain",
+      "name": "Team Captain",
+      "kind": "staff",
+      "color": 5163775
+    },
+    {
+      "key": "overwatch-team",
+      "name": "Overwatch Team",
+      "kind": "team",
+      "color": 6597375
+    },
+    {
+      "key": "valorant-team",
+      "name": "VALORANT Team",
+      "kind": "team",
+      "color": 6597375
+    },
+    {
+      "key": "marvel-rivals-team",
+      "name": "Marvel Rivals Team",
+      "kind": "team",
+      "color": 6597375
+    },
+    {
+      "key": "verified-club-member",
+      "name": "Verified Club Member",
+      "kind": "verified",
+      "color": 9167568
+    },
+    {
+      "key": "current-dolphin",
+      "name": "Current Dolphin",
+      "kind": "identity",
+      "color": 0
+    },
+    {
+      "key": "future-dolphin",
+      "name": "Future Dolphin",
+      "kind": "identity",
+      "color": 0
+    },
+    {
+      "key": "alumni-dolphin",
+      "name": "Alumni Dolphin",
+      "kind": "identity",
+      "color": 0
+    },
+    {
+      "key": "dolphin-friend",
+      "name": "Dolphin Friend",
+      "kind": "identity",
+      "color": 0
+    },
+    {
+      "key": "csuci-staff-faculty",
+      "name": "CSUCI Staff / Faculty",
+      "kind": "identity",
+      "color": 0
+    },
+    {
+      "key": "game-overwatch",
+      "name": "Game · Overwatch",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-valorant",
+      "name": "Game · VALORANT",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-marvel-rivals",
+      "name": "Game · Marvel Rivals",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-deadlock",
+      "name": "Game · Deadlock",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-league-of-legends",
+      "name": "Game · League of Legends",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-rocket-league",
+      "name": "Game · Rocket League",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-fortnite",
+      "name": "Game · Fortnite",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-minecraft",
+      "name": "Game · Minecraft",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-super-smash-bros",
+      "name": "Game · Super Smash Bros.",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-counter-strike-2",
+      "name": "Game · Counter-Strike 2",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-apex-legends",
+      "name": "Game · Apex Legends",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-fighting-games",
+      "name": "Game · Fighting Games",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "game-other-games",
+      "name": "Game · Other Games",
+      "kind": "game",
+      "color": 0
+    },
+    {
+      "key": "event-updates",
+      "name": "Event Updates",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "lounge-updates",
+      "name": "Lounge Updates",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "competitive-updates",
+      "name": "Competitive Updates",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "tryout-updates",
+      "name": "Tryout Updates",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "stream-alerts",
+      "name": "Stream Alerts",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "game-night-alerts",
+      "name": "Game Night Alerts",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "looking-for-group",
+      "name": "Looking for Group",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "content-creator-opportunities",
+      "name": "Content Creator Opportunities",
+      "kind": "notification",
+      "color": 0
+    },
+    {
+      "key": "she-her",
+      "name": "She / Her",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "he-him",
+      "name": "He / Him",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "they-them",
+      "name": "They / Them",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "any-pronouns",
+      "name": "Any Pronouns",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "ask-me",
+      "name": "Ask Me",
+      "kind": "pronoun",
+      "color": 0
+    }
+  ],
+  "categories": [
+    {
+      "key": "start-here",
+      "name": "Start Here",
+      "policy": "read",
+      "channels": [
+        {
+          "key": "welcome",
+          "name": "welcome",
+          "type": 0,
+          "policy": "read",
+          "topic": "Rules, introductions, and game roles."
+        },
+        {
+          "key": "join-the-club",
+          "name": "join-the-club",
+          "type": 0,
+          "policy": "read",
+          "topic": "Register through CI Sync and learn how club membership works."
+        },
+        {
+          "key": "rules",
+          "name": "rules",
+          "type": 0,
+          "policy": "read",
+          "topic": "Community rules and reporting routes."
+        },
+        {
+          "key": "resources",
+          "name": "resources",
+          "type": 0,
+          "policy": "read",
+          "topic": "Official university and community links."
+        },
+        {
+          "key": "meet-the-crew",
+          "name": "meet-the-crew",
+          "type": 0,
+          "policy": "read",
+          "topic": "Fall 2026–Spring 2027 officer directory and contact routes."
+        },
+        {
+          "key": "socials",
+          "name": "socials",
+          "type": 0,
+          "policy": "read",
+          "topic": "Club social media and streams."
+        },
+        {
+          "key": "faq",
+          "name": "faq",
+          "type": 0,
+          "policy": "read",
+          "topic": "Answers about joining, practice, lounge access and roles."
+        }
+      ]
+    },
+    {
+      "key": "announcements",
+      "name": "Announcements",
+      "policy": "read",
+      "channels": [
+        {
+          "key": "announcements",
+          "name": "announcements",
+          "type": 5,
+          "policy": "read",
+          "topic": "Club announcements and important notices."
+        },
+        {
+          "key": "lounge-updates",
+          "name": "lounge-updates",
+          "type": 5,
+          "policy": "read",
+          "topic": "Hours changes, closures and lounge events."
+        },
+        {
+          "key": "event-announcements",
+          "name": "event-announcements",
+          "type": 5,
+          "policy": "read",
+          "topic": "Upcoming club events and RSVP details."
+        },
+        {
+          "key": "competitive-updates",
+          "name": "competitive-updates",
+          "type": 5,
+          "policy": "read",
+          "topic": "Match results and official competition announcements."
+        },
+        {
+          "key": "bulletin-board",
+          "name": "bulletin-board",
+          "type": 0,
+          "policy": "read",
+          "topic": "Campus announcements and club opportunities."
+        }
+      ]
+    },
+    {
+      "key": "community",
+      "name": "Community",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "general",
+          "name": "general",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Talk games, campus and club life."
+        },
+        {
+          "key": "introductions",
+          "name": "introductions",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Introduce yourself with a nickname and favorite game. Share only what feels comfortable."
+        },
+        {
+          "key": "looking-for-group",
+          "name": "looking-for-group",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Post the game, mode, players needed, and time zone."
+        },
+        {
+          "key": "gaming-clips",
+          "name": "gaming-clips",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Share a clip you have permission to post."
+        },
+        {
+          "key": "media-and-memes",
+          "name": "media-and-memes",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Share gaming memes and community media."
+        },
+        {
+          "key": "game-night-chat",
+          "name": "game-night-chat",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Talk about club game nights."
+        },
+        {
+          "key": "suggestions",
+          "name": "suggestions",
+          "type": 15,
+          "policy": "talk",
+          "topic": "Start one discussion per suggestion."
+        },
+        {
+          "key": "self-promo",
+          "name": "self-promo",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Share your own gaming or creative work."
+        }
+      ]
+    },
+    {
+      "key": "esports-lounge",
+      "name": "Esports Lounge",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "lounge-chat",
+          "name": "lounge-chat",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Talk with lounge visitors and share campus gaming plans."
+        },
+        {
+          "key": "lounge-information",
+          "name": "lounge-information",
+          "type": 0,
+          "policy": "read",
+          "topic": "Find the official university lounge location and hours."
+        },
+        {
+          "key": "lounge-support",
+          "name": "lounge-support",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Ask general lounge questions. Keep account and student information private."
+        }
+      ]
+    },
+    {
+      "key": "games",
+      "name": "Games",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "game-forum",
+          "name": "game-forum",
+          "type": 15,
+          "policy": "talk",
+          "topic": "Browse by game tag. Use #looking-for-group to recruit players."
+        }
+      ]
+    },
+    {
+      "key": "competitive-esports",
+      "name": "Competitive Esports",
+      "policy": "read",
+      "channels": [
+        {
+          "key": "team-information",
+          "name": "team-information",
+          "type": 0,
+          "policy": "read",
+          "topic": "Learn how official team rosters and practices work."
+        },
+        {
+          "key": "tryouts",
+          "name": "tryouts",
+          "type": 0,
+          "policy": "read",
+          "topic": "Official tryout dates and instructions."
+        },
+        {
+          "key": "match-schedules",
+          "name": "match-schedules",
+          "type": 0,
+          "policy": "read",
+          "topic": "Match dates, opponents, and streams."
+        }
+      ]
+    },
+    {
+      "key": "overwatch-team",
+      "name": "Overwatch Team",
+      "policy": "overwatch-team",
+      "channels": [
+        {
+          "key": "overwatch-team-chat",
+          "name": "overwatch-team-chat",
+          "type": 0,
+          "policy": "overwatch-team",
+          "topic": "Private roster discussion."
+        },
+        {
+          "key": "overwatch-practice-plans",
+          "name": "overwatch-practice-plans",
+          "type": 0,
+          "policy": "overwatch-team",
+          "topic": "Practice plans, scrims and review."
+        },
+        {
+          "key": "overwatch-practice",
+          "name": "Overwatch Practice",
+          "type": 2,
+          "policy": "overwatch-team"
+        }
+      ]
+    },
+    {
+      "key": "valorant-team",
+      "name": "VALORANT Team",
+      "policy": "valorant-team",
+      "channels": [
+        {
+          "key": "valorant-team-chat",
+          "name": "valorant-team-chat",
+          "type": 0,
+          "policy": "valorant-team",
+          "topic": "Private roster discussion."
+        },
+        {
+          "key": "valorant-practice-plans",
+          "name": "valorant-practice-plans",
+          "type": 0,
+          "policy": "valorant-team",
+          "topic": "Practice plans, scrims and review."
+        },
+        {
+          "key": "valorant-practice",
+          "name": "VALORANT Practice",
+          "type": 2,
+          "policy": "valorant-team"
+        }
+      ]
+    },
+    {
+      "key": "marvel-rivals-team",
+      "name": "Marvel Rivals Team",
+      "policy": "marvel-rivals-team",
+      "channels": [
+        {
+          "key": "marvel-rivals-team-chat",
+          "name": "marvel-rivals-team-chat",
+          "type": 0,
+          "policy": "marvel-rivals-team",
+          "topic": "Private roster discussion."
+        },
+        {
+          "key": "marvel-rivals-practice-plans",
+          "name": "marvel-rivals-practice-plans",
+          "type": 0,
+          "policy": "marvel-rivals-team",
+          "topic": "Practice plans, scrims and review."
+        },
+        {
+          "key": "marvel-rivals-practice",
+          "name": "Marvel Rivals Practice",
+          "type": 2,
+          "policy": "marvel-rivals-team"
+        }
+      ]
+    },
+    {
+      "key": "broadcast-and-media",
+      "name": "Broadcast and Media",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "broadcast-information",
+          "name": "broadcast-information",
+          "type": 0,
+          "policy": "read",
+          "topic": "Club broadcast workflow and links."
+        },
+        {
+          "key": "casting-opportunities",
+          "name": "casting-opportunities",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Find casting opportunities."
+        },
+        {
+          "key": "content-creation",
+          "name": "content-creation",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Collaborate on streams, videos and graphics."
+        },
+        {
+          "key": "live-now",
+          "name": "live-now",
+          "type": 0,
+          "policy": "read",
+          "topic": "Official streams and approved public links."
+        },
+        {
+          "key": "media-team",
+          "name": "media-team",
+          "type": 0,
+          "policy": "media",
+          "topic": "Private media and broadcast coordination."
+        }
+      ]
+    },
+    {
+      "key": "play-together",
+      "name": "Play Together",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "general-hangout",
+          "name": "General Hangout",
+          "type": 2,
+          "policy": "talk"
+        },
+        {
+          "key": "gaming-lounge",
+          "name": "Gaming Lounge",
+          "type": 2,
+          "policy": "talk"
+        },
+        {
+          "key": "study-and-chill",
+          "name": "Study and Chill",
+          "type": 2,
+          "policy": "talk"
+        },
+        {
+          "key": "watch-party",
+          "name": "Watch Party",
+          "type": 2,
+          "policy": "talk"
+        },
+        {
+          "key": "join-to-create",
+          "name": "Join to Create",
+          "type": 2,
+          "policy": "talk"
+        }
+      ]
+    },
+    {
+      "key": "community-activities",
+      "name": "Community Activities",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "bot-commands",
+          "name": "bot-commands",
+          "type": 0,
+          "policy": "talk",
+          "topic": "DOLPHIN commands and bot activities."
+        },
+        {
+          "key": "trivia",
+          "name": "trivia",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Post a gaming trivia question or play with DOLPHIN."
+        },
+        {
+          "key": "community-polls",
+          "name": "community-polls",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Discuss and vote in Discord polls."
+        }
+      ]
+    },
+    {
+      "key": "support",
+      "name": "Support",
+      "policy": "talk",
+      "channels": [
+        {
+          "key": "get-help",
+          "name": "get-help",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Ask public questions without sharing registration or personal details."
+        },
+        {
+          "key": "report-a-problem",
+          "name": "report-a-problem",
+          "type": 0,
+          "policy": "read",
+          "topic": "Use Discord’s report feature or contact club staff privately."
+        }
+      ]
+    },
+    {
+      "key": "officers-and-staff",
+      "name": "Officers and Staff",
+      "policy": "officer",
+      "channels": [
+        {
+          "key": "officer-hub",
+          "name": "officer-hub",
+          "type": 0,
+          "policy": "officer",
+          "topic": "Officer reference messages and handover."
+        },
+        {
+          "key": "officer-chat",
+          "name": "officer-chat",
+          "type": 0,
+          "policy": "officer",
+          "topic": "Private officer discussion."
+        },
+        {
+          "key": "event-planning",
+          "name": "event-planning",
+          "type": 0,
+          "policy": "event",
+          "topic": "Plan club events."
+        },
+        {
+          "key": "marketing-planning",
+          "name": "marketing-planning",
+          "type": 0,
+          "policy": "media",
+          "topic": "Plan club promotion."
+        },
+        {
+          "key": "competitive-planning",
+          "name": "competitive-planning",
+          "type": 0,
+          "policy": "competitive",
+          "topic": "Captains’ coordination for official teams."
+        },
+        {
+          "key": "membership-administration",
+          "name": "membership-administration",
+          "type": 0,
+          "policy": "executive",
+          "topic": "Discuss workflows. Student records stay in CI Sync."
+        },
+        {
+          "key": "moderation-alerts",
+          "name": "moderation-alerts",
+          "type": 0,
+          "policy": "moderation",
+          "topic": "Private AutoMod alerts."
+        },
+        {
+          "key": "moderation-logs",
+          "name": "moderation-logs",
+          "type": 0,
+          "policy": "moderation",
+          "topic": "Minimal operational moderation records."
+        },
+        {
+          "key": "bot-management",
+          "name": "bot-management",
+          "type": 0,
+          "policy": "executive",
+          "topic": "Deployment notes and bot permissions."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "name": "Overwatch",
+      "role": "game-overwatch"
+    },
+    {
+      "name": "VALORANT",
+      "role": "game-valorant"
+    },
+    {
+      "name": "Marvel Rivals",
+      "role": "game-marvel-rivals"
+    },
+    {
+      "name": "Deadlock",
+      "role": "game-deadlock"
+    },
+    {
+      "name": "League of Legends",
+      "role": "game-league-of-legends"
+    },
+    {
+      "name": "Rocket League",
+      "role": "game-rocket-league"
+    },
+    {
+      "name": "Fortnite",
+      "role": "game-fortnite"
+    },
+    {
+      "name": "Minecraft",
+      "role": "game-minecraft"
+    },
+    {
+      "name": "Super Smash Bros.",
+      "role": "game-super-smash-bros"
+    },
+    {
+      "name": "Counter-Strike 2",
+      "role": "game-counter-strike-2"
+    },
+    {
+      "name": "Apex Legends",
+      "role": "game-apex-legends"
+    },
+    {
+      "name": "Fighting Games",
+      "role": "game-fighting-games"
+    },
+    {
+      "name": "Other Games",
+      "role": "game-other-games"
+    }
+  ],
+  "competitive": [
+    {
+      "name": "Overwatch",
+      "roster_role": "overwatch-team"
+    },
+    {
+      "name": "VALORANT",
+      "roster_role": "valorant-team"
+    },
+    {
+      "name": "Marvel Rivals",
+      "roster_role": "marvel-rivals-team"
+    }
+  ],
+  "onboarding": {
+    "defaults": [
+      "welcome",
+      "rules",
+      "general",
+      "introductions",
+      "looking-for-group",
+      "lounge-chat",
+      "get-help"
+    ],
+    "prompts": [
+      {
+        "title": "What best describes you?",
+        "required": true,
+        "single_select": true,
+        "in_onboarding": true,
+        "options": [
+          {
+            "title": "Current Dolphin",
+            "description": "Current CSUCI student.",
+            "roles": [
+              "current-dolphin"
+            ],
+            "channels": [],
+            "emoji": "🐬"
+          },
+          {
+            "title": "Future Dolphin",
+            "description": "Interested in attending CSUCI.",
+            "roles": [
+              "future-dolphin"
+            ],
+            "channels": [],
+            "emoji": "🐬"
+          },
+          {
+            "title": "Alumni Dolphin",
+            "description": "Former CSUCI student.",
+            "roles": [
+              "alumni-dolphin"
+            ],
+            "channels": [],
+            "emoji": "🐬"
+          },
+          {
+            "title": "Dolphin Friend",
+            "description": "Friend or community member.",
+            "roles": [
+              "dolphin-friend"
+            ],
+            "channels": [],
+            "emoji": "🐬"
+          },
+          {
+            "title": "CSUCI Staff / Faculty",
+            "description": "University employee.",
+            "roles": [
+              "csuci-staff-faculty"
+            ],
+            "channels": [],
+            "emoji": "🐬"
+          }
+        ]
+      },
+      {
+        "title": "What games are you interested in?",
+        "required": false,
+        "single_select": false,
+        "in_onboarding": true,
+        "options": [
+          {
+            "title": "Overwatch",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-overwatch"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🛡️"
+          },
+          {
+            "title": "VALORANT",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-valorant"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🎯"
+          },
+          {
+            "title": "Marvel Rivals",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-marvel-rivals"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "⚡"
+          },
+          {
+            "title": "Deadlock",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-deadlock"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🚦"
+          },
+          {
+            "title": "League of Legends",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-league-of-legends"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🏆"
+          },
+          {
+            "title": "Rocket League",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-rocket-league"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🚗"
+          },
+          {
+            "title": "Fortnite",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-fortnite"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🪂"
+          },
+          {
+            "title": "Minecraft",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-minecraft"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🧱"
+          },
+          {
+            "title": "Super Smash Bros.",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-super-smash-bros"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🥊"
+          },
+          {
+            "title": "Counter-Strike 2",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-counter-strike-2"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "💣"
+          },
+          {
+            "title": "Apex Legends",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-apex-legends"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🛰️"
+          },
+          {
+            "title": "Fighting Games",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-fighting-games"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🕹️"
+          },
+          {
+            "title": "Other Games",
+            "description": "Add the game forum and an interest role.",
+            "roles": [
+              "game-other-games"
+            ],
+            "channels": [
+              "game-forum"
+            ],
+            "emoji": "🎮"
+          }
+        ]
+      },
+      {
+        "title": "What brings you to CSUCI Esports?",
+        "required": false,
+        "single_select": false,
+        "in_onboarding": true,
+        "options": [
+          {
+            "title": "Make friends and meet people",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "introductions"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Play casually",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "game-night-chat"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Compete on a team",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "team-information"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Attend campus events",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "event-announcements"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Visit the esports lounge",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "lounge-chat"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Create content or stream",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "content-creation"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Cast or broadcast esports",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "casting-opportunities"
+            ],
+            "emoji": "🌊"
+          },
+          {
+            "title": "Help organize the club",
+            "description": "Add the matching channel.",
+            "roles": [],
+            "channels": [
+              "bulletin-board"
+            ],
+            "emoji": "🌊"
+          }
+        ]
+      },
+      {
+        "title": "What updates would you like?",
+        "required": false,
+        "single_select": false,
+        "in_onboarding": false,
+        "options": [
+          {
+            "title": "Club events",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "event-updates"
+            ],
+            "channels": [
+              "event-announcements"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Lounge updates",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "lounge-updates"
+            ],
+            "channels": [
+              "lounge-updates"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Competitive matches",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "competitive-updates"
+            ],
+            "channels": [
+              "competitive-updates"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Tryout opportunities",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "tryout-updates"
+            ],
+            "channels": [
+              "tryouts"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Member streams",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "stream-alerts"
+            ],
+            "channels": [
+              "live-now"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Game nights",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "game-night-alerts"
+            ],
+            "channels": [
+              "game-night-chat"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Content creation opportunities",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "content-creator-opportunities"
+            ],
+            "channels": [
+              "content-creation"
+            ],
+            "emoji": "🔔"
+          },
+          {
+            "title": "Looking for group",
+            "description": "Opt in to this notification category.",
+            "roles": [
+              "looking-for-group"
+            ],
+            "channels": [
+              "looking-for-group"
+            ],
+            "emoji": "🔔"
+          }
+        ]
+      },
+      {
+        "title": "Want to share your pronouns?",
+        "required": false,
+        "single_select": false,
+        "in_onboarding": false,
+        "options": [
+          {
+            "title": "She / Her",
+            "description": "Optional profile role.",
+            "roles": [
+              "she-her"
+            ],
+            "channels": [],
+            "emoji": "💬"
+          },
+          {
+            "title": "He / Him",
+            "description": "Optional profile role.",
+            "roles": [
+              "he-him"
+            ],
+            "channels": [],
+            "emoji": "💬"
+          },
+          {
+            "title": "They / Them",
+            "description": "Optional profile role.",
+            "roles": [
+              "they-them"
+            ],
+            "channels": [],
+            "emoji": "💬"
+          },
+          {
+            "title": "Any Pronouns",
+            "description": "Optional profile role.",
+            "roles": [
+              "any-pronouns"
+            ],
+            "channels": [],
+            "emoji": "💬"
+          },
+          {
+            "title": "Ask Me",
+            "description": "Optional profile role.",
+            "roles": [
+              "ask-me"
+            ],
+            "channels": [],
+            "emoji": "💬"
+          }
+        ]
+      }
+    ]
+  },
+  "rules": [
+    "Treat others with respect. Harassment, threats, slurs and discriminatory behavior are prohibited.",
+    "Keep school and personal information private. Never share student IDs, login credentials or anyone else’s information.",
+    "Keep content appropriate for a campus community. Do not post sexual content, gore or graphic violence.",
+    "No spam, scam links, cheating services or unsolicited advertising. Use designated promotion channels.",
+    "Respect consent when recording, streaming or sharing someone else’s clips or messages.",
+    "Contact moderators privately for help. Use CSUCI’s official channels for university or student conduct matters.",
+    "Follow Discord’s Community Guidelines and applicable CSUCI policies."
+  ],
+  "links": {
+    "register": "https://csuci.campuslabs.com/engage/organization/ci-esports",
+    "engage": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html",
+    "events": "https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html",
+    "lounge": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html",
+    "teams": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html",
+    "contact": "https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html",
+    "instagram": "https://www.instagram.com/esportscsuci/",
+    "youtube": "https://www.youtube.com/@CSUCIesports",
+    "twitch": "https://www.twitch.tv/csuci_esports",
+    "legacyDiscord": "https://discord.gg/EJbdJmSChr",
+    "club": "https://www.ciesports.com/",
+    "stats": "https://cvree.github.io/StatSparrOW/stats.html",
+    "stagingInvite": null
+  },
+  "roster": {
+    "term": "Fall 2026–Spring 2027",
+    "Executive Board": [
+      [
+        "President",
+        "cvree (Connor)"
+      ],
+      [
+        "Vice President",
+        "Nick"
+      ],
+      [
+        "Treasurer",
+        "Gabby | Mahina"
+      ],
+      [
+        "Club Advisor",
+        "sykeademic"
+      ],
+      [
+        "Secretary",
+        "Vacant"
+      ]
+    ],
+    "Marketing and Media": [
+      [
+        "Event Coordinator",
+        "ChaosWolf113 (Zack)"
+      ],
+      [
+        "Social Media / Marketing Lead",
+        "frandon"
+      ],
+      [
+        "Content Managers",
+        "frandon, cvree (Connor), Will"
+      ],
+      [
+        "Graphic Designers",
+        "A_alienz0803, Farkuzu, Lucent"
+      ]
+    ],
+    "Competitive Teams": [
+      [
+        "Overwatch Captains",
+        "soarin, Nick"
+      ],
+      [
+        "Marvel Rivals Captain",
+        "Lucent"
+      ],
+      [
+        "VALORANT Captain",
+        "Gabby | Mahina"
+      ],
+      [
+        "League of Legends Captain",
+        "Vacant"
+      ]
+    ],
+    "Esports Lounge": [
+      [
+        "Esports Lounge Director",
+        "Lance Grange"
+      ]
+    ]
+  }
+}

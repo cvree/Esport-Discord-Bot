@@ -1,0 +1,133 @@
+"""Build a self-contained Pages-ready link hub and the local project gallery."""
+
+from html import escape as esc
+import shutil
+
+from src.model import ROOT, LOGO, PRIVATE, load_config, read_json
+
+
+def page(title, body, css):
+    return (f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CSUCI Esports club links and Discord resources">
+<title>{esc(title)}</title><link rel="stylesheet" href="{css}"></head>
+<body><a class="skip" href="#main">Skip to content</a>{body}</body></html>
+""")
+
+
+def link(url, label, style=""):
+    cl = f' class="{style}"' if style else ""
+    return f'<a{cl} href="{esc(url, quote=True)}">{esc(label)}</a>'
+
+
+def logo(src):
+    return f'<img src="{src}" width="52" height="52" alt="" class="logo">'
+
+
+def hub(cfg):
+    links = cfg["links"]
+    cards = [
+        ("Club website", links["club"], "ciesports.com", "🌐"),
+        ("Register for the club", links["register"], "CI Sync", "🎮"),
+        ("Upcoming events", links["events"], "", "📅"),
+        ("Esports Lounge", links["lounge"], "Trinity Hall hours and directions", "🌊"),
+        ("Competitive teams", links["teams"], "", "🏆"),
+        ("Contact officers", links["contact"], "", "💬"),
+        ("Volunteer with the club", links["contact"], "Casting, design, and events", "⭐"),
+        ("Overwatch statistics", links["stats"], "Community project", "📊"),
+        ("Join Discord", links["stagingInvite"] or links["engage"],
+         "Via the CSUCI Esports page" if not links["stagingInvite"] else "", "🐬"),
+    ]
+    tiles = "".join(f'<a class="tile" href="{esc(url)}"><span aria-hidden="true">{icon}</span>'
+                    f'<strong>{esc(label)}</strong>' +
+                    (f'<small>{esc(body)}</small>' if body else '') + '</a>'
+                    for label, url, body, icon in cards)
+    social = "".join(link(links[k], k.title(), "pill") for k in ("instagram", "twitch", "youtube"))
+    content = f"""<header class="top wrap">{logo("media/logo.jpg")}<span>CSUCI Esports</span></header>
+<main id="main" class="wrap">
+<section class="hero"><div><h1>CSUCI<br>Esports</h1>
+<div class="nav">{link(links["register"],"Register in CI Sync","button")}</div>
+</div><img src="media/dolphin.png" width="320" height="320" alt=""></section>
+<nav class="tiles" aria-label="Club resources">{tiles}</nav>
+<nav aria-label="Social media" class="nav socials">{social}</nav>
+</main><footer class="wrap">{link(links["engage"],"California State University Channel Islands")}</footer>"""
+    return page("CSUCI Esports", content, "style.css")
+
+
+def dashboard(cfg):
+    graphics = read_json(ROOT / "config/graphics.json")
+    integrations = read_json(ROOT / "config/integrations.json")
+    plan = read_json(ROOT / "preview/offline-plan.json")
+    local_test = ROOT / "preview/test-results.json"
+    test = read_json(local_test) if local_test.exists() else None
+    check = f"{test['passed']} passed · {test['failed']} failed" if test else "Local tests pending"
+    sections = "".join(
+        f'<details><summary>{esc(cat["name"])} <span>{len(cat["channels"])}</span></summary><ul class="clean">'
+        + "".join(f'<li><strong>{esc(("◖ " if ch["type"] == 2 else "◈ " if ch["type"] == 15 else "# ") + ch["name"])}</strong>'
+                  f'<span>{esc("Private" if ch["policy"] in PRIVATE else "Read-only" if ch["policy"] == "read" else "Conversation")}</span>'
+                  f'{f"<small>{esc(ch["topic"])}</small>" if ch.get("topic") else ""}</li>'
+                  for ch in cat["channels"]) + "</ul></details>"
+        for cat in cfg["categories"])
+    roles = "".join(f'<li><i style="--role:#{r["color"]:06x}"></i><strong>{esc(r["name"])}</strong>'
+                    f'<span>{esc(r["kind"].title())}</span></li>' for r in cfg["roles"])
+    palette = "".join(f'<li><i style="--role:{esc(color)}"></i><strong>{esc(name)}</strong>'
+                      f'<span>{esc(color)}</span></li>' for name, color in graphics["palette"].items())
+    cards = "".join(f'<figure>{link("../graphics/export/"+key+".png", title.replace(chr(10)," "), "download")}'
+                    f'<img loading="lazy" src="../graphics/export/{key}.png" width="1280" height="640" alt="{esc(title.replace(chr(10)," ") + (". " + subtitle if subtitle else ""))}"></figure>'
+                    for key, title, subtitle, _, _ in graphics["cards"])
+    emoji = "".join(f'<figure><img loading="lazy" src="../emojis/dolphin_{emotion}.png" '
+                    f'width="128" height="128" alt=""><figcaption>{esc(emotion.title())}</figcaption></figure>'
+                    for emotion in graphics["emotions"])
+    apps = "".join(f'<details><summary>{esc(a["name"])} <span>{esc(a["decision"])}</span></summary>'
+                   f'<div class="app"><p>{esc(a["free"])}</p><p>{esc(a["limits"])}</p>'
+                   f'<p><b>Permissions</b> {esc(a["permissions"])}</p><p><b>Data</b> {esc(a["privacy"])}</p>'
+                   f'<p><b>Maintenance</b> {esc(a["maintenance"])}</p>'
+                   + (link(a["url"], "Provider documentation") if a["url"] != "local" else "")
+                   + "</div></details>" for a in integrations)
+    questions = "".join(f'<details><summary>{esc(q["title"])} <span>{esc("Required" if q["required"] else "Optional")}</span></summary>'
+                        '<ul class="clean">' + "".join(f'<li><strong>{esc(o["title"])}</strong><small>{esc(o["description"])}</small></li>'
+                                                       for o in q["options"]) + "</ul></details>"
+                        for q in cfg["onboarding"]["prompts"])
+    content = f"""<header class="top wrap">{logo("../" + LOGO)}<span>CSUCI Esports</span>
+<nav class="nav" aria-label="Preview sections"><a href="#server">Server</a><a href="#art">Graphics</a><a href="#apps">Integrations</a><a href="#ready">Readiness</a></nav></header>
+<main class="wrap" id="main"><section class="hero"><div><h1>Discord<br>Preview</h1>
+<div class="nav">{link("../link-hub/index.html","Open link hub","button")}{link("offline-plan.json","Read offline plan","pill")}</div>
+</div><img src="../stickers/dolphin_welcome.png" alt="Smiling blue dolphin mascot" width="320" height="320"></section>
+<section id="server"><h2>Server architecture</h2><div class="split"><div>{sections}</div>
+<div><h3>Onboarding questions</h3>{questions}<h3>Role hierarchy</h3><ul class="clean scroll">{roles}</ul></div></div></section>
+<section id="art"><h2>Graphics gallery</h2><ul class="clean palette">{palette}</ul>
+<div class="gallery">{cards}
+<figure>{link("../graphics/export/spring-2027-qr.png","Spring 2027 recruitment poster","download")}
+<img loading="lazy" width="1080" height="1350" alt="Spring recruitment poster with a QR code to campus esports resources" src="../graphics/export/spring-2027-qr.png"></figure></div>
+<h3>Mascot expressions</h3><div class="mascots">{emoji}</div></section>
+<section id="apps"><h2>Free integrations</h2>{apps}</section>
+<section id="ready"><h2>Readiness</h2><div class="tiles">
+<div class="tile"><strong>Configuration</strong><small>{len(plan['actions'])} proposed actions in the offline rehearsal</small></div>
+<div class="tile"><strong>Local tests</strong><small>{esc(check)}</small></div>
+<div class="tile"><strong>Deployment</strong><small>See PROJECT_STATUS.md for live verification and approval status.</small></div></div>
+<h3>Manual acceptance</h3><ul>{"".join("<li>"+esc(item)+"</li>" for item in plan["manual"])}</ul>
+{link("../documentation/acceptance.md", "Open acceptance checklist", "pill")}</section></main>
+<footer class="wrap">Local preview · CSUCI Esports</footer>"""
+    return page("CSUCI Esports Discord Preview", content, "style.css")
+
+
+def main():
+    cfg = load_config()
+    static = ROOT / "link-hub"
+    media = static / "media"
+    media.mkdir(parents=True, exist_ok=True)
+    for source, target in ((ROOT / LOGO, "logo.jpg"),
+                           (ROOT / "stickers/dolphin_welcome.png", "dolphin.png"),
+                           *[(p, p.name) for p in (ROOT / "assets/fonts").glob("*")]):
+        shutil.copyfile(source, media / target)
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    (static / "style.css").write_text(css.replace("FONT_PATH", "media/"), encoding="utf-8")
+    (ROOT / "preview/style.css").write_text(css.replace("FONT_PATH", "../assets/fonts/"), encoding="utf-8")
+    (static / "index.html").write_text(hub(cfg), encoding="utf-8")
+    (ROOT / "preview/index.html").write_text(dashboard(cfg), encoding="utf-8")
+    print("Built preview/index.html and the self-contained link-hub/index.html.")
+
+
+if __name__ == "__main__":
+    main()
