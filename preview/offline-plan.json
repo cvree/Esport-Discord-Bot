@@ -854,209 +854,6 @@
       "capture": "@role:ask-me"
     },
     {
-      "label": "Order the project role hierarchy",
-      "method": "PATCH",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": [
-        {
-          "id": "@role:ask-me",
-          "position": 1
-        },
-        {
-          "id": "@role:any-pronouns",
-          "position": 2
-        },
-        {
-          "id": "@role:they-them",
-          "position": 3
-        },
-        {
-          "id": "@role:he-him",
-          "position": 4
-        },
-        {
-          "id": "@role:she-her",
-          "position": 5
-        },
-        {
-          "id": "@role:content-creator-opportunities",
-          "position": 6
-        },
-        {
-          "id": "@role:looking-for-group",
-          "position": 7
-        },
-        {
-          "id": "@role:game-night-alerts",
-          "position": 8
-        },
-        {
-          "id": "@role:stream-alerts",
-          "position": 9
-        },
-        {
-          "id": "@role:tryout-updates",
-          "position": 10
-        },
-        {
-          "id": "@role:competitive-updates",
-          "position": 11
-        },
-        {
-          "id": "@role:lounge-updates",
-          "position": 12
-        },
-        {
-          "id": "@role:event-updates",
-          "position": 13
-        },
-        {
-          "id": "@role:game-other-games",
-          "position": 14
-        },
-        {
-          "id": "@role:game-fighting-games",
-          "position": 15
-        },
-        {
-          "id": "@role:game-apex-legends",
-          "position": 16
-        },
-        {
-          "id": "@role:game-counter-strike-2",
-          "position": 17
-        },
-        {
-          "id": "@role:game-super-smash-bros",
-          "position": 18
-        },
-        {
-          "id": "@role:game-minecraft",
-          "position": 19
-        },
-        {
-          "id": "@role:game-fortnite",
-          "position": 20
-        },
-        {
-          "id": "@role:game-rocket-league",
-          "position": 21
-        },
-        {
-          "id": "@role:game-league-of-legends",
-          "position": 22
-        },
-        {
-          "id": "@role:game-deadlock",
-          "position": 23
-        },
-        {
-          "id": "@role:game-marvel-rivals",
-          "position": 24
-        },
-        {
-          "id": "@role:game-valorant",
-          "position": 25
-        },
-        {
-          "id": "@role:game-overwatch",
-          "position": 26
-        },
-        {
-          "id": "@role:csuci-staff-faculty",
-          "position": 27
-        },
-        {
-          "id": "@role:dolphin-friend",
-          "position": 28
-        },
-        {
-          "id": "@role:alumni-dolphin",
-          "position": 29
-        },
-        {
-          "id": "@role:future-dolphin",
-          "position": 30
-        },
-        {
-          "id": "@role:current-dolphin",
-          "position": 31
-        },
-        {
-          "id": "@role:verified-club-member",
-          "position": 32
-        },
-        {
-          "id": "@role:marvel-rivals-team",
-          "position": 33
-        },
-        {
-          "id": "@role:valorant-team",
-          "position": 34
-        },
-        {
-          "id": "@role:overwatch-team",
-          "position": 35
-        },
-        {
-          "id": "@role:team-captain",
-          "position": 36
-        },
-        {
-          "id": "@role:broadcast-team",
-          "position": 37
-        },
-        {
-          "id": "@role:graphic-designer",
-          "position": 38
-        },
-        {
-          "id": "@role:content-manager",
-          "position": 39
-        },
-        {
-          "id": "@role:social-media-marketing-lead",
-          "position": 40
-        },
-        {
-          "id": "@role:event-coordinator",
-          "position": 41
-        },
-        {
-          "id": "@role:moderator",
-          "position": 42
-        },
-        {
-          "id": "@role:officer",
-          "position": 43
-        },
-        {
-          "id": "@role:esports-lounge-director",
-          "position": 44
-        },
-        {
-          "id": "@role:club-advisor",
-          "position": 45
-        },
-        {
-          "id": "@role:secretary",
-          "position": 46
-        },
-        {
-          "id": "@role:treasurer",
-          "position": 47
-        },
-        {
-          "id": "@role:vice-president",
-          "position": 48
-        },
-        {
-          "id": "@role:president",
-          "position": 49
-        }
-      ]
-    },
-    {
       "label": "Create category Start Here",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -1998,27 +1795,6 @@
       "capture": "@channel:game-night-chat"
     },
     {
-      "label": "Create forum suggestions",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "suggestions",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "274877906944",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:community",
-        "topic": "Start one discussion per suggestion.",
-        "nsfw": false,
-        "type": 15
-      },
-      "capture": "@channel:suggestions"
-    },
-    {
       "label": "Create text self-promo",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -2183,81 +1959,6 @@
         "type": 4
       },
       "capture": "@category:games"
-    },
-    {
-      "label": "Create forum game-forum",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "game-forum",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "274877906944",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:games",
-        "topic": "Browse by game tag. Use #looking-for-group to recruit players.",
-        "nsfw": false,
-        "available_tags": [
-          {
-            "name": "Overwatch",
-            "moderated": false
-          },
-          {
-            "name": "VALORANT",
-            "moderated": false
-          },
-          {
-            "name": "Marvel Rivals",
-            "moderated": false
-          },
-          {
-            "name": "Deadlock",
-            "moderated": false
-          },
-          {
-            "name": "League of Legends",
-            "moderated": false
-          },
-          {
-            "name": "Rocket League",
-            "moderated": false
-          },
-          {
-            "name": "Fortnite",
-            "moderated": false
-          },
-          {
-            "name": "Minecraft",
-            "moderated": false
-          },
-          {
-            "name": "Super Smash Bros.",
-            "moderated": false
-          },
-          {
-            "name": "Counter-Strike 2",
-            "moderated": false
-          },
-          {
-            "name": "Apex Legends",
-            "moderated": false
-          },
-          {
-            "name": "Fighting Games",
-            "moderated": false
-          },
-          {
-            "name": "Other Games",
-            "moderated": false
-          }
-        ],
-        "type": 15
-      },
-      "capture": "@channel:game-forum"
     },
     {
       "label": "Create category Competitive Esports",
@@ -4871,6 +4572,102 @@
       "capture": "@channel:competitive-updates"
     },
     {
+      "label": "Create forum suggestions",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "suggestions",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "274877906944",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Start one discussion per suggestion.",
+        "nsfw": false,
+        "type": 15
+      },
+      "capture": "@channel:suggestions"
+    },
+    {
+      "label": "Create forum game-forum",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "game-forum",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "274877906944",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:games",
+        "topic": "Browse by game tag. Use #looking-for-group to recruit players.",
+        "nsfw": false,
+        "available_tags": [
+          {
+            "name": "Overwatch",
+            "moderated": false
+          },
+          {
+            "name": "VALORANT",
+            "moderated": false
+          },
+          {
+            "name": "Marvel Rivals",
+            "moderated": false
+          },
+          {
+            "name": "Deadlock",
+            "moderated": false
+          },
+          {
+            "name": "League of Legends",
+            "moderated": false
+          },
+          {
+            "name": "Rocket League",
+            "moderated": false
+          },
+          {
+            "name": "Fortnite",
+            "moderated": false
+          },
+          {
+            "name": "Minecraft",
+            "moderated": false
+          },
+          {
+            "name": "Super Smash Bros.",
+            "moderated": false
+          },
+          {
+            "name": "Counter-Strike 2",
+            "moderated": false
+          },
+          {
+            "name": "Apex Legends",
+            "moderated": false
+          },
+          {
+            "name": "Fighting Games",
+            "moderated": false
+          },
+          {
+            "name": "Other Games",
+            "moderated": false
+          }
+        ],
+        "type": 15
+      },
+      "capture": "@channel:game-forum"
+    },
+    {
       "label": "Order categories and channels",
       "method": "PATCH",
       "route": "/guilds/1582189447003246694/channels",
@@ -5254,586 +5051,6 @@
         "exempt_roles": [],
         "exempt_channels": [],
         "trigger_type": 5
-      }
-    },
-    {
-      "label": "Set the native Onboarding questions and defaults",
-      "method": "PUT",
-      "route": "/guilds/1582189447003246694/onboarding",
-      "body": {
-        "enabled": true,
-        "mode": 0,
-        "prompts": [
-          {
-            "title": "What best describes you?",
-            "required": true,
-            "single_select": true,
-            "in_onboarding": true,
-            "options": [
-              {
-                "id": "100000000000000101",
-                "title": "Current Dolphin",
-                "description": "Current CSUCI student.",
-                "emoji_id": null,
-                "emoji_name": "🐬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:current-dolphin"
-                ]
-              },
-              {
-                "id": "100000000000000102",
-                "title": "Future Dolphin",
-                "description": "Interested in attending CSUCI.",
-                "emoji_id": null,
-                "emoji_name": "🐬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:future-dolphin"
-                ]
-              },
-              {
-                "id": "100000000000000103",
-                "title": "Alumni Dolphin",
-                "description": "Former CSUCI student.",
-                "emoji_id": null,
-                "emoji_name": "🐬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:alumni-dolphin"
-                ]
-              },
-              {
-                "id": "100000000000000104",
-                "title": "Dolphin Friend",
-                "description": "Friend or community member.",
-                "emoji_id": null,
-                "emoji_name": "🐬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:dolphin-friend"
-                ]
-              },
-              {
-                "id": "100000000000000105",
-                "title": "CSUCI Staff / Faculty",
-                "description": "University employee.",
-                "emoji_id": null,
-                "emoji_name": "🐬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:csuci-staff-faculty"
-                ]
-              }
-            ],
-            "id": "100000000000000100",
-            "type": 0
-          },
-          {
-            "title": "What games are you interested in?",
-            "required": false,
-            "single_select": false,
-            "in_onboarding": true,
-            "options": [
-              {
-                "id": "100000000000000201",
-                "title": "Overwatch",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🛡️",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-overwatch"
-                ]
-              },
-              {
-                "id": "100000000000000202",
-                "title": "VALORANT",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🎯",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-valorant"
-                ]
-              },
-              {
-                "id": "100000000000000203",
-                "title": "Marvel Rivals",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "⚡",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-marvel-rivals"
-                ]
-              },
-              {
-                "id": "100000000000000204",
-                "title": "Deadlock",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🚦",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-deadlock"
-                ]
-              },
-              {
-                "id": "100000000000000205",
-                "title": "League of Legends",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🏆",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-league-of-legends"
-                ]
-              },
-              {
-                "id": "100000000000000206",
-                "title": "Rocket League",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🚗",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-rocket-league"
-                ]
-              },
-              {
-                "id": "100000000000000207",
-                "title": "Fortnite",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🪂",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-fortnite"
-                ]
-              },
-              {
-                "id": "100000000000000208",
-                "title": "Minecraft",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🧱",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-minecraft"
-                ]
-              },
-              {
-                "id": "100000000000000209",
-                "title": "Super Smash Bros.",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🥊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-super-smash-bros"
-                ]
-              },
-              {
-                "id": "100000000000000210",
-                "title": "Counter-Strike 2",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "💣",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-counter-strike-2"
-                ]
-              },
-              {
-                "id": "100000000000000211",
-                "title": "Apex Legends",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🛰️",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-apex-legends"
-                ]
-              },
-              {
-                "id": "100000000000000212",
-                "title": "Fighting Games",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🕹️",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-fighting-games"
-                ]
-              },
-              {
-                "id": "100000000000000213",
-                "title": "Other Games",
-                "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🎮",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-forum"
-                ],
-                "role_ids": [
-                  "@role:game-other-games"
-                ]
-              }
-            ],
-            "id": "100000000000000200",
-            "type": 0
-          },
-          {
-            "title": "What brings you to CSUCI Esports?",
-            "required": false,
-            "single_select": false,
-            "in_onboarding": true,
-            "options": [
-              {
-                "id": "100000000000000301",
-                "title": "Make friends and meet people",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:introductions"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000302",
-                "title": "Play casually",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-night-chat"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000303",
-                "title": "Compete on a team",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:team-information"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000304",
-                "title": "Attend campus events",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:event-announcements"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000305",
-                "title": "Visit the esports lounge",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:lounge-chat"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000306",
-                "title": "Create content or stream",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:content-creation"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000307",
-                "title": "Cast or broadcast esports",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:casting-opportunities"
-                ],
-                "role_ids": []
-              },
-              {
-                "id": "100000000000000308",
-                "title": "Help organize the club",
-                "description": "Add the matching channel.",
-                "emoji_id": null,
-                "emoji_name": "🌊",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:bulletin-board"
-                ],
-                "role_ids": []
-              }
-            ],
-            "id": "100000000000000300",
-            "type": 0
-          },
-          {
-            "title": "What updates would you like?",
-            "required": false,
-            "single_select": false,
-            "in_onboarding": false,
-            "options": [
-              {
-                "id": "100000000000000401",
-                "title": "Club events",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:event-announcements"
-                ],
-                "role_ids": [
-                  "@role:event-updates"
-                ]
-              },
-              {
-                "id": "100000000000000402",
-                "title": "Lounge updates",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:lounge-updates"
-                ],
-                "role_ids": [
-                  "@role:lounge-updates"
-                ]
-              },
-              {
-                "id": "100000000000000403",
-                "title": "Competitive matches",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:competitive-updates"
-                ],
-                "role_ids": [
-                  "@role:competitive-updates"
-                ]
-              },
-              {
-                "id": "100000000000000404",
-                "title": "Tryout opportunities",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:tryouts"
-                ],
-                "role_ids": [
-                  "@role:tryout-updates"
-                ]
-              },
-              {
-                "id": "100000000000000405",
-                "title": "Member streams",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:live-now"
-                ],
-                "role_ids": [
-                  "@role:stream-alerts"
-                ]
-              },
-              {
-                "id": "100000000000000406",
-                "title": "Game nights",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:game-night-chat"
-                ],
-                "role_ids": [
-                  "@role:game-night-alerts"
-                ]
-              },
-              {
-                "id": "100000000000000407",
-                "title": "Content creation opportunities",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:content-creation"
-                ],
-                "role_ids": [
-                  "@role:content-creator-opportunities"
-                ]
-              },
-              {
-                "id": "100000000000000408",
-                "title": "Looking for group",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "🔔",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:looking-for-group"
-                ],
-                "role_ids": [
-                  "@role:looking-for-group"
-                ]
-              }
-            ],
-            "id": "100000000000000400",
-            "type": 0
-          },
-          {
-            "title": "Want to share your pronouns?",
-            "required": false,
-            "single_select": false,
-            "in_onboarding": false,
-            "options": [
-              {
-                "id": "100000000000000501",
-                "title": "She / Her",
-                "description": "Optional profile role.",
-                "emoji_id": null,
-                "emoji_name": "💬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:she-her"
-                ]
-              },
-              {
-                "id": "100000000000000502",
-                "title": "He / Him",
-                "description": "Optional profile role.",
-                "emoji_id": null,
-                "emoji_name": "💬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:he-him"
-                ]
-              },
-              {
-                "id": "100000000000000503",
-                "title": "They / Them",
-                "description": "Optional profile role.",
-                "emoji_id": null,
-                "emoji_name": "💬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:they-them"
-                ]
-              },
-              {
-                "id": "100000000000000504",
-                "title": "Any Pronouns",
-                "description": "Optional profile role.",
-                "emoji_id": null,
-                "emoji_name": "💬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:any-pronouns"
-                ]
-              },
-              {
-                "id": "100000000000000505",
-                "title": "Ask Me",
-                "description": "Optional profile role.",
-                "emoji_id": null,
-                "emoji_name": "💬",
-                "emoji_animated": false,
-                "channel_ids": [],
-                "role_ids": [
-                  "@role:ask-me"
-                ]
-              }
-            ],
-            "id": "100000000000000500",
-            "type": 0
-          }
-        ],
-        "default_channel_ids": [
-          "@channel:welcome",
-          "@channel:rules",
-          "@channel:general",
-          "@channel:introductions",
-          "@channel:looking-for-group",
-          "@channel:lounge-chat",
-          "@channel:get-help"
-        ]
       }
     },
     {
@@ -6846,7 +6063,597 @@
         "nonce": "d4d0126817c574780e",
         "enforce_nonce": true
       }
+    },
+    {
+      "label": "Set the native Onboarding questions and defaults",
+      "method": "PUT",
+      "route": "/guilds/1582189447003246694/onboarding",
+      "body": {
+        "enabled": true,
+        "mode": 0,
+        "prompts": [
+          {
+            "title": "What best describes you?",
+            "required": true,
+            "single_select": true,
+            "in_onboarding": true,
+            "options": [
+              {
+                "id": "100000000000000101",
+                "title": "Current Dolphin",
+                "description": "Current CSUCI student.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:current-dolphin"
+                ]
+              },
+              {
+                "id": "100000000000000102",
+                "title": "Future Dolphin",
+                "description": "Interested in attending CSUCI.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:future-dolphin"
+                ]
+              },
+              {
+                "id": "100000000000000103",
+                "title": "Alumni Dolphin",
+                "description": "Former CSUCI student.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:alumni-dolphin"
+                ]
+              },
+              {
+                "id": "100000000000000104",
+                "title": "Dolphin Friend",
+                "description": "Friend or community member.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:dolphin-friend"
+                ]
+              },
+              {
+                "id": "100000000000000105",
+                "title": "CSUCI Staff / Faculty",
+                "description": "University employee.",
+                "emoji_id": null,
+                "emoji_name": "🐬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:csuci-staff-faculty"
+                ]
+              }
+            ],
+            "id": "100000000000000100",
+            "type": 0
+          },
+          {
+            "title": "What games are you interested in?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": true,
+            "options": [
+              {
+                "id": "100000000000000201",
+                "title": "Overwatch",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🛡️",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-overwatch"
+                ]
+              },
+              {
+                "id": "100000000000000202",
+                "title": "VALORANT",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🎯",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-valorant"
+                ]
+              },
+              {
+                "id": "100000000000000203",
+                "title": "Marvel Rivals",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "⚡",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-marvel-rivals"
+                ]
+              },
+              {
+                "id": "100000000000000204",
+                "title": "Deadlock",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🚦",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-deadlock"
+                ]
+              },
+              {
+                "id": "100000000000000205",
+                "title": "League of Legends",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🏆",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-league-of-legends"
+                ]
+              },
+              {
+                "id": "100000000000000206",
+                "title": "Rocket League",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🚗",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-rocket-league"
+                ]
+              },
+              {
+                "id": "100000000000000207",
+                "title": "Fortnite",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🪂",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-fortnite"
+                ]
+              }
+            ],
+            "id": "100000000000000200",
+            "type": 0
+          },
+          {
+            "title": "More games",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": false,
+            "options": [
+              {
+                "id": "100000000000000301",
+                "title": "Minecraft",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🧱",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-minecraft"
+                ]
+              },
+              {
+                "id": "100000000000000302",
+                "title": "Super Smash Bros.",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🥊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-super-smash-bros"
+                ]
+              },
+              {
+                "id": "100000000000000303",
+                "title": "Counter-Strike 2",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "💣",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-counter-strike-2"
+                ]
+              },
+              {
+                "id": "100000000000000304",
+                "title": "Apex Legends",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🛰️",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-apex-legends"
+                ]
+              },
+              {
+                "id": "100000000000000305",
+                "title": "Fighting Games",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🕹️",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-fighting-games"
+                ]
+              },
+              {
+                "id": "100000000000000306",
+                "title": "Other Games",
+                "description": "Add the game forum and an interest role.",
+                "emoji_id": null,
+                "emoji_name": "🎮",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-forum"
+                ],
+                "role_ids": [
+                  "@role:game-other-games"
+                ]
+              }
+            ],
+            "id": "100000000000000300",
+            "type": 0
+          },
+          {
+            "title": "What brings you to CSUCI Esports?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": true,
+            "options": [
+              {
+                "id": "100000000000000401",
+                "title": "Make friends and meet people",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:introductions"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000402",
+                "title": "Play casually",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-night-chat"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000403",
+                "title": "Compete on a team",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:team-information"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000404",
+                "title": "Attend campus events",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:event-announcements"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000405",
+                "title": "Visit the esports lounge",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:lounge-chat"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000406",
+                "title": "Create content or stream",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:content-creation"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000407",
+                "title": "Cast or broadcast esports",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:casting-opportunities"
+                ],
+                "role_ids": []
+              },
+              {
+                "id": "100000000000000408",
+                "title": "Help organize the club",
+                "description": "Add the matching channel.",
+                "emoji_id": null,
+                "emoji_name": "🌊",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:bulletin-board"
+                ],
+                "role_ids": []
+              }
+            ],
+            "id": "100000000000000400",
+            "type": 0
+          },
+          {
+            "title": "What updates would you like?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": false,
+            "options": [
+              {
+                "id": "100000000000000501",
+                "title": "Club events",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:event-announcements"
+                ],
+                "role_ids": [
+                  "@role:event-updates"
+                ]
+              },
+              {
+                "id": "100000000000000502",
+                "title": "Lounge updates",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:lounge-updates"
+                ],
+                "role_ids": [
+                  "@role:lounge-updates"
+                ]
+              },
+              {
+                "id": "100000000000000503",
+                "title": "Competitive matches",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:competitive-updates"
+                ],
+                "role_ids": [
+                  "@role:competitive-updates"
+                ]
+              },
+              {
+                "id": "100000000000000504",
+                "title": "Tryout opportunities",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:tryouts"
+                ],
+                "role_ids": [
+                  "@role:tryout-updates"
+                ]
+              },
+              {
+                "id": "100000000000000505",
+                "title": "Member streams",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:live-now"
+                ],
+                "role_ids": [
+                  "@role:stream-alerts"
+                ]
+              },
+              {
+                "id": "100000000000000506",
+                "title": "Game nights",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:game-night-chat"
+                ],
+                "role_ids": [
+                  "@role:game-night-alerts"
+                ]
+              },
+              {
+                "id": "100000000000000507",
+                "title": "Content creation opportunities",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:content-creation"
+                ],
+                "role_ids": [
+                  "@role:content-creator-opportunities"
+                ]
+              },
+              {
+                "id": "100000000000000508",
+                "title": "Looking for group",
+                "description": "Opt in to this notification category.",
+                "emoji_id": null,
+                "emoji_name": "🔔",
+                "emoji_animated": false,
+                "channel_ids": [
+                  "@channel:looking-for-group"
+                ],
+                "role_ids": [
+                  "@role:looking-for-group"
+                ]
+              }
+            ],
+            "id": "100000000000000500",
+            "type": 0
+          },
+          {
+            "title": "Want to share your pronouns?",
+            "required": false,
+            "single_select": false,
+            "in_onboarding": false,
+            "options": [
+              {
+                "id": "100000000000000601",
+                "title": "She / Her",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:she-her"
+                ]
+              },
+              {
+                "id": "100000000000000602",
+                "title": "He / Him",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:he-him"
+                ]
+              },
+              {
+                "id": "100000000000000603",
+                "title": "They / Them",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:they-them"
+                ]
+              },
+              {
+                "id": "100000000000000604",
+                "title": "Any Pronouns",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:any-pronouns"
+                ]
+              },
+              {
+                "id": "100000000000000605",
+                "title": "Ask Me",
+                "description": "Optional profile role.",
+                "emoji_id": null,
+                "emoji_name": "💬",
+                "emoji_animated": false,
+                "channel_ids": [],
+                "role_ids": [
+                  "@role:ask-me"
+                ]
+              }
+            ],
+            "id": "100000000000000600",
+            "type": 0
+          }
+        ],
+        "default_channel_ids": [
+          "@channel:welcome",
+          "@channel:rules",
+          "@channel:general",
+          "@channel:introductions",
+          "@channel:looking-for-group",
+          "@channel:lounge-chat",
+          "@channel:get-help"
+        ]
+      }
     }
   ],
-  "approval": "622ffc8f56411b58efe8e3358770a506f01b5cb08babde5c5069b48507be0fa7"
+  "approval": "17d170679e0e6301379ebc618fee3f857445c9b5b46dfc85ef20301bee5ea457"
 }

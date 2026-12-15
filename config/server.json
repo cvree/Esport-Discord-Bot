@@ -1026,7 +1026,15 @@
               "game-forum"
             ],
             "emoji": "🪂"
-          },
+          }
+        ]
+      },
+      {
+        "title": "More games",
+        "required": false,
+        "single_select": false,
+        "in_onboarding": false,
+        "options": [
           {
             "title": "Minecraft",
             "description": "Add the game forum and an interest role.",

@@ -1,6 +1,7 @@
 """Minimal Discord v10 REST transport for the staging builder."""
 
 import json
+import re
 import os
 from threading import Lock
 import time
@@ -17,6 +18,22 @@ class APIError(RuntimeError):
         self.code = code
         fields_text = f"; check fields {', '.join(fields)}" if fields else ""
         super().__init__(f"Discord {method} {route} returned HTTP {status} (code {code}){fields_text}.")
+
+
+def validation_fields(tree, path=()):
+    if not isinstance(tree, dict):
+        return []
+    fields = []
+    for key, value in tree.items():
+        if key == "_errors" and isinstance(value, list):
+            label = ".".join(path) or "request"
+            for entry in value:
+                code = entry.get("code", "") if isinstance(entry, dict) else ""
+                if re.fullmatch(r"[A-Z0-9_]{3,70}", code):
+                    fields.append(f"{label} [{code}]")
+        elif re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]{0,63}|[0-9]{1,4}", key):
+            fields.extend(validation_fields(value, (*path, key)))
+    return fields[:12]
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -100,7 +117,7 @@ class Rest:
                     if 500 <= error.code < 600 and can_retry and attempt < 4:
                         self.sleep(2 ** attempt)
                         continue
-                    fields = tuple(key for key in raw.get("errors", {}) if key.isidentifier())
+                    fields = validation_fields(raw.get("errors"))
                     raise APIError(method, route, error.code, raw.get("code"), fields) from None
                 except (TimeoutError, URLError, ConnectionError, OSError):
                     if can_retry and attempt < 4:

@@ -65,6 +65,11 @@ def choose(rows, name, test=lambda row: True):
     return matches[0] if matches else None
 
 
+def role_rank(role):
+    # Discord treats the older role as higher when positions tie.
+    return role["position"], -int(role["id"])
+
+
 def inspect(rest, cfg):
     user = rest.request("GET", "/users/@me")
     if user.get("id") != BUILDER or not user.get("bot"):
@@ -79,10 +84,10 @@ def inspect(rest, cfg):
     bot_roles = [r for r in roles if r["id"] in member["roles"]]
     if not any(int(r["permissions"]) & P["admin"] for r in bot_roles):
         raise ValueError("Temporarily grant Administrator to the builder in the staging server.")
-    highest = max(r["position"] for r in bot_roles)
+    highest = max(map(role_rank, bot_roles))
     for role in roles:
         managed_names = {spec["name"] for spec in cfg["roles"]}
-        if role["name"] in managed_names and role["position"] >= highest:
+        if role["name"] in managed_names and role_rank(role) >= highest:
             raise ValueError("Move the temporary builder role above all project roles.")
         if (role["name"] not in managed_names and role["id"] != GUILD
                 and role["id"] not in member["roles"]
@@ -171,9 +176,10 @@ class Planner:
             else:
                 self.add(f"Create role {name}", "POST", BASE + "/roles",
                          dict(desired, colors=color), capture=rid)
-        existing = sorted((r for r in current if r["id"] in expected),
-                          key=lambda r: (r["position"], -int(r["id"])), reverse=True)
-        if [r["id"] for r in existing] != expected:
+        existing = sorted((r for r in current if r["id"] in expected), key=role_rank, reverse=True)
+        # Newly created roles start at the bottom. Create them from highest to lowest
+        # and preserve Discord's existing order when it is already correct.
+        if [r["id"] for r in existing] != expected[:len(existing)]:
             self.add("Order the project role hierarchy", "PATCH", BASE + "/roles",
                      [{"id": rid, "position": i} for i, rid in enumerate(reversed(expected), 1)])
 
@@ -342,18 +348,18 @@ class Planner:
         for cat in self.cfg["categories"]:
             self.channel(dict(cat, type=4))
             for ch in cat["channels"]:
-                if ch["type"] != 5:
+                if ch["type"] not in (5, 15):
                     self.channel(ch, self.categories[cat["key"]])
         self.guild_plan()
         for cat in self.cfg["categories"]:
             for ch in cat["channels"]:
-                if ch["type"] == 5:
+                if ch["type"] in (5, 15):
                     self.channel(ch, self.categories[cat["key"]])
         self.positions()
         self.automod()
-        self.onboarding()
         self.media()
         self.messages()
+        self.onboarding()
         if icon and not self.s["guild"].get("icon"):
             self.add("Set the supplied, byte-identical logo on an empty icon slot", "PATCH", BASE, {},
                      file=LOGO, upload="icon")

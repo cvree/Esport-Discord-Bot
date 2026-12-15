@@ -32,7 +32,12 @@ class StructureTests(unittest.TestCase):
     def test_configuration_parses_design(self):
         self.assertEqual(len(self.cfg["games"]), 13)
         self.assertEqual(len(self.cfg["competitive"]), 3)
-        self.assertEqual(len(self.cfg["onboarding"]["prompts"]), 5)
+        prompts = self.cfg["onboarding"]["prompts"]
+        self.assertEqual(len(prompts), 6)
+        game_roles = {role["key"] for role in self.cfg["roles"] if role["kind"] == "game"}
+        selected = {r for p in prompts for opt in p["options"] for r in opt["roles"]}
+        self.assertEqual(game_roles, {g["role"] for g in self.cfg["games"]})
+        self.assertTrue(game_roles <= selected)
         self.assertTrue(all(ch in channel_map(self.cfg) for ch in resources(self.cfg)))
 
     def test_other_server_and_duplicate_config_rejected(self):
@@ -150,6 +155,8 @@ class FakeDiscord:
             return None
         if route == BASE + "/channels":
             if method == "POST":
+                if p["type"] in (5, 15):
+                    assert "COMMUNITY" in s["guild"]["features"], p["name"]
                 if p.get("parent_id"):
                     assert any(c["id"] == p["parent_id"] and c["type"] == 4
                                for c in s["channels"]), p["name"]
@@ -163,6 +170,7 @@ class FakeDiscord:
             return None
         if route == BASE + "/onboarding":
             for prompt in p["prompts"]:
+                assert len(prompt["options"]) <= 8, prompt["title"]
                 for option in prompt["options"]:
                     option["emoji"] = {"name": option.pop("emoji_name")}
             s["onboarding"] = p
