@@ -95,6 +95,16 @@ class StructureTests(unittest.TestCase):
             o["id"] for p in onboarding["prompts"] for o in p["options"]]
         self.assertEqual(len(external_id), len(set(external_id)))
 
+    def test_bots_role_only_groups_members_in_the_sidebar(self):
+        plan = Planner(self.cfg, empty_snapshot()).build(live=False)
+        role = next(action["body"] for action in plan["actions"] if action["label"] == "Create role Bots")
+        self.assertEqual(role["permissions"], "0")
+        self.assertTrue(role["hoist"])
+        self.assertFalse(role["mentionable"])
+        choices = {key for question in self.cfg["onboarding"]["prompts"]
+                   for option in question["options"] for key in option["roles"]}
+        self.assertNotIn("bots", choices)
+
     def test_offline_plan_constrains_target_and_icon(self):
         plan = Planner(self.cfg, empty_snapshot()).build(live=False)
         self.assertEqual(plan["guild_id"], GUILD)

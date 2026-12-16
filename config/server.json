@@ -304,6 +304,13 @@
       "name": "Social Feed",
       "kind": "integration",
       "color": 0
+    },
+    {
+      "key": "bots",
+      "name": "Bots",
+      "kind": "integration",
+      "color": 0,
+      "hoist": true
     }
   ],
   "categories": [

@@ -216,7 +216,7 @@ class Planner:
             key, name = spec["key"], spec["name"]
             found = choose(current, name, lambda row: not row.get("managed"))
             desired = {"name": name, "permissions": str(ROLE_BITS.get(key, 0)),
-                       "hoist": False, "mentionable": False}
+                       "hoist": spec.get("hoist", False), "mentionable": False}
             color = {"primary_color": spec["color"], "secondary_color": None, "tertiary_color": None}
             rid = found["id"] if found else f"@role:{key}"
             self.roles[key] = rid

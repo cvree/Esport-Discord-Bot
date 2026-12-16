@@ -5,10 +5,10 @@ The 31 approved changes are live on staging. Instagram is the first social link,
 | Item | Status |
 | --- | --- |
 | Builder | The simulated build, rerun and interrupted-build recovery passed. Discord confirmed all 31 writes in the approved update and reported zero remaining changes. |
-| Local tests | 35 passed. See [the test report](preview/test-results.json). |
+| Local tests | 36 passed. See [the test report](preview/test-results.json). |
 | Artwork | 25 cards, 12 emojis, five stickers and a recruitment poster. See [the gallery](preview/index.html#art). |
 | Website | Local link hub built. ciesports.com returned HTTP 200. |
-| Discord staging | Verified 50 project roles, 69 channels in 17 categories, six onboarding questions, and four AutoMod rules. Discord confirmed that the original icon was preserved. |
+| Discord staging | Verified 51 project roles, 69 channels in 17 categories, six onboarding questions, and four AutoMod rules. The permissionless Bots role is assigned to the three installed bots. Discord confirmed that the original icon was preserved. |
 | Launch | The owner confirmed Rules Screening and the welcome message. DOLPHIN reconnected after this update and refreshed its staging commands. Member and mobile checks, social feed authorization, and launch approval are pending. |
 
 The builder targets only guild `1582189447003246694`. The original logo is stored byte-for-byte in this project. [Setup and token instructions](START_HERE.md) · [Discord checklist](documentation/acceptance.md)

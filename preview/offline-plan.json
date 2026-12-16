@@ -872,6 +872,23 @@
       "capture": "@role:social-feed"
     },
     {
+      "label": "Create role Bots",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Bots",
+        "permissions": "0",
+        "hoist": true,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:bots"
+    },
+    {
       "label": "Create category Start Here",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -7564,5 +7581,5 @@
       }
     }
   ],
-  "approval": "1228f067c26df6fcbad242da54e9c5727ada6aae886444497166305fb14e57e9"
+  "approval": "0091aaaa9deabc654d90decf1c8aadf4a07a5c9f4f6e17ef10147fdc78846b2f"
 }
