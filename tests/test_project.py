@@ -409,6 +409,31 @@ class LfgTests(unittest.TestCase):
         asyncio.run(check())
 
 
+    def test_help_keeps_the_delivered_reply_if_discord_callback_decoding_fails(self):
+        async def check():
+            cfg = read_json(ROOT / "config/dolphin.json")
+            guild = discord.Object(id=int(GUILD))
+            channels = {"looking-for-group": 123, "event-announcements": 456}
+            with patch("src.dolphin.ClubStore", return_value=self.store):
+                bot = Dolphin(cfg, channels, {}, "123456789012345678")
+            send = AsyncMock(side_effect=AttributeError("reply data could not be decoded"))
+            response = SimpleNamespace(send_message=send, is_done=Mock(return_value=True))
+            member = SimpleNamespace(display_name="Member", roles=[])
+            interaction = SimpleNamespace(user=member, guild_id=guild.id, response=response)
+            help_command = bot.tree.get_command("help", guild=guild)
+            try:
+                with self.assertLogs("dolphin", level="WARNING") as logs:
+                    await help_command.callback(interaction)
+                send.assert_awaited_once()
+                self.assertIn("Discord delivered the reply", logs.output[0])
+                response.is_done.return_value = False
+                with self.assertRaises(AttributeError):
+                    await help_command.callback(interaction)
+            finally:
+                await bot.close()
+        asyncio.run(check())
+
+
 class MarkupCollector(HTMLParser):
     def __init__(self):
         super().__init__()

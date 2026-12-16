@@ -4,8 +4,10 @@ import argparse
 import asyncio
 from datetime import UTC, datetime
 import logging
+from pathlib import Path
 import random
 import sys
+import traceback
 from urllib.parse import urlsplit
 
 import discord
@@ -60,8 +62,17 @@ class TargetCommands(app_commands.CommandTree):
 
     async def on_error(self, interaction, error):
         original = getattr(error, "original", error)
-        message = str(original) if isinstance(original, ValueError) else "DOLPHIN couldn’t complete that action."
-        logging.getLogger("dolphin").warning("Command failed [%s]", type(original).__name__)
+        command = getattr(getattr(interaction, "command", None), "qualified_name", "unknown")
+        if isinstance(original, ValueError):
+            message = str(original)
+        elif isinstance(original, discord.Forbidden):
+            message = "DOLPHIN is missing permission for this action."
+        else:
+            message = "DOLPHIN couldn’t complete that action."
+        frames = traceback.extract_tb(original.__traceback__, limit=-1)
+        location = f"{Path(frames[0].filename).name}:{frames[0].lineno}" if frames else "unknown"
+        logging.getLogger("dolphin").warning("Command /%s failed [%s] at %s",
+                                             command, type(original).__name__, location)
         if interaction.response.is_done():
             await interaction.followup.send(message, ephemeral=True)
         else:
@@ -260,7 +271,15 @@ def register(bot):
         item = format_embed(title, content)
         for field in fields or []:
             item.add_field(**field, inline=False)
-        await interaction.response.send_message(embed=item, ephemeral=True, view=view)
+        try:
+            await interaction.response.send_message(embed=item, ephemeral=True, view=view)
+        except AttributeError:
+            # discord.py marks this response done after Discord accepts it and
+            # before it decodes the returned message. Plain replies need no
+            # decoded message to finish.
+            if view is not None or not interaction.response.is_done():
+                raise
+            logging.getLogger("dolphin").warning("Discord delivered the reply before callback decoding failed.")
 
     def rate(interaction, group, seconds):
         delay = bot.store.cooldown((f"{group}:{interaction.user.id}", seconds))
