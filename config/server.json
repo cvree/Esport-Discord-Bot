@@ -1080,6 +1080,7 @@
         "options": [
           {
             "title": "Overwatch",
+            "custom_emoji": "game_overwatch",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-overwatch"
@@ -1091,6 +1092,7 @@
           },
           {
             "title": "VALORANT",
+            "custom_emoji": "game_valorant",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-valorant"
@@ -1124,6 +1126,7 @@
           },
           {
             "title": "League of Legends",
+            "custom_emoji": "game_league",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-league-of-legends"
@@ -1165,6 +1168,7 @@
         "options": [
           {
             "title": "Minecraft",
+            "custom_emoji": "game_minecraft",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-minecraft"
@@ -1176,6 +1180,7 @@
           },
           {
             "title": "Super Smash Bros.",
+            "custom_emoji": "game_smash",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-super-smash-bros"

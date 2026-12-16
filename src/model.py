@@ -11,6 +11,14 @@ GUILD = "1582189447003246694"
 BUILDER = "1582190403208216689"
 API = "https://discord.com/api/v10"
 LOGO = "csuci-esports-logo.jpg"
+EMOJI_TYPES = {".png": "png", ".gif": "gif"}
+
+
+def emoji_assets():
+    files = sorted(path for path in (ROOT / "emojis").iterdir() if path.suffix in EMOJI_TYPES)
+    if len({path.stem for path in files}) != len(files):
+        raise ValueError("Give each server emoji a unique name.")
+    return {path.stem: path for path in files}
 
 P = {name: 1 << bit for name, bit in {
     "invite": 0, "admin": 3, "channels": 4, "guild": 5, "react": 6, "audit": 7,
@@ -133,9 +141,12 @@ def load_config(path=ROOT / "config/server.json"):
             or sum(channels[key]["policy"] == "talk" for key in defaults) < 5):
         raise ValueError("Onboarding needs seven public defaults, five writable.")
     check_unique(cfg["onboarding"]["prompts"], "title")
+    assets = emoji_assets()
     for prompt in cfg["onboarding"]["prompts"]:
         check_unique(prompt["options"], "title")
         for option in prompt["options"]:
+            if "custom_emoji" in option and option["custom_emoji"] not in assets:
+                raise ValueError(f"Missing custom emoji for {option['title']}.")
             if any(roles[key]["kind"] not in SELF or ROLE_BITS.get(key) for key in option["roles"]):
                 raise ValueError("Unsafe self-selection mapping.")
             if any(channels[key]["policy"] in PRIVATE for key in option["channels"]):

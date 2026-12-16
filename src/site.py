@@ -3,7 +3,7 @@
 from html import escape as esc
 import shutil
 
-from src.model import ROOT, LOGO, PRIVATE, load_config, read_json
+from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
 
 
 def page(title, body, css):
@@ -79,6 +79,17 @@ def dashboard(cfg):
     emoji = "".join(f'<figure><img loading="lazy" src="../emojis/dolphin_{emotion}.png" '
                     f'width="128" height="128" alt=""><figcaption>{esc(emotion.title())}</figcaption></figure>'
                     for emotion in graphics["emotions"])
+    assets = emoji_assets()
+    reactions = "".join(f'<figure><img loading="lazy" src="../emojis/{esc(path.name)}" '
+                        f'width="128" height="128" alt=""><figcaption>:{esc(name)}:</figcaption></figure>'
+                        for name, path in assets.items() if not name.startswith(("dolphin_", "game_")))
+
+    def onboarding_option(option):
+        image = assets.get(option.get("custom_emoji"))
+        icon = (f'<img class="option-icon" src="../emojis/{esc(image.name)}" alt="" width="24" height="24">'
+                if image else f'<span aria-hidden="true">{esc(option["emoji"])}</span>')
+        return f'<li><strong>{icon} {esc(option["title"])}</strong><small>{esc(option["description"])}</small></li>'
+
     apps = "".join(f'<details><summary>{esc(a["name"])} <span>{esc(a["decision"])}</span></summary>'
                    f'<div class="app"><p>{esc(a["free"])}</p><p>{esc(a["limits"])}</p>'
                    f'<p><b>Permissions</b> {esc(a["permissions"])}</p><p><b>Data</b> {esc(a["privacy"])}</p>'
@@ -86,8 +97,7 @@ def dashboard(cfg):
                    + (link(a["url"], "Provider documentation") if a["url"] != "local" else "")
                    + "</div></details>" for a in integrations)
     questions = "".join(f'<details><summary>{esc(q["title"])} <span>{esc("Required" if q["required"] else "Optional")}</span></summary>'
-                        '<ul class="clean">' + "".join(f'<li><strong>{esc(o["title"])}</strong><small>{esc(o["description"])}</small></li>'
-                                                       for o in q["options"]) + "</ul></details>"
+                        '<ul class="clean">' + "".join(onboarding_option(o) for o in q["options"]) + "</ul></details>"
                         for q in cfg["onboarding"]["prompts"])
     content = f"""<header class="top wrap">{logo("../" + LOGO)}<span>CSUCI Esports</span>
 <nav class="nav" aria-label="Preview sections"><a href="#server">Server</a><a href="#art">Graphics</a><a href="#apps">Integrations</a><a href="#ready">Readiness</a></nav></header>
@@ -102,7 +112,8 @@ def dashboard(cfg):
 <img loading="lazy" width="1080" height="1350" alt="Spring recruitment poster with a QR code to campus esports resources" src="../graphics/export/spring-2027-qr.png"></figure>
 <figure>{link("../graphics/export/dolphin-app-icon.png","DOLPHIN app icon","download")}
 <img loading="lazy" width="1024" height="1024" alt="Smiling blue dolphin on a navy background" src="../graphics/export/dolphin-app-icon.png"></figure></div>
-<h3>Mascot expressions</h3><div class="mascots">{emoji}</div></section>
+<h3>Mascot expressions</h3><div class="mascots">{emoji}</div>
+<h3>Chat reactions</h3><div class="mascots">{reactions}</div></section>
 <section id="apps"><h2>Free integrations</h2>{apps}</section>
 <section id="ready"><h2>Readiness</h2><div class="tiles">
 <div class="tile"><strong>Configuration</strong><small>{len(plan['actions'])} proposed actions in the offline rehearsal</small></div>

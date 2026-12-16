@@ -1,5 +1,11 @@
 # Changelog
 
+## Game and reaction emojis
+
+- Use the supplied Overwatch, VALORANT, League of Legends, Minecraft, and Super Smash Bros. icons in Channels & Roles.
+- Add 16 chat reactions, including an animated Kirby. Preview the game choices and reactions locally.
+- Allow a reviewed emoji-only staging update that preserves current onboarding choices and assignments.
+
 ## Socials, lounge, and lineups
 
 - Put Instagram first, prepare free YouTube and Twitch notifications, and add optional Instagram posting through DOLPHIN.

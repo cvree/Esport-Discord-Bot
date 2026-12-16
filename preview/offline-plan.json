@@ -6103,12 +6103,73 @@
       }
     },
     {
+      "label": "Upload emoji big_grin",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "big_grin"
+      },
+      "capture": "@emoji:big_grin",
+      "file": "emojis\\big_grin.png",
+      "sha256": "00b75ef51240eae82dd6189ecf48ad3c614d7b1ebc3274e28bbcc7d326fb79bf",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji boohoo",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "boohoo"
+      },
+      "capture": "@emoji:boohoo",
+      "file": "emojis\\boohoo.png",
+      "sha256": "2aefcff579e31ddec1cba0ea2ff2aa15c74ce70d9705ed347d66ae1eac995bad",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji caught_in_4k",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "caught_in_4k"
+      },
+      "capture": "@emoji:caught_in_4k",
+      "file": "emojis\\caught_in_4k.png",
+      "sha256": "6ed6dc86786f1235258187640ab180664384569c7f495469cb3cf32161fd1945",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji crying",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "crying"
+      },
+      "capture": "@emoji:crying",
+      "file": "emojis\\crying.png",
+      "sha256": "3f38e0b1579f8a958be13707a067450b552060e6a094464049222ff2e6540a6a",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji doggy_hat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "doggy_hat"
+      },
+      "capture": "@emoji:doggy_hat",
+      "file": "emojis\\doggy_hat.png",
+      "sha256": "39291b184292a34a34bc807cab74a2bd1365ce253496c11952e8c55081bd03f4",
+      "upload": "emoji"
+    },
+    {
       "label": "Upload emoji dolphin_celebrate",
       "method": "POST",
       "route": "/guilds/1582189447003246694/emojis",
       "body": {
         "name": "dolphin_celebrate"
       },
+      "capture": "@emoji:dolphin_celebrate",
       "file": "emojis\\dolphin_celebrate.png",
       "sha256": "04801b633dde2af38dfb3c4a26bc881f892f57c882ad36b2f2695f2755e00778",
       "upload": "emoji"
@@ -6120,6 +6181,7 @@
       "body": {
         "name": "dolphin_confused"
       },
+      "capture": "@emoji:dolphin_confused",
       "file": "emojis\\dolphin_confused.png",
       "sha256": "131f37982c260724d5ba5f2ef69483a65f4c6202b4f9203eed2b349a82da6926",
       "upload": "emoji"
@@ -6131,6 +6193,7 @@
       "body": {
         "name": "dolphin_curious"
       },
+      "capture": "@emoji:dolphin_curious",
       "file": "emojis\\dolphin_curious.png",
       "sha256": "0a68c0622076d9999e4ff3d6271a266816856a31624615dbc4c26c0b398aea4c",
       "upload": "emoji"
@@ -6142,6 +6205,7 @@
       "body": {
         "name": "dolphin_determined"
       },
+      "capture": "@emoji:dolphin_determined",
       "file": "emojis\\dolphin_determined.png",
       "sha256": "31cffd26cce6ea1e63d0c1af61a4322609f7a408a3d9d2e3780a322161001290",
       "upload": "emoji"
@@ -6153,6 +6217,7 @@
       "body": {
         "name": "dolphin_embarrassed"
       },
+      "capture": "@emoji:dolphin_embarrassed",
       "file": "emojis\\dolphin_embarrassed.png",
       "sha256": "848d55ee4520dad29cc2f5dd62b281cf3cc3b20d2fc9943bce538423e2d2ed15",
       "upload": "emoji"
@@ -6164,6 +6229,7 @@
       "body": {
         "name": "dolphin_excited"
       },
+      "capture": "@emoji:dolphin_excited",
       "file": "emojis\\dolphin_excited.png",
       "sha256": "cb7a65b09d9bc9d672e721ab6e27cc64abe75e8c4e1a486a513ab52fb539aeed",
       "upload": "emoji"
@@ -6175,6 +6241,7 @@
       "body": {
         "name": "dolphin_grateful"
       },
+      "capture": "@emoji:dolphin_grateful",
       "file": "emojis\\dolphin_grateful.png",
       "sha256": "724453024d96b0feb9ca8ad6909272096578b1459cbe7c1841d1f757a33942bc",
       "upload": "emoji"
@@ -6186,6 +6253,7 @@
       "body": {
         "name": "dolphin_joy"
       },
+      "capture": "@emoji:dolphin_joy",
       "file": "emojis\\dolphin_joy.png",
       "sha256": "fcaf917787d17bd9425ba2a4e2007e2e17df45ad8876a2db96ba21d44a39b070",
       "upload": "emoji"
@@ -6197,6 +6265,7 @@
       "body": {
         "name": "dolphin_sad"
       },
+      "capture": "@emoji:dolphin_sad",
       "file": "emojis\\dolphin_sad.png",
       "sha256": "607d2cd19feeb68a141b9b4cc46933532c13f2b126fba351a63a89b66db4b8e8",
       "upload": "emoji"
@@ -6208,6 +6277,7 @@
       "body": {
         "name": "dolphin_surprise"
       },
+      "capture": "@emoji:dolphin_surprise",
       "file": "emojis\\dolphin_surprise.png",
       "sha256": "914958279ee514b5d12de1f738db1bf9417115aa2a2f3f8a5c59605206f657a6",
       "upload": "emoji"
@@ -6219,6 +6289,7 @@
       "body": {
         "name": "dolphin_tired"
       },
+      "capture": "@emoji:dolphin_tired",
       "file": "emojis\\dolphin_tired.png",
       "sha256": "ed0e20b7bb7900228f3760726c9f76df1d09385e116f615db9f3f27ec2a142cb",
       "upload": "emoji"
@@ -6230,8 +6301,201 @@
       "body": {
         "name": "dolphin_welcome"
       },
+      "capture": "@emoji:dolphin_welcome",
       "file": "emojis\\dolphin_welcome.png",
       "sha256": "e0e8203b487fabd2de279f2abbe455025a9e9caea3323c9b11b16232c5d877d9",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_league",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_league"
+      },
+      "capture": "@emoji:game_league",
+      "file": "emojis\\game_league.png",
+      "sha256": "3ffe7a36afddad2f1ae83b0875061a69e7f99b7b456487e0103bdd69f36f1deb",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_minecraft",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_minecraft"
+      },
+      "capture": "@emoji:game_minecraft",
+      "file": "emojis\\game_minecraft.png",
+      "sha256": "9e533d1307fe745a40b8a6b408f21b1d9cd84cd33a5753b4e1325fcf8d29f8ba",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_overwatch",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_overwatch"
+      },
+      "capture": "@emoji:game_overwatch",
+      "file": "emojis\\game_overwatch.png",
+      "sha256": "1aab3e59a243cf651f9845661afec553d28d5a1469d79b63d683b41c30c94222",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_smash",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_smash"
+      },
+      "capture": "@emoji:game_smash",
+      "file": "emojis\\game_smash.png",
+      "sha256": "736ce620166eb36eb53952cb500a753bced0d247620e58a79ee62b12ffe0d6f0",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_valorant",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_valorant"
+      },
+      "capture": "@emoji:game_valorant",
+      "file": "emojis\\game_valorant.png",
+      "sha256": "0264f88b5263bb75411adfd7676102ad890f43aeb06c32c834a909ed31b4bd97",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji heartburn",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "heartburn"
+      },
+      "capture": "@emoji:heartburn",
+      "file": "emojis\\heartburn.png",
+      "sha256": "bbbb9d735d13026e2189b89cc301c784be6102e9f8c14e66a30703a623a32d3e",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji huss_huss",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "huss_huss"
+      },
+      "capture": "@emoji:huss_huss",
+      "file": "emojis\\huss_huss.png",
+      "sha256": "518e79d900f591f4c78c77c27f56edf98e66e02f47f797a4ab8524276a668287",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji kirby_jam",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "kirby_jam"
+      },
+      "capture": "@emoji:kirby_jam",
+      "file": "emojis\\kirby_jam.gif",
+      "sha256": "9ceafff4b1ce9d842dfba6e444a6cbf8c1f0ef90f757632d7365d69fbce0be1a",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji moyai",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "moyai"
+      },
+      "capture": "@emoji:moyai",
+      "file": "emojis\\moyai.png",
+      "sha256": "63d2ff850c049f2311d081711a73dc4a230b24eb0f2d6428c9b346be39956f33",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji my_precious",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "my_precious"
+      },
+      "capture": "@emoji:my_precious",
+      "file": "emojis\\my_precious.png",
+      "sha256": "ccc32d306fd9d65507238f4ae16eb88a907997c2062db03bbbc5b8c5483c3ad9",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji not_funny",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "not_funny"
+      },
+      "capture": "@emoji:not_funny",
+      "file": "emojis\\not_funny.png",
+      "sha256": "04f5195d63fe4d108b962f2d127f5e7e9c31c7b41211e2f2f7ff14eac803eae6",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji shhh_cat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "shhh_cat"
+      },
+      "capture": "@emoji:shhh_cat",
+      "file": "emojis\\shhh_cat.png",
+      "sha256": "ec48d05d2fef483d9fab475719e0902ae7e54c6e04874fd004436f80518cd550",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji shrug",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "shrug"
+      },
+      "capture": "@emoji:shrug",
+      "file": "emojis\\shrug.png",
+      "sha256": "86611410f29cf5ac16fdebbc06c8902c5209640a9bc77e3f331ed04e3d2bbbaf",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji six_seven",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "six_seven"
+      },
+      "capture": "@emoji:six_seven",
+      "file": "emojis\\six_seven.png",
+      "sha256": "c4a1128f329d4be0d74443ef23de26554f0b45436205d8ad278e29f8b2035c82",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji trending_up",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "trending_up"
+      },
+      "capture": "@emoji:trending_up",
+      "file": "emojis\\trending_up.png",
+      "sha256": "da0b01cd0adff1880493816329ad98fb1fb83de66f3dc2ba9a315e9d29d6419a",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji wizard_pipe",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "wizard_pipe"
+      },
+      "capture": "@emoji:wizard_pipe",
+      "file": "emojis\\wizard_pipe.png",
+      "sha256": "45ba78541ca607c60d69ce87bab4be02c9e7a3f923e0351576c2dee2cf5092e0",
       "upload": "emoji"
     },
     {
@@ -7224,8 +7488,8 @@
                 "id": "100000000000000201",
                 "title": "Overwatch",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🛡️",
+                "emoji_id": "@emoji:game_overwatch",
+                "emoji_name": "game_overwatch",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7238,8 +7502,8 @@
                 "id": "100000000000000202",
                 "title": "VALORANT",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🎯",
+                "emoji_id": "@emoji:game_valorant",
+                "emoji_name": "game_valorant",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7280,8 +7544,8 @@
                 "id": "100000000000000205",
                 "title": "League of Legends",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🏆",
+                "emoji_id": "@emoji:game_league",
+                "emoji_name": "game_league",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7332,8 +7596,8 @@
                 "id": "100000000000000301",
                 "title": "Minecraft",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🧱",
+                "emoji_id": "@emoji:game_minecraft",
+                "emoji_name": "game_minecraft",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7346,8 +7610,8 @@
                 "id": "100000000000000302",
                 "title": "Super Smash Bros.",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🥊",
+                "emoji_id": "@emoji:game_smash",
+                "emoji_name": "game_smash",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7728,5 +7992,5 @@
       }
     }
   ],
-  "approval": "cf5b5048fb5511e00d2168ae044a5a79332446155bb3cec99129fbf654f239c0"
+  "approval": "be8f8eed7dfc718f063735ea4a50acd481c338a368cd2470b817c055bf27ee4c"
 }

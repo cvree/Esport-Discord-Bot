@@ -235,15 +235,24 @@ class FakeDiscord:
             for prompt in p["prompts"]:
                 assert len(prompt["options"]) <= 8, prompt["title"]
                 for option in prompt["options"]:
-                    option["emoji"] = {"name": option.pop("emoji_name")}
+                    emoji_id = option.pop("emoji_id")
+                    emoji_name = option.pop("emoji_name")
+                    animated = option.pop("emoji_animated")
+                    if emoji_id:
+                        assert any(emoji["id"] == emoji_id and emoji["name"] == emoji_name
+                                   for emoji in s["emojis"])
+                    option["emoji"] = {"id": emoji_id, "name": emoji_name, "animated": animated}
             s["onboarding"] = p
             return None
         if route == BASE + "/widget":
             s["widget"].update(p)
             return None
         if route in (BASE + "/stickers", BASE + "/emojis"):
-            s[route.split("/")[-1]].append(self.make({"name": p["name"]}))
-            return None
+            row = self.make({"name": p["name"]})
+            if route.endswith("/emojis"):
+                row["animated"] = p["image"].startswith("data:image/gif;base64,")
+            s[route.split("/")[-1]].append(row)
+            return row
         if "/messages" in route:
             key = p["embeds"][0]["footer"]["text"].split(" · ")[1]
             row = self.make({"embeds": p["embeds"], "components": p["components"]})
@@ -275,6 +284,34 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.assertGreater(len(plan["actions"]), 100)
         self.assertEqual(self.state["guild"]["icon"], "existing-logo")
         self.assertEqual(Planner(self.cfg, self.state).build(live=True)["actions"], [])
+
+    def test_emoji_update_keeps_live_choices_and_uploads_animation(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        names = {"game_overwatch", "game_valorant", "game_league", "game_minecraft", "game_smash"}
+        self.state["emojis"] = [emoji for emoji in self.state["emojis"] if emoji["name"].startswith("dolphin_")]
+        onboarding = self.state["onboarding"]
+        custom_choices = []
+        for prompt in onboarding["prompts"]:
+            for option in prompt["options"]:
+                if option["emoji"]["name"] in names:
+                    option["emoji"] = {"id": None, "name": "🎮"}
+                    custom_choices.append(option["id"])
+        self.assertEqual(len(custom_choices), 5)
+        onboarding["prompts"][0]["options"][0]["description"] = "A description edited in Discord"
+        before = {option["id"]: (option["description"], option["role_ids"], option["channel_ids"])
+                  for prompt in onboarding["prompts"] for option in prompt["options"]}
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_emoji_update()
+        self.assertEqual(len(plan["actions"]), 22)
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        options = [option for prompt in self.state["onboarding"]["prompts"] for option in prompt["options"]]
+        self.assertEqual({option["id"]: (option["description"], option["role_ids"], option["channel_ids"])
+                          for option in options}, before)
+        self.assertEqual({option["emoji"]["name"] for option in options if option["id"] in custom_choices}, names)
+        self.assertTrue(next(emoji["animated"] for emoji in self.state["emojis"] if emoji["name"] == "kirby_jam"))
+        self.assertEqual(Planner(self.cfg, self.state).build_emoji_update()["actions"], [])
 
     def test_partial_execution_resumes_without_duplicates(self):
         server = FakeDiscord(self.state, interrupt=57)
@@ -603,6 +640,16 @@ class MarkupCollector(HTMLParser):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_supplied_server_emoji_upload_dimensions(self):
+        paths = [path for path in (ROOT / "emojis").iterdir() if not path.name.startswith("dolphin_")]
+        self.assertEqual(len(paths), 21)
+        for path in paths:
+            with self.subTest(path=path.name), Image.open(path) as image:
+                self.assertEqual(image.size, (128, 128))
+                self.assertLessEqual(path.stat().st_size, 256 * 1024)
+                self.assertEqual(image.is_animated, path.suffix == ".gif")
+                self.assertEqual(image.convert("RGBA").getchannel("A").getextrema()[0], 0)
+
     def test_graphic_exports_dimensions_caps_and_readability(self):
         spec = read_json(ROOT / "config/graphics.json")
         for key, *_ in spec["cards"]:

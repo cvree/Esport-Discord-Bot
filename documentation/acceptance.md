@@ -12,6 +12,10 @@
 8. Recheck the university links from a private browsing session. Verify the QR on a phone. Confirm lounge information is linked to the university’s current schedule. Review the public link hub on desktop and mobile before publishing.
 9. Remove the temporary build role and app after verification and handover. Delete the local credential and reset the builder token or retire the app through the Developer Portal. Turn off or close staff-only test invitations. Keep the verified deployment map local for DOLPHIN.
 
+## Emoji update
+
+Preview the five custom game icons under **Onboarding questions** on the local dashboard and the 16 chat emojis under **Graphics**. The builder option `--emojis-only` works with `preview`, `apply`, and `verify`. Review the separate emoji approval code before applying. After approval, confirm both games questions show the five icons and the rest of the games keep their existing symbols. Open the server emoji picker and confirm Kirby plays as a GIF. The upload pack uses 128 × 128 PNG and GIF files under 256 KiB and fits the unboosted server limits. [Discord Emoji API](https://docs.discord.com/developers/resources/emoji#create-guild-emoji) · [Onboarding API](https://docs.discord.com/developers/resources/guild#guild-onboarding-object) · [Discord server limits](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More)
+
 ## After public launch approval
 
 Create an officer-approved new staging invite with appropriate expiry/uses and record it in the approved publishing configuration. Add it to the link hub, then build the static page again. Publish the website only if approved. Use the migration template to introduce the new clubhouse. A human authorized in the legacy server can post a redirect after approval. The builder has no permissions flow or route for the old guild. Do not transfer or sweep old membership automatically.

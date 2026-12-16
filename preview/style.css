@@ -47,6 +47,7 @@ summary span,li>span{float:right;color:#254e68;font-size:.84rem;font-weight:650}
 .mascots{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:.7rem}
 .mascots figure{text-align:center;padding:.55rem}
 .mascots img{max-width:86px;margin:auto}
+.option-icon{display:inline-block;vertical-align:middle}
 .app{padding:0 1rem 1rem;max-width:75ch}
 footer{padding:2rem 0;color:#163348}
 .skip{position:absolute;left:1rem;top:-5rem;background:white;padding:1rem;z-index:4}

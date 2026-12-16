@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, UTC
 import hashlib
@@ -11,8 +12,8 @@ import re
 import sys
 
 from src.credentials import load_token
-from src.model import (ALLOWED_MENTIONS, BUILDER, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
-                       ROOT, SNOWFLAKE, bits, channel_map, digest, load_config, overwrites,
+from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
+                       ROOT, SNOWFLAKE, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
 from src.resources import ROSTER_TEAMS, TEAM_SERVERS, embed, resources
 from src.rest import APIError, Rest
@@ -20,6 +21,7 @@ from src.rest import APIError, Rest
 BASE = f"/guilds/{GUILD}"
 BLUEPRINT = ROOT / "preview" / "offline-plan.json"
 LIVE = ROOT / ".local" / "live-plan.json"
+EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 TEAM_INVITES = ROOT / ".local" / "team-invites.json"
 TEAM_ROSTERS = ROOT / ".local" / "team-rosters.json"
 STREAMCORD = "375805687529209857"
@@ -125,7 +127,7 @@ def role_rank(role):
     return role["position"], -int(role["id"])
 
 
-def inspect(rest, cfg):
+def inspect_guild(rest, cfg):
     user = rest.request("GET", "/users/@me")
     if user.get("id") != BUILDER or not user.get("bot"):
         raise ValueError("The credential is not for the staging builder application.")
@@ -134,6 +136,17 @@ def inspect(rest, cfg):
         raise ValueError("Discord returned an unexpected staging-server ID or name.")
     if "DISCOVERABLE" in guild["features"] or guild.get("vanity_url_code"):
         raise ValueError("The target must be private before building.")
+    return guild
+
+
+def inspect_emojis(rest, cfg):
+    return {"guild": inspect_guild(rest, cfg),
+            "emojis": rest.request("GET", BASE + "/emojis"),
+            "onboarding": rest.request("GET", BASE + "/onboarding")}
+
+
+def inspect(rest, cfg):
+    guild = inspect_guild(rest, cfg)
     roles = rest.request("GET", BASE + "/roles")
     member = rest.request("GET", BASE + f"/members/{BUILDER}")
     bot_roles = [r for r in roles if r["id"] in member["roles"]]
@@ -194,6 +207,7 @@ class Planner:
         self.roles = {"everyone": GUILD}
         self.categories = {}
         self.channels = {}
+        self.emojis = {}
         self.actions = []
 
     def add(self, label, method, route, body, *, capture=None, file=None, upload=None):
@@ -319,8 +333,7 @@ class Planner:
             for j, opt in enumerate(question["options"], 1):
                 existing = old_options.get(opt["title"], {})
                 opts.append({"id": existing.get("id", str(100000000000000000 + i * 100 + j)), "title": opt["title"],
-                             "description": opt["description"], "emoji_id": None,
-                             "emoji_name": opt["emoji"], "emoji_animated": False,
+                             "description": opt["description"], **self.option_emoji(opt),
                              "channel_ids": [self.channels[c] for c in opt["channels"]],
                              "role_ids": [self.roles[r] for r in opt["roles"]]})
             prompts.append(dict(question, id=previous.get("id", str(100000000000000000 + i * 100)),
@@ -363,11 +376,57 @@ class Planner:
             else:
                 self.add(f"Create {name}", "POST", BASE + "/auto-moderation/rules", dict(desired, trigger_type=trigger))
 
+    def option_emoji(self, option):
+        emoji = self.emojis.get(option.get("custom_emoji"))
+        return emoji or {"emoji_id": None, "emoji_name": option["emoji"], "emoji_animated": False}
+
+    def plan_emojis(self, *, supplied_only=False):
+        used = Counter(bool(emoji.get("animated")) for emoji in self.s["emojis"])
+        limit = (50, 100, 150, 250)[self.s["guild"].get("premium_tier", 0)]
+        for name, file in emoji_assets().items():
+            if supplied_only and name.startswith("dolphin_"):
+                continue
+            current = choose(self.s["emojis"], name)
+            animated = file.suffix == ".gif"
+            if current is None:
+                used[animated] += 1
+                if used[animated] > limit:
+                    raise ValueError("There are too few free server emoji slots for this update.")
+                emoji_id = f"@emoji:{name}"
+                self.add(f"Upload emoji {name}", "POST", BASE + "/emojis", {"name": name},
+                         capture=emoji_id, file=str(file.relative_to(ROOT)), upload="emoji")
+            else:
+                if current.get("available") is False or bool(current.get("animated")) != animated:
+                    raise ValueError(f"Review the existing emoji {name} before updating Discord.")
+                emoji_id = current["id"]
+            self.emojis[name] = {"emoji_id": emoji_id, "emoji_name": name, "emoji_animated": animated}
+
+    def build_emoji_update(self):
+        self.plan_emojis(supplied_only=True)
+        onboarding = self.s["onboarding"]
+        desired = {key: onboarding[key] for key in ("enabled", "mode", "default_channel_ids")}
+        replacements = {(prompt["title"], option["title"]): option
+                        for prompt in self.cfg["onboarding"]["prompts"]
+                        for option in prompt["options"] if "custom_emoji" in option}
+        prompts = []
+        for prompt in onboarding["prompts"]:
+            options = []
+            for option in prompt["options"]:
+                fields = {key: option[key] for key in ("id", "title", "description", "channel_ids", "role_ids")}
+                replacement = replacements.pop((prompt["title"], option["title"]), None)
+                options.append(fields | (self.option_emoji(replacement) if replacement else onboarding_emoji(option)))
+            prompts.append(dict(prompt, options=options))
+        if replacements:
+            raise ValueError("Match the five game choices in Discord Onboarding before updating their emoji.")
+        desired["prompts"] = prompts
+        if normalize_onboarding(onboarding) != normalize_onboarding(desired):
+            self.add("Set the five custom game icons in Channels & Roles", "PUT", BASE + "/onboarding", desired)
+        info = {"mode": "connected-emoji-update", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions}
+        return dict(info, approval=digest(info))
+
     def media(self):
-        for file in sorted((ROOT / "emojis").glob("*.png")):
-            if not choose(self.s["emojis"], file.stem):
-                self.add(f"Upload emoji {file.stem}", "POST", BASE + "/emojis", {"name": file.stem},
-                         file=str(file.relative_to(ROOT)), upload="emoji")
+        self.plan_emojis()
         for file in sorted((ROOT / "stickers").glob("*.png")):
             name = "Dolphin " + file.stem.removeprefix("dolphin_").replace("_", " ").title()
             if not choose(self.s["stickers"], name):
@@ -439,21 +498,27 @@ class Planner:
         return dict(info, approval=digest(info))
 
 
+def onboarding_emoji(option):
+    emoji = option.get("emoji") or {}
+    return {"emoji_id": option.get("emoji_id", emoji.get("id")),
+            "emoji_name": option.get("emoji_name", emoji.get("name")),
+            "emoji_animated": bool(option.get("emoji_animated", emoji.get("animated")))}
+
+
 def normalize_onboarding(obj):
     prompts = []
     for p in obj.get("prompts", []):
         options = []
         for o in p["options"]:
             fields = {k: o[k] for k in ("id", "title", "description")}
-            fields.update(emoji=o.get("emoji_name", (o.get("emoji") or {}).get("name")),
-                          channel_ids=sorted(o["channel_ids"]), role_ids=sorted(o["role_ids"]))
+            fields.update(onboarding_emoji(o), channel_ids=sorted(o["channel_ids"]), role_ids=sorted(o["role_ids"]))
             options.append(fields)
         prompts.append({k: p[k] for k in ("id", "title", "type", "single_select", "required",
                                           "in_onboarding")} | {"options": options})
     return obj.get("enabled"), obj.get("mode", 0), sorted(obj.get("default_channel_ids", [])), prompts
 
 
-POINTER = re.compile(r"@(?:role|category|channel):[a-z0-9-]+")
+POINTER = re.compile(r"@(?:role|category|channel|emoji):[a-z0-9_-]+")
 LINK = re.compile(r"\[\[([a-z0-9-]+)\]\]")
 
 
@@ -483,7 +548,7 @@ def execute(plan, planner, rest):
         if file and hashlib.sha256(file.read_bytes()).hexdigest() != action["sha256"]:
             raise ValueError("An asset changed after the live dry run.")
         if upload in ("emoji", "icon"):
-            field, mime = ("image", "png") if upload == "emoji" else ("icon", "jpeg")
+            field, mime = ("image", EMOJI_TYPES[file.suffix]) if upload == "emoji" else ("icon", "jpeg")
             body[field] = f"data:image/{mime};base64," + base64.b64encode(file.read_bytes()).decode()
             file = None
         # Hash rendered resources against resolved channel IDs so an immediate rerun is clean.
@@ -538,46 +603,68 @@ def main():
     parser = argparse.ArgumentParser(description="CSUCI staging-only server builder")
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
+    parser.add_argument("--emojis-only", action="store_true",
+                        help="Only upload the supplied emojis and change the five game picker icons.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
     cfg = load_config()
+    if args.emojis_only and (args.mode == "offline" or args.set_icon_if_empty):
+        parser.error("Use --emojis-only with preview, apply, or verify.")
     if args.mode == "offline":
         plan = Planner(cfg, empty_snapshot()).build(live=False, icon=args.set_icon_if_empty)
         save_json(BLUEPRINT, plan)
         print(f"{len(plan['actions'])} simulated actions. Full preview: {BLUEPRINT}")
         return
-    cfg["team_invites"] = load_team_invites()
-    cfg["team_rosters"] = load_team_rosters()
+    if not args.emojis_only:
+        cfg["team_invites"] = load_team_invites()
+        cfg["team_rosters"] = load_team_rosters()
     token = load_token("builder")
     reader = Rest(token)
+    live_file = EMOJI_LIVE if args.emojis_only else LIVE
+    read_snapshot = inspect_emojis if args.emojis_only else inspect
+
+    def make_plan(planner):
+        if args.emojis_only:
+            return planner.build_emoji_update()
+        return planner.build(live=True, icon=args.set_icon_if_empty)
+
+    def verify_live(prior_icon=None):
+        if not args.emojis_only:
+            verify(reader, cfg, prior_icon, enforce_icon=(args.mode == "apply" and not args.set_icon_if_empty))
+            return
+        snapshot = read_snapshot(reader, cfg)
+        if make_plan(Planner(cfg, snapshot))["actions"] or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
+            raise ValueError("Discord verification found missing emojis, changed game choices, or a changed server icon.")
+        print("Discord verified the server emojis and five game picker icons.")
+
     if args.mode == "apply":
         with build_lock():
-            old = read_json(LIVE)
-            snapshot = inspect(reader, cfg)
+            old = read_json(live_file)
+            snapshot = read_snapshot(reader, cfg)
             planner = Planner(cfg, snapshot)
-            plan = planner.build(live=True, icon=args.set_icon_if_empty)
+            plan = make_plan(planner)
             if not args.approval or args.approval != old["approval"] or plan != old:
                 raise ValueError("The approval is missing or the live plan changed. Run and review a new preview.")
             backup = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
-            for message in snapshot["messages"].get("esports-servers", []):
+            for message in snapshot.get("messages", {}).get("esports-servers", []):
                 message.pop("components", None)
-            for message in snapshot["messages"].get("team-information", []):
+            for message in snapshot.get("messages", {}).get("team-information", []):
                 for item in message["embeds"]:
                     item.pop("fields", None)
             save_json(ROOT / "backups" / backup, snapshot)
             execute(plan, planner, Rest(token, writable=True))
-            verify(reader, cfg, snapshot["guild"].get("icon"), enforce_icon=not args.set_icon_if_empty)
+            verify_live(snapshot["guild"].get("icon"))
         return
     if args.mode == "verify":
-        verify(reader, cfg)
+        verify_live()
         return
-    snapshot = inspect(reader, cfg)
-    plan = Planner(cfg, snapshot).build(live=True, icon=args.set_icon_if_empty)
-    save_json(LIVE, plan)
+    snapshot = read_snapshot(reader, cfg)
+    plan = make_plan(Planner(cfg, snapshot))
+    save_json(live_file, plan)
     for action in plan["actions"]:
         print(action["label"])
-    print(f"{len(plan['actions'])} proposed writes. Full preview: {LIVE}")
+    print(f"{len(plan['actions'])} proposed writes. Full preview: {live_file}")
     print(f"Approval code: {plan['approval']}")
 
 
