@@ -13,7 +13,7 @@ import sys
 
 from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
-                       ROOT, SNOWFLAKE, bits, channel_map, digest, emoji_assets, load_config, overwrites,
+                       ROOT, SNOWFLAKE, TICKET_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
 from src.resources import ROSTER_TEAMS, TEAM_SERVERS, embed, resources
 from src.rest import APIError, Rest
@@ -22,6 +22,7 @@ BASE = f"/guilds/{GUILD}"
 BLUEPRINT = ROOT / "preview" / "offline-plan.json"
 LIVE = ROOT / ".local" / "live-plan.json"
 EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
+SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 TEAM_INVITES = ROOT / ".local" / "team-invites.json"
 TEAM_ROSTERS = ROOT / ".local" / "team-rosters.json"
 STREAMCORD = "375805687529209857"
@@ -145,6 +146,17 @@ def inspect_emojis(rest, cfg):
             "onboarding": rest.request("GET", BASE + "/onboarding")}
 
 
+def inspect_support(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    dolphin = cfg["dolphin_id"]
+    member = rest.request("GET", BASE + f"/members/{dolphin}")
+    if member["user"]["id"] != dolphin or not member["user"].get("bot"):
+        raise ValueError("Install the separate DOLPHIN bot before changing ticket access.")
+    return {"guild": guild, "roles": rest.request("GET", BASE + "/roles"),
+            "channels": rest.request("GET", BASE + "/channels"),
+            "onboarding": rest.request("GET", BASE + "/onboarding")}
+
+
 def inspect(rest, cfg):
     guild = inspect_guild(rest, cfg)
     roles = rest.request("GET", BASE + "/roles")
@@ -258,6 +270,9 @@ class Planner:
         collection, ref = (self.categories, "category") if kind == 4 else (self.channels, "channel")
         cid = collection[key] = found["id"] if found else f"@{ref}:{key}"
         desired = {"name": name, "permission_overwrites": overwrites(spec["policy"], self.roles, kind)}
+        if spec["policy"] == "ticket" and (dolphin := self.cfg.get("dolphin_id")):
+            desired["permission_overwrites"].append({"id": dolphin, "type": 1,
+                                                       "allow": str(TICKET_BOT), "deny": "0"})
         if key == "socials" and found:
             direct_access = {"id": STREAMCORD, "type": 1, "allow": str(STREAMCORD_POSTING), "deny": "0"}
             installed = any((role.get("tags") or {}).get("bot_id") == STREAMCORD for role in self.s["roles"])
@@ -342,6 +357,42 @@ class Planner:
                    "default_channel_ids": [self.channels[key] for key in spec["defaults"]]}
         if normalize_onboarding(old) != normalize_onboarding(desired):
             self.add("Set the native Onboarding questions and defaults", "PUT", BASE + "/onboarding", desired)
+
+    def build_support_update(self):
+        live_channels = self.s["channels"]
+        for role in self.cfg["roles"]:
+            if row := choose(self.s["roles"], role["name"]):
+                self.roles[role["key"]] = row["id"]
+        specs = channel_map(self.cfg)
+        keys = ("get-help", "marketing-planning", "media-team", "lounge-information", "outdated-club-info")
+        for key in (*keys, "game-night-chat"):
+            if not find_channel(live_channels, specs[key]):
+                raise ValueError(f"Could not locate the existing #{specs[key]['name']}. Review its name before the move.")
+        active = self.s["onboarding"]
+        night = find_channel(live_channels, specs["game-night-chat"])
+        if active["enabled"] and night["id"] not in active["default_channel_ids"]:
+            desired = onboarding_settings(active)
+            desired["default_channel_ids"] = [*desired["default_channel_ids"], night["id"]]
+            self.add("Add #game-night-chat to default Onboarding channels", "PUT", BASE + "/onboarding", desired)
+
+        categories = {item["key"]: item for item in self.cfg["categories"]}
+        for key in ("support", "media-making"):
+            category = find_channel(live_channels, dict(categories[key], type=4))
+            if not category:
+                raise ValueError(f"Could not locate the existing {categories[key]['name']} category.")
+            self.categories[key] = category["id"]
+        self.channel(dict(categories["archive"], type=4))
+        archive_id = self.categories["archive"]
+        for key, parent in zip(keys, ("support", "media-making", "media-making", "archive", "archive"), strict=True):
+            self.channel(specs[key], self.categories[parent])
+        other_positions = [ch["position"] for ch in live_channels if ch["type"] == 4 and ch["id"] != archive_id]
+        archive = next((ch for ch in live_channels if ch["id"] == archive_id), None)
+        if archive is None or archive["position"] <= max(other_positions):
+            self.add("Move Archive below the other categories", "PATCH", BASE + "/channels",
+                     [{"id": archive_id, "position": max(other_positions) + 1}])
+        info = {"mode": "connected-support-update", "guild_id": GUILD, "icon_hash": self.s["guild"].get("icon"),
+                "actions": self.actions, "activation": "DOLPHIN posts its ticket button in #get-help after restart."}
+        return dict(info, approval=digest(info))
 
     def automod(self):
         for name, trigger, metadata in [("CSUCI · Discord invite ads", 1, {"regex_patterns": [INVITE_PATTERN]}),
@@ -505,6 +556,14 @@ def onboarding_emoji(option):
             "emoji_animated": bool(option.get("emoji_animated", emoji.get("animated")))}
 
 
+def onboarding_settings(onboarding):
+    settings = {key: onboarding[key] for key in ("enabled", "mode", "default_channel_ids")}
+    settings["prompts"] = [dict(prompt, options=[
+        {key: option[key] for key in ("id", "title", "description", "channel_ids", "role_ids")} | onboarding_emoji(option)
+        for option in prompt["options"]]) for prompt in onboarding["prompts"]]
+    return settings
+
+
 def normalize_onboarding(obj):
     prompts = []
     for p in obj.get("prompts", []):
@@ -603,40 +662,55 @@ def main():
     parser = argparse.ArgumentParser(description="CSUCI staging-only server builder")
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
-    parser.add_argument("--emojis-only", action="store_true",
-                        help="Only upload the supplied emojis and update the game picker icons.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--emojis-only", action="store_true",
+                       help="Only upload the supplied emojis and update the game picker icons.")
+    scope.add_argument("--support-only", action="store_true",
+                       help="Only update support, media and archive channels.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
     cfg = load_config()
-    if args.emojis_only and (args.mode == "offline" or args.set_icon_if_empty):
-        parser.error("Use --emojis-only with preview, apply, or verify.")
+    scoped = args.emojis_only or args.support_only
+    if scoped and (args.mode == "offline" or args.set_icon_if_empty):
+        parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
         plan = Planner(cfg, empty_snapshot()).build(live=False, icon=args.set_icon_if_empty)
         save_json(BLUEPRINT, plan)
         print(f"{len(plan['actions'])} simulated actions. Full preview: {BLUEPRINT}")
         return
-    if not args.emojis_only:
+    if not scoped:
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
+    dolphin_setup = ROOT / ".local/dolphin.json"
+    if not args.emojis_only and dolphin_setup.exists():
+        dolphin = read_json(dolphin_setup)["application_id"]
+        if dolphin == BUILDER or not SNOWFLAKE.fullmatch(dolphin):
+            raise ValueError("Check the saved DOLPHIN application ID before applying channel permissions.")
+        cfg["dolphin_id"] = dolphin
+    if args.support_only and "dolphin_id" not in cfg:
+        raise ValueError("Connect DOLPHIN before deploying the ticket channel.")
     token = load_token("builder")
     reader = Rest(token)
-    live_file = EMOJI_LIVE if args.emojis_only else LIVE
-    read_snapshot = inspect_emojis if args.emojis_only else inspect
+    live_file = SUPPORT_LIVE if args.support_only else EMOJI_LIVE if args.emojis_only else LIVE
+    read_snapshot = inspect_support if args.support_only else inspect_emojis if args.emojis_only else inspect
 
     def make_plan(planner):
+        if args.support_only:
+            return planner.build_support_update()
         if args.emojis_only:
             return planner.build_emoji_update()
         return planner.build(live=True, icon=args.set_icon_if_empty)
 
     def verify_live(prior_icon=None):
-        if not args.emojis_only:
+        if not scoped:
             verify(reader, cfg, prior_icon, enforce_icon=(args.mode == "apply" and not args.set_icon_if_empty))
             return
         snapshot = read_snapshot(reader, cfg)
         if make_plan(Planner(cfg, snapshot))["actions"] or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
-            raise ValueError("Discord verification found missing emojis, changed game choices, or a changed server icon.")
-        print("Discord verified the server emojis and game picker icons.")
+            raise ValueError("Discord verification found remaining changes or a changed server icon.")
+        print("Discord verified the support, media and archive changes." if args.support_only
+              else "Discord verified the server emojis and game picker icons.")
 
     if args.mode == "apply":
         with build_lock():
@@ -664,6 +738,8 @@ def main():
     save_json(live_file, plan)
     for action in plan["actions"]:
         print(action["label"])
+    if plan.get("activation"):
+        print(plan["activation"])
     print(f"{len(plan['actions'])} proposed writes. Full preview: {live_file}")
     print(f"Approval code: {plan['approval']}")
 

@@ -44,6 +44,8 @@ POST = bits("send", "threads_send", "threads_create", "threads_private", "polls"
 EXEC = {"president", "vice-president", "treasurer", "secretary", "club-advisor"}
 PUBLISHERS = EXEC | {"officer", "moderator", "event-coordinator",
                     "esports-lounge-director", "social-media-marketing-lead"}
+TICKET_STAFF = EXEC | {"officer", "moderator", "esports-staff"}
+TICKET_BOT = bits("view", "send", "history", "threads_private", "threads_send", "threads_manage")
 PRIVATE = {
     "officer": EXEC | {"officer", "moderator", "esports-lounge-director"},
     "executive": EXEC,
@@ -52,6 +54,7 @@ PRIVATE = {
                       "graphic-designer", "broadcast-team"},
     "competitive": EXEC | {"officer", "team-captain"},
     "moderation": EXEC | {"moderator"},
+    "archive": EXEC | {"officer", "moderator"},
     "collaboration": EXEC | {"officer", "event-coordinator"},
     "tabletop-collaboration": EXEC | {"officer", "event-coordinator", "tabletop-games-club"},
     "esports-staff": EXEC | {"officer", "esports-lounge-director", "moderator", "team-captain", "esports-staff"},
@@ -131,13 +134,13 @@ def load_config(path=ROOT / "config/server.json"):
                         or len(set(tags)) != len(tags)):
                     raise ValueError(f"Invalid forum tags for {ch['key']}.")
     for item in list(channels.values()) + cats:
-        if item["policy"] not in {"read", "talk", "social", *PRIVATE}:
+        if item["policy"] not in {"read", "talk", "social", "ticket", *PRIVATE}:
             raise ValueError(f"Unknown access policy for {item['key']}.")
     if any(role not in roles for group in PRIVATE.values() for role in group):
         raise ValueError("An access-policy role is missing.")
     defaults = cfg["onboarding"]["defaults"]
     if (len(set(defaults)) != len(defaults) or len(defaults) < 7
-            or any(channels[key]["policy"] not in ("talk", "read", "social") for key in defaults)
+            or any(channels[key]["policy"] not in ("talk", "read", "social", "ticket") for key in defaults)
             or sum(channels[key]["policy"] == "talk" for key in defaults) < 5):
         raise ValueError("Onboarding needs seven public defaults, five writable.")
     check_unique(cfg["onboarding"]["prompts"], "title")
@@ -168,6 +171,12 @@ def load_config(path=ROOT / "config/server.json"):
 def overwrites(policy, ids, channel_type):
     def role(key, allow=0, deny=0):
         return {"id": ids[key], "type": 0, "allow": str(allow), "deny": str(deny)}
+    if policy == "ticket":
+        return [role("everyone", allow=bits("threads_send"), deny=bits("send", "threads_create", "threads_private")),
+                *(role(key, allow=bits("threads_manage")) for key in sorted(TICKET_STAFF))]
+    if policy == "archive":
+        return [role("everyone", deny=bits("view") | POST),
+                *(role(key, allow=bits("view", "history")) for key in sorted(PRIVATE[policy]))]
     if policy in ("read", "social"):
         entries = [role("everyone", deny=POST)] + [
             role(key, allow=bits("send", "threads_send", "react")) for key in sorted(PUBLISHERS)

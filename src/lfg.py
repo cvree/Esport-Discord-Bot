@@ -55,6 +55,9 @@ class ClubStore:
                 CREATE TABLE IF NOT EXISTS voice_rooms (
                     channel INTEGER PRIMARY KEY
                 );
+                CREATE TABLE IF NOT EXISTS support_tickets (
+                    requester INTEGER PRIMARY KEY, thread INTEGER NOT NULL UNIQUE
+                );
             """)
 
     def connect(self):
@@ -80,6 +83,19 @@ class ClubStore:
             db.executemany("INSERT OR REPLACE INTO cooldowns VALUES (?,?)",
                            [(key, now + seconds) for key, seconds in entries])
             return 0
+
+    def ticket(self, requester):
+        with self.connect() as db:
+            row = db.execute("SELECT thread FROM support_tickets WHERE requester=?", (requester,)).fetchone()
+            return row["thread"] if row else None
+
+    def remember_ticket(self, requester, thread):
+        with self.connect() as db:
+            db.execute("INSERT OR REPLACE INTO support_tickets VALUES (?,?)", (requester, thread))
+
+    def forget_ticket(self, thread):
+        with self.connect() as db:
+            db.execute("DELETE FROM support_tickets WHERE thread=?", (thread,))
 
     def create(self, owner, game, mode, pace, rank, slots, when, description):
         now = int(self.clock())

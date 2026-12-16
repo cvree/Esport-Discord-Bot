@@ -22,11 +22,12 @@ from src.builder import (BASE, INVITE_PATTERN, STREAMCORD, STREAMCORD_POSTING, P
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
 from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, public_clip
 from src.lfg import ClubStore, cleaned, start_time
-from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, channel_map,
+from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, TICKET_BOT, channel_map,
                        load_config, overwrites, read_json, save_json)
 from src.resources import ROSTER_TEAMS, embed, resources
 from src.rest import APIError, Rest
 from src.setup_dolphin import check_install, install_url
+from src.tickets import INTRO, TicketDesk, ticket_name
 
 
 class StructureTests(unittest.TestCase):
@@ -74,7 +75,7 @@ class StructureTests(unittest.TestCase):
         self_select = {r["key"] for r in self.cfg["roles"] if r["kind"] in SELF}
         for policy, allowed in PRIVATE.items():
             table = overwrites(policy, ids, 0)
-            self.assertEqual(int(table[0]["deny"]), P["view"])
+            self.assertEqual(int(table[0]["deny"]) & P["view"], P["view"])
             self.assertEqual({entry["id"] for entry in table[1:]}, allowed)
             self.assertTrue(allowed.isdisjoint(self_select | {"verified-club-member"}))
         for team in self.cfg["competitive"]:
@@ -284,6 +285,33 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.assertGreater(len(plan["actions"]), 100)
         self.assertEqual(self.state["guild"]["icon"], "existing-logo")
         self.assertEqual(Planner(self.cfg, self.state).build(live=True)["actions"], [])
+
+    def test_support_update_moves_existing_channels_and_keeps_onboarding_roles(self):
+        self.cfg["dolphin_id"] = "100000000000000999"
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        channels = {channel["name"]: channel for channel in self.state["channels"]}
+        media, archived = channels["media-team"], channels["outdated-club-info"]
+        media["parent_id"] = channels["Broadcast and Media"]["id"]
+        archived["parent_id"] = channels["Officers and Staff"]["id"]
+        onboarding = self.state["onboarding"]
+        onboarding["default_channel_ids"].remove(channels["game-night-chat"]["id"])
+        original = deepcopy(onboarding["prompts"])
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_support_update()
+        self.assertEqual(len(plan["actions"]), 3)
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        self.assertEqual(media["parent_id"], channels["Media Making"]["id"])
+        self.assertEqual(archived["parent_id"], channels["Archive"]["id"])
+        self.assertEqual(self.state["onboarding"]["prompts"], original)
+        self.assertEqual(Planner(self.cfg, self.state).build_support_update()["actions"], [])
+        ticket = channels["get-help"]["permission_overwrites"]
+        self.assertEqual(int(ticket[0]["deny"]) & P["send"], P["send"])
+        self.assertEqual(int(ticket[0]["allow"]) & P["threads_send"], P["threads_send"])
+        self.assertEqual(ticket[-1], {"id": self.cfg["dolphin_id"], "type": 1, "allow": str(TICKET_BOT), "deny": "0"})
+        everyone = archived["permission_overwrites"][0]
+        self.assertEqual(int(everyone["deny"]) & (P["view"] | P["send"]), P["view"] | P["send"])
 
     def test_emoji_update_keeps_live_choices_and_uploads_animation(self):
         server = FakeDiscord(self.state)
@@ -638,6 +666,47 @@ class MarkupCollector(HTMLParser):
                 self.targets.append(data[key])
         if tag == "img":
             self.alts.append("alt" in data)
+
+
+class TicketTests(unittest.IsolatedAsyncioTestCase):
+    async def test_private_ticket_is_reused_and_only_requester_or_staff_can_close(self):
+        async def history(*args, **kwargs):
+            yield SimpleNamespace(author=SimpleNamespace(id=300), content=INTRO)
+
+        with tempfile.TemporaryDirectory() as folder:
+            store = ClubStore(Path(folder) / "test.sqlite3")
+            member = SimpleNamespace(id=20)
+            bot = SimpleNamespace(store=store, user=SimpleNamespace(id=300), role_ids={"esports-staff": 80},
+                                  channel_ids={"get-help": 30}, fetch_channel=AsyncMock())
+            guild = SimpleNamespace(id=int(GUILD), active_threads=AsyncMock(return_value=[]))
+            thread = Mock(spec=discord.Thread, id=40, parent_id=30, owner_id=300, guild=guild,
+                          archived=False, locked=False, history=history, add_user=AsyncMock(), edit=AsyncMock())
+            thread.name = ticket_name(member.id)
+            thread.is_private.return_value = True
+            parent = SimpleNamespace(create_thread=AsyncMock(return_value=thread))
+            request = SimpleNamespace(user=member, guild=guild, channel=parent)
+            self.assertEqual(await TicketDesk(bot).get_or_open(request), thread)
+            self.assertEqual(parent.create_thread.call_args.kwargs["type"], discord.ChannelType.private_thread)
+            self.assertFalse(parent.create_thread.call_args.kwargs["invitable"])
+            self.assertEqual(store.ticket(member.id), thread.id)
+            bot.fetch_channel.return_value = thread
+            desk = TicketDesk(bot)
+            self.assertEqual(await desk.get_or_open(request), thread)
+            self.assertEqual(parent.create_thread.await_count, 1)
+            other = Mock(spec=discord.Member, id=21, roles=[], guild_permissions=discord.Permissions.none())
+            event = SimpleNamespace(guild_id=int(GUILD), channel=thread, user=other)
+            self.assertFalse(desk.can_close(event))
+            other.roles.append(SimpleNamespace(id=80))
+            self.assertTrue(desk.can_close(event))
+            request.guild_id = int(GUILD)
+            request.channel = thread
+            request.channel_id = thread.id
+            request.response = SimpleNamespace(defer=AsyncMock())
+            request.followup = SimpleNamespace(send=AsyncMock())
+            await desk.close(request)
+            self.assertTrue(thread.edit.call_args.kwargs["locked"])
+            self.assertTrue(thread.edit.call_args.kwargs["archived"])
+            self.assertIsNone(store.ticket(member.id))
 
 
 class ArtifactTests(unittest.TestCase):

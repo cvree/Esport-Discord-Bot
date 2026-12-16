@@ -1,5 +1,10 @@
 # Changelog
 
+## Private support and channel organization
+
+- Open and close private support tickets through DOLPHIN in `#get-help`.
+- Move `#marketing-planning` and `#media-team` into private Media Making, and put a read-only Archive at the bottom for officers and moderators.
+
 ## Game and reaction emojis
 
 - Add Marvel Rivals, Deadlock, and Fortnite game icons and the Creepy Grin reaction.

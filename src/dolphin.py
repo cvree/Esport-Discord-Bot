@@ -19,6 +19,7 @@ from src import instagram
 from src.lfg import ClubStore, cleaned
 from src.model import BUILDER, GUILD, ROOT, SNOWFLAKE, load_config, officer_fields, read_json
 from src.resources import SOCIAL_LINKS
+from src.tickets import TicketDesk
 
 GUILD_OBJECT = discord.Object(id=int(GUILD))
 NO_MENTIONS = discord.AllowedMentions.none()
@@ -151,6 +152,7 @@ class Dolphin(discord.Client):
         self.store = ClubStore(ROOT / ".local/community.sqlite3")
         self.group_lock = asyncio.Lock()
         self.voice_lock = asyncio.Lock()
+        self.tickets = TicketDesk(self)
         register(self)
 
     async def setup_hook(self):
@@ -162,6 +164,8 @@ class Dolphin(discord.Client):
             raise RuntimeError("The DOLPHIN command catalog failed validation.")
         for group, message in self.store.active_message_ids():
             self.add_view(LobbyView(self, group), message_id=message)
+        self.add_view(self.tickets.open_button)
+        self.add_view(self.tickets.close_button)
         if self.sync:
             await self.tree.sync(guild=GUILD_OBJECT)
             print("DOLPHIN commands are ready in CSUCI Esport 2027.", flush=True)
@@ -170,6 +174,10 @@ class Dolphin(discord.Client):
 
     async def on_ready(self):
         print("DOLPHIN is online. Try /help in #bot-commands.", flush=True)
+        try:
+            await self.tickets.publish_panel()
+        except (discord.DiscordException, ValueError, KeyError) as error:
+            logging.getLogger("dolphin").warning("Ticket panel could not start (%s)", type(error).__name__)
 
     async def mapped_channel(self, key):
         cid = self.channel_ids[key]

@@ -680,13 +680,6 @@
           "type": 0,
           "policy": "read",
           "topic": "Official streams and approved public links."
-        },
-        {
-          "key": "media-team",
-          "name": "media-team",
-          "type": 0,
-          "policy": "media",
-          "topic": "Private media and broadcast coordination."
         }
       ]
     },
@@ -777,8 +770,8 @@
           "key": "get-help",
           "name": "get-help",
           "type": 0,
-          "policy": "talk",
-          "topic": "Ask public questions without sharing registration or personal details."
+          "policy": "ticket",
+          "topic": "Click 🎫 Open Ticket to contact Esports Staff. If DOLPHIN is offline, use #report-a-problem."
         },
         {
           "key": "report-a-problem",
@@ -809,26 +802,11 @@
           "topic": "Private officer discussion."
         },
         {
-          "key": "lounge-information",
-          "name": "lounge-information-archive",
-          "previous_name": "lounge-information",
-          "type": 0,
-          "policy": "officer",
-          "topic": "Archived lounge reference. Post current hours and notices in #lounge-info."
-        },
-        {
           "key": "event-planning",
           "name": "event-planning",
           "type": 0,
           "policy": "event",
           "topic": "Plan club events."
-        },
-        {
-          "key": "marketing-planning",
-          "name": "marketing-planning",
-          "type": 0,
-          "policy": "media",
-          "topic": "Plan club promotion."
         },
         {
           "key": "competitive-planning",
@@ -935,6 +913,42 @@
           "type": 0,
           "policy": "media",
           "topic": "Share club photos privately. Get permission before publishing."
+        },
+        {
+          "key": "marketing-planning",
+          "name": "marketing-planning",
+          "type": 0,
+          "policy": "media",
+          "topic": "Plan club promotion."
+        },
+        {
+          "key": "media-team",
+          "name": "media-team",
+          "type": 0,
+          "policy": "media",
+          "topic": "Private media and broadcast coordination."
+        }
+      ]
+    },
+    {
+      "key": "archive",
+      "name": "Archive",
+      "policy": "archive",
+      "channels": [
+        {
+          "key": "lounge-information",
+          "name": "lounge-information-archive",
+          "previous_name": "lounge-information",
+          "type": 0,
+          "policy": "archive",
+          "topic": "Archived lounge reference. Post current hours and notices in #lounge-info."
+        },
+        {
+          "key": "outdated-club-info",
+          "name": "outdated-club-info",
+          "type": 0,
+          "policy": "archive",
+          "topic": "Read-only archive of former club information."
         }
       ]
     }
@@ -1016,7 +1030,8 @@
       "general",
       "looking-for-group",
       "lounge-chat",
-      "get-help"
+      "get-help",
+      "game-night-chat"
     ],
     "prompts": [
       {

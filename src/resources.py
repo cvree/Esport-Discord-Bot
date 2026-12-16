@@ -20,7 +20,7 @@ def resources(cfg):
         "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", "join", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
         "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), "rules", [("Discord Guidelines", "https://discord.com/guidelines")]),
         "resources": ("Resources", "", "resources", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
-        "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Ask general questions in [[get-help]]. For private matters or officer contact, use the campus contact page.", "officers", [("Campus contact", links["contact"])]),
+        "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a private ticket in [[get-help]] or contact us through the campus esports page.", "officers", [("Campus contact", links["contact"])]),
         "socials": ("Club links", "", "socials", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
         "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].", None, []),
         "announcements": ("Club Updates", "Club news appears here. Adjust your update preferences in Channels & Roles.", None, []),

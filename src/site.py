@@ -65,7 +65,7 @@ def dashboard(cfg):
     sections = "".join(
         f'<details><summary>{esc(cat["name"])} <span>{len(cat["channels"])}</span></summary><ul class="clean">'
         + "".join(f'<li><strong>{esc(("◖ " if ch["type"] == 2 else "◈ " if ch["type"] == 15 else "# ") + ch["name"])}</strong>'
-                  f'<span>{esc("Private" if ch["policy"] in PRIVATE else "Read-only" if ch["policy"] in ("read", "social") else "Conversation")}</span>'
+                  f'<span>{esc("Private" if ch["policy"] in PRIVATE else "Tickets" if ch["policy"] == "ticket" else "Read-only" if ch["policy"] in ("read", "social") else "Conversation")}</span>'
                   f'{f"<small>{esc(ch["topic"])}</small>" if ch.get("topic") else ""}</li>'
                   for ch in cat["channels"]) + "</ul></details>"
         for cat in cfg["categories"])

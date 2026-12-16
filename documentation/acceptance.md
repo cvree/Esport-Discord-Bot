@@ -16,6 +16,12 @@
 
 Preview the custom game icons under **Onboarding questions** on the local dashboard and the chat emojis under **Graphics**. The builder option `--emojis-only` works with `preview`, `apply`, and `verify`. Review the separate emoji approval code before applying. After approval, compare both games questions with the preview and confirm each game keeps its role. Open the server emoji picker and confirm Kirby plays as a GIF. The upload pack uses 128 × 128 PNG and GIF files under 256 KiB and fits the unboosted server limits. [Discord Emoji API](https://docs.discord.com/developers/resources/emoji#create-guild-emoji) · [Onboarding API](https://docs.discord.com/developers/resources/guild#guild-onboarding-object) · [Discord server limits](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More)
 
+## Support channel update
+
+Use `--support-only` with the builder's `preview`, `apply`, and `verify` modes. Review the support approval code before applying. Restart DOLPHIN after the verified build so it can post the **🎫 Open Ticket** button. Reuse the saved credentials. DOLPHIN has the access it needs in **#get-help** only.
+
+In Discord, click **🎫 Open Ticket** as a regular member and open the private conversation. Click again and confirm the same conversation opens. Confirm a second regular member cannot see it, and an Esports Staff member can see it under **#get-help**. Click **Close Ticket** and **Confirm close**. Check that Discord locks the conversation and keeps it available to the requester and staff. If DOLPHIN is offline, follow **#report-a-problem**. Discord provides private threads without a paid ticket service. The bot stores only the requester’s Discord ID and the thread ID while a ticket is open. [Discord private threads and permissions](https://docs.discord.com/developers/topics/threads#public-private-threads) · [Discord thread creation](https://docs.discord.com/developers/resources/channel#start-thread-without-message)
+
 ## After public launch approval
 
 Create an officer-approved new staging invite with appropriate expiry/uses and record it in the approved publishing configuration. Add it to the link hub, then build the static page again. Publish the website only if approved. Use the migration template to introduce the new clubhouse. A human authorized in the legacy server can post a redirect after approval. The builder has no permissions flow or route for the old guild. Do not transfer or sweep old membership automatically.
