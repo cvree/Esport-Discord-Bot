@@ -15,7 +15,7 @@ LOGO = "csuci-esports-logo.jpg"
 P = {name: 1 << bit for name, bit in {
     "invite": 0, "admin": 3, "channels": 4, "guild": 5, "react": 6, "audit": 7,
     "view": 10, "send": 11, "manage_messages": 13, "embed": 14, "attach": 15,
-    "history": 16, "mass_mention": 17, "connect": 20, "speak": 21,
+    "history": 16, "mass_mention": 17, "external_emoji": 18, "connect": 20, "speak": 21,
     "move": 24, "roles": 28, "webhooks": 29, "commands": 31, "events": 33,
     "threads_manage": 34, "threads_create": 35, "threads_private": 36,
     "threads_send": 38, "activities": 39, "timeout": 40, "create_events": 44, "polls": 49,

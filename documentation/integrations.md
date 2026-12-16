@@ -23,6 +23,8 @@ The [dashboard](../preview/index.html#apps) renders the full [integration matrix
 
 Use the free dashboard slots. Keep both messages free of pings and use one notification per platform. Streamcord handles Twitch go-live alerts. [Notification options](https://docs.streamcord.io/notifications/)
 
+If the dashboard still shows a permission warning, open **#socials → Edit Channel → Permissions**. Add the **Streamcord** app under **Roles/Members**, then allow **View Channel**, **Send Messages**, **Embed Links**, **Attach Files**, and **Use External Emoji** for it there. Save, refresh the dashboard, and select **#socials** again. [Streamcord channel setup](https://docs.streamcord.io/notifications/#set-up-your-notification-channel)
+
 ### Instagram
 
 1. In [Meta My Apps](https://developers.facebook.com/apps/), open the club’s Meta app or click **Create App**. Choose **Manage messaging & content on Instagram** and the club’s business portfolio. In the new app, click **Use cases → Manage messaging & content on Instagram → Customize → API setup with Unified login**. If Meta asks for a configuration first, use **Configure your app** and choose a configuration for the club’s Instagram account. The feed reads with `instagram_basic`. [Meta Unified Login setup](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started)

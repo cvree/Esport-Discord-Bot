@@ -17,7 +17,7 @@ from PIL import Image
 import discord
 
 from src import instagram
-from src.builder import (BASE, INVITE_PATTERN, Planner, empty_snapshot, execute, inspect,
+from src.builder import (BASE, INVITE_PATTERN, STREAMCORD, STREAMCORD_POSTING, Planner, empty_snapshot, execute, inspect,
                          load_team_invites, load_team_rosters)
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
 from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, public_clip
@@ -288,6 +288,18 @@ class BuilderIntegrationTests(unittest.TestCase):
                          ["Agenda", "Discussion", "Decisions", "Action Items"])
         self.assertIn({"id": GUILD, "type": 0, "allow": "0", "deny": str(P["view"])},
                       forum["permission_overwrites"])
+
+    def test_builder_preserves_direct_streamcord_posting_access(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        self.state["roles"].append(server.make({"name": "Streamcord", "position": 1, "managed": True,
+                                               "tags": {"bot_id": STREAMCORD}, "permissions": "0"}))
+        socials = next(channel for channel in self.state["channels"] if channel["name"] == "socials")
+        entry = {"id": STREAMCORD, "type": 1, "allow": str(STREAMCORD_POSTING), "deny": "0"}
+        socials["permission_overwrites"].append(entry)
+        self.assertFalse(Planner(self.cfg, self.state).build(live=True)["actions"])
+        socials["permission_overwrites"].remove(entry)
+        self.assertFalse(Planner(self.cfg, self.state).build(live=True)["actions"])
 
     def test_lounge_merge_preserves_both_channel_ids_and_archives_old_information(self):
         server = FakeDiscord(self.state)

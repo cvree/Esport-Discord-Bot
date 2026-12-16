@@ -12,7 +12,7 @@ import sys
 
 from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, BUILDER, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
-                       ROOT, SNOWFLAKE, channel_map, digest, load_config, overwrites,
+                       ROOT, SNOWFLAKE, bits, channel_map, digest, load_config, overwrites,
                        read_json, save_json)
 from src.resources import ROSTER_TEAMS, TEAM_SERVERS, embed, resources
 from src.rest import APIError, Rest
@@ -22,6 +22,8 @@ BLUEPRINT = ROOT / "preview" / "offline-plan.json"
 LIVE = ROOT / ".local" / "live-plan.json"
 TEAM_INVITES = ROOT / ".local" / "team-invites.json"
 TEAM_ROSTERS = ROOT / ".local" / "team-rosters.json"
+STREAMCORD = "375805687529209857"
+STREAMCORD_POSTING = bits("view", "send", "embed", "attach", "external_emoji")
 MANUAL = ["Rules Screening", "Server Guide: point the lounge task to #lounge-info and show #socials in the channel list",
           "Moderator 2FA", "Raid alerts and security review", "Officer and roster role assignment",
           "Social feed authorization", "Mobile and non-admin acceptance"]
@@ -242,6 +244,11 @@ class Planner:
         collection, ref = (self.categories, "category") if kind == 4 else (self.channels, "channel")
         cid = collection[key] = found["id"] if found else f"@{ref}:{key}"
         desired = {"name": name, "permission_overwrites": overwrites(spec["policy"], self.roles, kind)}
+        if key == "socials" and found:
+            direct_access = {"id": STREAMCORD, "type": 1, "allow": str(STREAMCORD_POSTING), "deny": "0"}
+            installed = any((role.get("tags") or {}).get("bot_id") == STREAMCORD for role in self.s["roles"])
+            if installed and direct_access in found.get("permission_overwrites", []):
+                desired["permission_overwrites"].append(direct_access)
         if kind == 2 and key in ("general-hangout", "gaming-lounge", "watch-party"):
             desired["permission_overwrites"] = [{"id": GUILD, "type": 0,
                                                   "allow": str(P["activities"]), "deny": "0"}]
