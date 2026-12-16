@@ -13,6 +13,7 @@ from src.credentials import prompt_token, save_token
 from src.model import ROOT, read_json, save_json
 
 GRAPH = "https://graph.instagram.com/v27.0"
+UNIFIED_GRAPH = "https://graph.facebook.com/v27.0"
 CLUB_ACCOUNT = "esportscsuci"
 STATE = ROOT / ".local/instagram-feed.json"
 PERMALINK = re.compile(r"https://(?:www\.)?instagram\.com/(?:p|reel|tv)/[A-Za-z0-9_-]+/?")
@@ -25,22 +26,30 @@ class Post(NamedTuple):
     url: str
 
 
-async def get_graph(client, path, **params):
-    async with client.get(f"{GRAPH}/{path}", params=params, allow_redirects=False) as response:
+async def get_graph(client, path, *, graph=GRAPH, **params):
+    async with client.get(f"{graph}/{path}", params=params, allow_redirects=False) as response:
         if response.status != 200:
             raise ValueError(f"Instagram returned HTTP {response.status}. Check the club access token.")
         return await response.json()
 
 
-async def fetch_posts(token):
+async def fetch_posts(token, *, unified=False):
+    graph = UNIFIED_GRAPH if unified else GRAPH
     try:
         async with aiohttp.ClientSession(headers={"Authorization": f"Bearer {token}"},
                                         timeout=aiohttp.ClientTimeout(total=20)) as client:
-            account = await get_graph(client, "me", fields="user_id,username")
-            user_id = str(account.get("user_id", ""))
+            if unified:
+                accounts = await get_graph(client, "me/assigned_instagram_accounts", graph=graph,
+                                           fields="id,username", limit=100)
+                account = next((item for item in accounts["data"]
+                                if item.get("username", "").casefold() == CLUB_ACCOUNT), {})
+                user_id = str(account.get("id", ""))
+            else:
+                account = await get_graph(client, "me", graph=graph, fields="user_id,username")
+                user_id = str(account.get("user_id", ""))
             if account.get("username", "").casefold() != CLUB_ACCOUNT or not MEDIA_ID.fullmatch(user_id):
                 raise ValueError(f"Authorize the official @{CLUB_ACCOUNT} professional account.")
-            batch = await get_graph(client, f"{user_id}/media", fields="id,permalink,timestamp", limit=50)
+            batch = await get_graph(client, f"{user_id}/media", graph=graph, fields="id,permalink,timestamp", limit=50)
         posts = []
         for entry in batch["data"]:
             media_id, url = str(entry["id"]), entry.get("permalink") or ""
@@ -69,9 +78,9 @@ async def deliver(posts, send, path=STATE):
 
 if __name__ == "__main__":
     try:
-        credential = prompt_token("instagram")
-        asyncio.run(fetch_posts(credential))
-        save_token("instagram", credential)
+        credential = prompt_token("instagram-unified")
+        asyncio.run(fetch_posts(credential, unified=True))
+        save_token("instagram-unified", credential)
         print(f"Connected to @{CLUB_ACCOUNT}. DOLPHIN can post new Instagram links in #socials.")
     except (RuntimeError, ValueError, GetPassWarning, EOFError, KeyboardInterrupt) as error:
         print(str(error) or "Instagram setup canceled.", file=sys.stderr)

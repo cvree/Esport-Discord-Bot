@@ -181,7 +181,10 @@ class Dolphin(discord.Client):
     @tasks.loop(minutes=10)
     async def instagram_feed(self):
         try:
-            token = load_token("instagram", missing_ok=True)
+            token = load_token("instagram-unified", missing_ok=True)
+            unified = token is not None
+            if not unified:
+                token = load_token("instagram", missing_ok=True)
             if token is None:
                 return
             channel = await self.mapped_channel("socials")
@@ -192,7 +195,7 @@ class Dolphin(discord.Client):
                 await channel.send(f"**New on Instagram**\n{post.url}", nonce=post.media_id,
                                    allowed_mentions=NO_MENTIONS)
 
-            await instagram.deliver(await instagram.fetch_posts(token), send)
+            await instagram.deliver(await instagram.fetch_posts(token, unified=unified), send)
         except (discord.DiscordException, ValueError, RuntimeError, KeyError, OSError) as error:
             logging.warning("Instagram feed could not post (%s). Check the token and #socials access.",
                             type(error).__name__)

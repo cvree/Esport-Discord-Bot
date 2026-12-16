@@ -47,7 +47,7 @@
     "permissions": "Meta read access for the professional account and Discord Social Feed role.",
     "privacy": "Reads media IDs, publish times and permalinks. Stores the last delivered media ID locally.",
     "maintenance": "Medium",
-    "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/"
+    "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started"
   },
   {
     "name": "PatchBot",

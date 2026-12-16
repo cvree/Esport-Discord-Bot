@@ -339,6 +339,16 @@ class SocialFeedTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError, "official"):
                 await instagram.fetch_posts("test")
 
+    async def test_instagram_unified_login_reads_only_the_official_club_feed(self):
+        accounts = {"data": [{"id": "123", "username": "another-account"},
+                             {"id": "456", "username": "EsportsCSUCI"}]}
+        with patch("src.instagram.get_graph", side_effect=[accounts, {"data": []}]) as request:
+            self.assertEqual(await instagram.fetch_posts("test", unified=True), [])
+        first, second = request.await_args_list
+        self.assertEqual(first.args[1], "me/assigned_instagram_accounts")
+        self.assertEqual(second.args[1], "456/media")
+        self.assertTrue(all(call.kwargs["graph"] == instagram.UNIFIED_GRAPH for call in (first, second)))
+
 
 class TransportTests(unittest.TestCase):
     def mock_error(self, code, payload):

@@ -5,7 +5,7 @@ The 31 approved changes are live on staging. Instagram is the first social link,
 | Item | Status |
 | --- | --- |
 | Builder | The simulated build, rerun and interrupted-build recovery passed. Discord confirmed all 31 writes in the approved update and reported zero remaining changes. |
-| Local tests | 33 passed. See [the test report](preview/test-results.json). |
+| Local tests | 34 passed. See [the test report](preview/test-results.json). |
 | Artwork | 25 cards, 12 emojis, five stickers and a recruitment poster. See [the gallery](preview/index.html#art). |
 | Website | Local link hub built. ciesports.com returned HTTP 200. |
 | Discord staging | Verified 50 project roles, 69 channels in 17 categories, six onboarding questions, and four AutoMod rules. Discord confirmed that the original icon was preserved. |

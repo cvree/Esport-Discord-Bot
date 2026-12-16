@@ -12,7 +12,8 @@ TARGET = "CSUCI-Esports-2027/{}"
 BUILDER_ID = "1582190403208216689"
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{12,}")
 INSTAGRAM_TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_.~-]{20,2048}")
-CREDENTIAL_KINDS = {"builder": TOKEN_PATTERN, "dolphin": TOKEN_PATTERN, "instagram": INSTAGRAM_TOKEN_PATTERN}
+CREDENTIAL_KINDS = {"builder": TOKEN_PATTERN, "dolphin": TOKEN_PATTERN, "instagram": INSTAGRAM_TOKEN_PATTERN,
+                    "instagram-unified": INSTAGRAM_TOKEN_PATTERN}
 
 
 class Credential(ct.Structure):
@@ -55,7 +56,7 @@ def prompt_token(kind):
         raise RuntimeError("Open the launcher directly from File Explorer or Windows Terminal.")
     with warnings.catch_warnings():
         warnings.simplefilter("error", GetPassWarning)
-        label = "Instagram access token" if kind == "instagram" else f"{kind.upper()} bot token"
+        label = "Instagram access token" if kind.startswith("instagram") else f"{kind.upper()} bot token"
         token = getpass(f"Paste {label} (hidden), then press Enter: ").strip()
     if not CREDENTIAL_KINDS[kind].fullmatch(token):
         raise RuntimeError(f"Input did not match the expected {label} format.")
