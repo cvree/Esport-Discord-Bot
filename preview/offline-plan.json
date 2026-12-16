@@ -28,7 +28,7 @@
       "body": {
         "name": "President",
         "permissions": "0",
-        "hoist": false,
+        "hoist": true,
         "mentionable": false,
         "colors": {
           "primary_color": 16766556,
@@ -130,7 +130,7 @@
       "body": {
         "name": "Officer",
         "permissions": "0",
-        "hoist": false,
+        "hoist": true,
         "mentionable": false,
         "colors": {
           "primary_color": 5163775,
@@ -872,6 +872,23 @@
       "capture": "@role:social-feed"
     },
     {
+      "label": "Create role Members",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Members",
+        "permissions": "0",
+        "hoist": true,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:members"
+    },
+    {
       "label": "Create role Bots",
       "method": "POST",
       "route": "/guilds/1582189447003246694/roles",
@@ -887,6 +904,40 @@
         }
       },
       "capture": "@role:bots"
+    },
+    {
+      "label": "Create role Esports Staff",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Esports Staff",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:esports-staff"
+    },
+    {
+      "label": "Create role Tabletop Games Club",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Tabletop Games Club",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:tabletop-games-club"
     },
     {
       "label": "Create category Start Here",
@@ -4497,6 +4548,75 @@
       "capture": "@channel:club-collaborating"
     },
     {
+      "label": "Create text tabletop-games-club",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "tabletop-games-club",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:tabletop-games-club",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:club-collaboration",
+        "topic": "Private planning with Tabletop Games Club officers for shared events and projects.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:tabletop-games-club"
+    },
+    {
       "label": "Create category Esports Staff",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -4517,6 +4637,12 @@
           },
           {
             "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
             "type": 0,
             "allow": "1051648",
             "deny": "0"
@@ -4589,6 +4715,12 @@
           },
           {
             "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
             "type": 0,
             "allow": "1051648",
             "deny": "0"
@@ -5427,6 +5559,12 @@
             "deny": "0"
           },
           {
+            "id": "@role:esports-staff",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
             "id": "@role:moderator",
             "type": 0,
             "allow": "1051648",
@@ -5822,6 +5960,10 @@
         {
           "id": "@channel:club-collaborating",
           "position": 0
+        },
+        {
+          "id": "@channel:tabletop-games-club",
+          "position": 1
         },
         {
           "id": "@channel:esports-staff",
@@ -7012,7 +7154,8 @@
                 "emoji_animated": false,
                 "channel_ids": [],
                 "role_ids": [
-                  "@role:current-dolphin"
+                  "@role:current-dolphin",
+                  "@role:members"
                 ]
               },
               {
@@ -7024,7 +7167,8 @@
                 "emoji_animated": false,
                 "channel_ids": [],
                 "role_ids": [
-                  "@role:future-dolphin"
+                  "@role:future-dolphin",
+                  "@role:members"
                 ]
               },
               {
@@ -7036,7 +7180,8 @@
                 "emoji_animated": false,
                 "channel_ids": [],
                 "role_ids": [
-                  "@role:alumni-dolphin"
+                  "@role:alumni-dolphin",
+                  "@role:members"
                 ]
               },
               {
@@ -7048,7 +7193,8 @@
                 "emoji_animated": false,
                 "channel_ids": [],
                 "role_ids": [
-                  "@role:dolphin-friend"
+                  "@role:dolphin-friend",
+                  "@role:members"
                 ]
               },
               {
@@ -7060,7 +7206,8 @@
                 "emoji_animated": false,
                 "channel_ids": [],
                 "role_ids": [
-                  "@role:csuci-staff-faculty"
+                  "@role:csuci-staff-faculty",
+                  "@role:members"
                 ]
               }
             ],
@@ -7581,5 +7728,5 @@
       }
     }
   ],
-  "approval": "0091aaaa9deabc654d90decf1c8aadf4a07a5c9f4f6e17ef10147fdc78846b2f"
+  "approval": "cf5b5048fb5511e00d2168ae044a5a79332446155bb3cec99129fbf654f239c0"
 }

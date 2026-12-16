@@ -19,6 +19,7 @@ Treat Discord participation, self-described identity, verified club membership, 
 
 - Use one post per meeting in **#staff-meetings**. Title it with the date and topic. Add an Agenda, Discussion, Decisions, or Action Items tag, and record who owns each next step and when it’s due.
 - Use **#club-collaborating** to plan with campus clubs. Ask an officer before sharing any internal notes outside CSUCI Esports.
+- Give confirmed Tabletop Games Club officers the **Tabletop Games Club** role after they join. It gives access to **#tabletop-games-club** under Club Collaboration. Give the **Esports Staff** role to esports staff who need the staff area and meeting forum.
 - Use **#media-planning** for assignments, **#media-drafts** for review, and **#club-photos** for photos shared with staff. Get permission before publishing.
 
 ## Raid response checklist

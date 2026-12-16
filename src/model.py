@@ -45,7 +45,8 @@ PRIVATE = {
     "competitive": EXEC | {"officer", "team-captain"},
     "moderation": EXEC | {"moderator"},
     "collaboration": EXEC | {"officer", "event-coordinator"},
-    "esports-staff": EXEC | {"officer", "esports-lounge-director", "moderator", "team-captain"},
+    "tabletop-collaboration": EXEC | {"officer", "event-coordinator", "tabletop-games-club"},
+    "esports-staff": EXEC | {"officer", "esports-lounge-director", "moderator", "team-captain", "esports-staff"},
 }
 for _team in ("overwatch-team", "valorant-team", "marvel-rivals-team"):
     PRIVATE[_team] = EXEC | {"moderator", _team}

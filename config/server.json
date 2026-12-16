@@ -9,7 +9,8 @@
       "key": "president",
       "name": "President",
       "kind": "executive",
-      "color": 16766556
+      "color": 16766556,
+      "hoist": true
     },
     {
       "key": "vice-president",
@@ -45,7 +46,8 @@
       "key": "officer",
       "name": "Officer",
       "kind": "staff",
-      "color": 5163775
+      "color": 5163775,
+      "hoist": true
     },
     {
       "key": "moderator",
@@ -306,11 +308,30 @@
       "color": 0
     },
     {
+      "key": "members",
+      "name": "Members",
+      "kind": "identity",
+      "color": 0,
+      "hoist": true
+    },
+    {
       "key": "bots",
       "name": "Bots",
       "kind": "integration",
       "color": 0,
       "hoist": true
+    },
+    {
+      "key": "esports-staff",
+      "name": "Esports Staff",
+      "kind": "staff",
+      "color": 0
+    },
+    {
+      "key": "tabletop-games-club",
+      "name": "Tabletop Games Club",
+      "kind": "partner",
+      "color": 0
     }
   ],
   "categories": [
@@ -857,6 +878,13 @@
           "type": 0,
           "policy": "collaboration",
           "topic": "Plan projects and events with other campus clubs."
+        },
+        {
+          "key": "tabletop-games-club",
+          "name": "tabletop-games-club",
+          "type": 0,
+          "policy": "tabletop-collaboration",
+          "topic": "Private planning with Tabletop Games Club officers for shared events and projects."
         }
       ]
     },
@@ -1001,7 +1029,7 @@
             "title": "Current Dolphin",
             "description": "Current CSUCI student.",
             "roles": [
-              "current-dolphin"
+              "current-dolphin", "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1010,7 +1038,7 @@
             "title": "Future Dolphin",
             "description": "Interested in attending CSUCI.",
             "roles": [
-              "future-dolphin"
+              "future-dolphin", "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1019,7 +1047,7 @@
             "title": "Alumni Dolphin",
             "description": "Former CSUCI student.",
             "roles": [
-              "alumni-dolphin"
+              "alumni-dolphin", "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1028,7 +1056,7 @@
             "title": "Dolphin Friend",
             "description": "Friend or community member.",
             "roles": [
-              "dolphin-friend"
+              "dolphin-friend", "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1037,7 +1065,7 @@
             "title": "CSUCI Staff / Faculty",
             "description": "University employee.",
             "roles": [
-              "csuci-staff-faculty"
+              "csuci-staff-faculty", "members"
             ],
             "channels": [],
             "emoji": "🐬"

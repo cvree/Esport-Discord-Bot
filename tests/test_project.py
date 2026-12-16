@@ -105,6 +105,18 @@ class StructureTests(unittest.TestCase):
                    for option in question["options"] for key in option["roles"]}
         self.assertNotIn("bots", choices)
 
+    def test_member_tiers_and_tabletop_access(self):
+        tiers = [role["key"] for role in self.cfg["roles"] if role.get("hoist")]
+        self.assertEqual(tiers, ["president", "officer", "members", "bots"])
+        identity = self.cfg["onboarding"]["prompts"][0]
+        self.assertTrue(identity["required"] and identity["in_onboarding"])
+        self.assertTrue(all("members" in choice["roles"] for choice in identity["options"]))
+        channels = channel_map(self.cfg)
+        self.assertEqual(channels["tabletop-games-club"]["policy"], "tabletop-collaboration")
+        self.assertEqual({key for key, roles in PRIVATE.items() if "tabletop-games-club" in roles},
+                         {"tabletop-collaboration"})
+        self.assertEqual({key for key, roles in PRIVATE.items() if "esports-staff" in roles}, {"esports-staff"})
+
     def test_offline_plan_constrains_target_and_icon(self):
         plan = Planner(self.cfg, empty_snapshot()).build(live=False)
         self.assertEqual(plan["guild_id"], GUILD)
