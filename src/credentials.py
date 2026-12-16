@@ -11,6 +11,8 @@ import warnings
 TARGET = "CSUCI-Esports-2027/{}"
 BUILDER_ID = "1582190403208216689"
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{12,}")
+INSTAGRAM_TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_.~-]{20,2048}")
+CREDENTIAL_KINDS = {"builder": TOKEN_PATTERN, "dolphin": TOKEN_PATTERN, "instagram": INSTAGRAM_TOKEN_PATTERN}
 
 
 class Credential(ct.Structure):
@@ -35,10 +37,12 @@ def windows_api():
     return api
 
 
-def load_token(kind):
+def load_token(kind, *, missing_ok=False):
     api = windows_api()
     result = ct.POINTER(Credential)()
     if not api.CredReadW(TARGET.format(kind), 1, 0, ct.byref(result)):
+        if missing_ok and ct.get_last_error() == 1168:
+            return None
         raise RuntimeError("Credential unavailable. Run SETUP_CREDENTIALS.bat for " + kind + ".")
     try:
         return ct.string_at(result.contents.blob, result.contents.size).decode("ascii")
@@ -51,14 +55,15 @@ def prompt_token(kind):
         raise RuntimeError("Open the launcher directly from File Explorer or Windows Terminal.")
     with warnings.catch_warnings():
         warnings.simplefilter("error", GetPassWarning)
-        token = getpass(f"Paste {kind.upper()} bot token (hidden), then press Enter: ").strip()
-    if not TOKEN_PATTERN.fullmatch(token):
-        raise RuntimeError("Input did not match the expected Discord bot token format.")
+        label = "Instagram access token" if kind == "instagram" else f"{kind.upper()} bot token"
+        token = getpass(f"Paste {label} (hidden), then press Enter: ").strip()
+    if not CREDENTIAL_KINDS[kind].fullmatch(token):
+        raise RuntimeError(f"Input did not match the expected {label} format.")
     return token
 
 
 def save_token(kind, token):
-    if kind not in {"builder", "dolphin"} or not TOKEN_PATTERN.fullmatch(token):
+    if kind not in CREDENTIAL_KINDS or not CREDENTIAL_KINDS[kind].fullmatch(token):
         raise RuntimeError("Cannot save a credential with an invalid name or token format.")
     api = windows_api()
     buf = ct.create_string_buffer(token.encode("ascii"))
@@ -75,7 +80,7 @@ def save_token(kind, token):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["builder", "dolphin"], default="builder", nargs="?")
+    parser.add_argument("kind", choices=CREDENTIAL_KINDS, default="builder", nargs="?")
     parser.add_argument("--remove", action="store_true")
     args = parser.parse_args()
     if args.remove:

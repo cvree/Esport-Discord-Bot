@@ -42,7 +42,8 @@ def hub(cfg):
                     f'<strong>{esc(label)}</strong>' +
                     (f'<small>{esc(body)}</small>' if body else '') + '</a>'
                     for label, url, body, icon in cards)
-    social = "".join(link(links[k], k.title(), "pill") for k in ("instagram", "twitch", "youtube"))
+    social = "".join(link(links[k], label, "pill") for k, label in
+                     (("instagram", "Instagram"), ("youtube", "YouTube"), ("twitch", "Twitch")))
     content = f"""<header class="top wrap">{logo("media/logo.jpg")}<span>CSUCI Esports</span></header>
 <main id="main" class="wrap">
 <section class="hero"><div><h1>CSUCI<br>Esports</h1>
@@ -64,7 +65,7 @@ def dashboard(cfg):
     sections = "".join(
         f'<details><summary>{esc(cat["name"])} <span>{len(cat["channels"])}</span></summary><ul class="clean">'
         + "".join(f'<li><strong>{esc(("◖ " if ch["type"] == 2 else "◈ " if ch["type"] == 15 else "# ") + ch["name"])}</strong>'
-                  f'<span>{esc("Private" if ch["policy"] in PRIVATE else "Read-only" if ch["policy"] == "read" else "Conversation")}</span>'
+                  f'<span>{esc("Private" if ch["policy"] in PRIVATE else "Read-only" if ch["policy"] in ("read", "social") else "Conversation")}</span>'
                   f'{f"<small>{esc(ch["topic"])}</small>" if ch.get("topic") else ""}</li>'
                   for ch in cat["channels"]) + "</ul></details>"
         for cat in cfg["categories"])

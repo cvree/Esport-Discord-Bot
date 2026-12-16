@@ -1,5 +1,11 @@
 # Changelog
 
+## Socials, lounge, and lineups
+
+- Put Instagram first, prepare free YouTube and Twitch notifications, and add optional Instagram posting through DOLPHIN.
+- Combine hours, closures, and equipment in `#lounge-info`. Save the old information channel in the private staff archive.
+- Add the supplied Fall 2026 lineups to the staging team information post without pings.
+
 ## Staging community update
 
 - Put introductions first, add an intro template, and add a directory for the two existing team servers.

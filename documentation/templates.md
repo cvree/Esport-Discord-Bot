@@ -70,13 +70,13 @@ Use **community-polls** and the [graphic](../graphics/export/suggestions.png).
 
 ## Lounge Event
 
-Use **lounge-updates** and the [graphic](../graphics/export/lounge.png).
+Use **#lounge-info** and the [graphic](../graphics/export/lounge.png).
 
 > Come to Trinity Hall for [event] on [date] at [time and zone]. Campus access and current hours: [official lounge page].
 
 ## Lounge Closure
 
-Use **lounge-updates** and the [graphic](../graphics/export/lounge-closure.png).
+Use **#lounge-info** and the [graphic](../graphics/export/lounge-closure.png).
 
 > The Esports Lounge will be closed [known window] for [approved reason]. Follow [campus lounge page] for updated hours.
 

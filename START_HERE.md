@@ -42,5 +42,7 @@ Users can still use plain-text LFG, forums, native Events, polls, Discord report
 - [Graphics configuration](config/graphics.json) and [editable source](graphics/source/render.py) control the exported visual collection.
 - [Integration audit](documentation/integrations.md) covers launch choices and optional setup.
 - The staging team directory uses two owner-approved Discord invite URLs stored in the ignored `.local/team-invites.json` with `overrivals` and `valorant` keys. Keep the file local. The offline preview runs without it.
+- Keep competition lineups in the ignored `.local/team-rosters.json`. Set `term` and provide `main` and `substitutes` lists for `marvel-rivals`, `overwatch`, and `valorant-red` under `teams`. Keep the file local. Use display names without mentions.
+- [Social feed setup](documentation/integrations.md#social-feeds) covers free Twitch and YouTube notifications and the local Instagram launcher. Update the verified lounge inventory in `lounge_equipment` in the server configuration.
 - [Officer handbook](documentation/officer-handbook.md), [templates](documentation/templates.md), and [acceptance checklist](documentation/acceptance.md) cover operation and migration.
 - **TEST_PROJECT.bat** runs local checks. Backups, logs, encrypted credentials, runtime dependencies, deployment state and the community store are excluded from Git. The two static sites have no tracking scripts.

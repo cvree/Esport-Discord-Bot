@@ -32,12 +32,22 @@
   {
     "name": "Streamcord",
     "decision": "Optional",
-    "free": "One official public Twitch feed is within the documented standard notification workflow.",
-    "limits": "Pro has expanded capacity and filters. Verify the dashboard shows a zero-cost slot before authorization.",
-    "permissions": "View, Send and Embed in #live-now. Add Attach Files only if needed. Keep mass mentions disabled.",
-    "privacy": "Public stream data, channel ID and delivery messages.",
+    "free": "One official Twitch go-live notification and one YouTube notification for uploads, Shorts, and live streams.",
+    "limits": "Pro adds capacity and filters. Use one free dashboard slot per platform.",
+    "permissions": "The Social Feed role lets the app post and embed in #socials. Keep mass mentions disabled.",
+    "privacy": "Public stream and video data, channel ID and delivery messages.",
     "maintenance": "Low",
-    "url": "https://docs.streamcord.io/notifications/add-twitch"
+    "url": "https://docs.streamcord.io/notifications/"
+  },
+  {
+    "name": "Instagram via DOLPHIN",
+    "decision": "Optional",
+    "free": "Shares new public feed post and Reel links from the club’s own authorized professional account.",
+    "limits": "Checks every ten minutes while DOLPHIN is online. Replace expired tokens through the local launcher.",
+    "permissions": "Meta read access for the professional account and Discord Social Feed role.",
+    "privacy": "Reads media IDs, publish times and permalinks. Stores the last delivered media ID locally.",
+    "maintenance": "Medium",
+    "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/"
   },
   {
     "name": "PatchBot",

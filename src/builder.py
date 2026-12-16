@@ -14,15 +14,17 @@ from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, BUILDER, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
                        ROOT, SNOWFLAKE, channel_map, digest, load_config, overwrites,
                        read_json, save_json)
-from src.resources import TEAM_SERVERS, embed, resources
+from src.resources import ROSTER_TEAMS, TEAM_SERVERS, embed, resources
 from src.rest import APIError, Rest
 
 BASE = f"/guilds/{GUILD}"
 BLUEPRINT = ROOT / "preview" / "offline-plan.json"
 LIVE = ROOT / ".local" / "live-plan.json"
 TEAM_INVITES = ROOT / ".local" / "team-invites.json"
-MANUAL = ["Rules Screening", "Server Guide", "Moderator 2FA", "Raid alerts and security review",
-          "Officer and roster role assignment", "Mobile and non-admin acceptance"]
+TEAM_ROSTERS = ROOT / ".local" / "team-rosters.json"
+MANUAL = ["Rules Screening", "Server Guide: point the lounge task to #lounge-info and show #socials in the channel list",
+          "Moderator 2FA", "Raid alerts and security review", "Officer and roster role assignment",
+          "Social feed authorization", "Mobile and non-admin acceptance"]
 TYPE = {0: "text", 2: "voice", 4: "category", 5: "announcement", 15: "forum"}
 LEGACY_RESOURCE_EXCLUSIONS = {
     "esports-servers", "music-voice", "music-requests", "club-collaborating", "esports-staff",
@@ -40,6 +42,29 @@ def load_team_invites(path=TEAM_INVITES):
                    for url in invites.values())):
         raise ValueError("Use the two approved discord.gg links in .local/team-invites.json.")
     return invites
+
+
+def load_team_rosters(path=TEAM_ROSTERS):
+    if not path.is_file():
+        raise ValueError("Save the approved lineups in .local/team-rosters.json before a connected run.")
+    roster = read_json(path)
+    if not isinstance(roster, dict):
+        raise ValueError("Use a JSON object for the lineup file.")
+    teams = roster.get("teams", {})
+    term = roster.get("term")
+    if (not isinstance(teams, dict) or set(teams) != ROSTER_TEAMS.keys()
+            or not isinstance(term, str) or not re.fullmatch(r"(?:Fall|Spring) 20\d{2}", term)):
+        raise ValueError("Use the three team keys and a semester in the lineup file.")
+    for team in teams.values():
+        if not isinstance(team, dict):
+            raise ValueError("Organize each lineup into main and substitutes lists.")
+        for group in ("main", "substitutes"):
+            rows = team.get(group)
+            if (not isinstance(rows, list) or (group == "main" and not rows)
+                    or any(not isinstance(row, str) or not re.fullmatch(r"[^\r\n@<>]{1,100}", row) for row in rows)
+                    or len("\n".join(rows)) > 480):
+                raise ValueError("Use short lines of plain text without mentions in the lineup file.")
+    return roster
 
 
 def log(event, **data):
@@ -80,6 +105,17 @@ def choose(rows, name, test=lambda row: True):
     if len(matches) > 1 or (matches and not test(matches[0])):
         raise ValueError(f"Resolve the existing duplicate, managed role or incompatible object named {name!r}.")
     return matches[0] if matches else None
+
+
+def find_channel(rows, spec):
+    name, kind = spec["name"], spec["type"]
+    compatible = lambda row: row["type"] == kind or kind == 5 and row["type"] == 0
+    current = choose(rows, name, compatible)
+    previous_name = spec.get("previous_name")
+    previous = choose(rows, previous_name, compatible) if previous_name else None
+    if current and previous:
+        raise ValueError(f"Review the existing #{previous_name} and #{name} before merging.")
+    return current or previous
 
 
 def role_rank(role):
@@ -127,7 +163,7 @@ def inspect(rest, cfg):
             raise
     for key in resources(cfg):
         spec = channel_map(cfg)[key]
-        ch = choose(channels, spec["name"], lambda row: row["type"] in (0, 5))
+        ch = find_channel(channels, spec)
         if not ch:
             continue
         markers = []
@@ -194,16 +230,15 @@ class Planner:
                 self.add(f"Create role {name}", "POST", BASE + "/roles",
                          dict(desired, colors=color), capture=rid)
         existing = sorted((r for r in current if r["id"] in expected), key=role_rank, reverse=True)
-        # Newly created roles start at the bottom. Create them from highest to lowest
-        # and preserve Discord's existing order when it is already correct.
+        # A new Discord role is placed at the bottom. Explicitly position any new role
+        # that belongs in the middle and preserve the order of correctly placed roles.
         if [r["id"] for r in existing] != expected[:len(existing)]:
             self.add("Order the project role hierarchy", "PATCH", BASE + "/roles",
                      [{"id": rid, "position": i} for i, rid in enumerate(reversed(expected), 1)])
 
     def channel(self, spec, parent=None):
         key, name, kind = spec["key"], spec["name"], spec["type"]
-        found = choose(self.s["channels"], name, lambda r: r["type"] == kind or
-                       kind == 5 and r["type"] == 0)
+        found = find_channel(self.s["channels"], spec)
         collection, ref = (self.categories, "category") if kind == 4 else (self.channels, "channel")
         cid = collection[key] = found["id"] if found else f"@{ref}:{key}"
         desired = {"name": name, "permission_overwrites": overwrites(spec["policy"], self.roles, kind)}
@@ -506,6 +541,7 @@ def main():
         print(f"{len(plan['actions'])} simulated actions. Full preview: {BLUEPRINT}")
         return
     cfg["team_invites"] = load_team_invites()
+    cfg["team_rosters"] = load_team_rosters()
     token = load_token("builder")
     reader = Rest(token)
     if args.mode == "apply":
@@ -519,6 +555,9 @@ def main():
             backup = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
             for message in snapshot["messages"].get("esports-servers", []):
                 message.pop("components", None)
+            for message in snapshot["messages"].get("team-information", []):
+                for item in message["embeds"]:
+                    item.pop("fields", None)
             save_json(ROOT / "backups" / backup, snapshot)
             execute(plan, planner, Rest(token, writable=True))
             verify(reader, cfg, snapshot["guild"].get("icon"), enforce_icon=not args.set_icon_if_empty)

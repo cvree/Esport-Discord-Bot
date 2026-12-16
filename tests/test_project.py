@@ -16,13 +16,15 @@ from urllib.parse import parse_qs, urlsplit, unquote
 from PIL import Image
 import discord
 
-from src.builder import BASE, INVITE_PATTERN, Planner, empty_snapshot, execute, inspect, load_team_invites
+from src import instagram
+from src.builder import (BASE, INVITE_PATTERN, Planner, empty_snapshot, execute, inspect,
+                         load_team_invites, load_team_rosters)
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
 from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, public_clip
 from src.lfg import ClubStore, cleaned, start_time
 from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, channel_map,
                        load_config, overwrites, read_json, save_json)
-from src.resources import resources
+from src.resources import ROSTER_TEAMS, embed, resources
 from src.rest import APIError, Rest
 from src.setup_dolphin import check_install, install_url
 
@@ -126,6 +128,25 @@ class StructureTests(unittest.TestCase):
             save_json(path, dict(invites, valorant="https://another.example/invite"))
             with self.assertRaisesRegex(ValueError, "approved discord.gg"):
                 load_team_invites(path)
+
+    def test_socials_and_rosters(self):
+        cards = resources(self.cfg)
+        self.assertEqual(cards["socials"][3][0][0], "Instagram")
+        self.assertNotIn("fields", embed(self.cfg, "team-information", cards["team-information"]))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "rosters.json"
+            rosters = {"term": "Fall 2026", "teams": {key: {"main": ["Player"], "substitutes": ["Sub"]}
+                                               for key in ROSTER_TEAMS}}
+            save_json(path, rosters)
+            self.cfg["team_rosters"] = load_team_rosters(path)
+            info = embed(self.cfg, "team-information", cards["team-information"])
+            self.assertIn("Fall 2026 rosters", info["description"])
+            self.assertEqual(len(info["fields"]), 3)
+            self.assertTrue(all("Substitutes" in team["value"] for team in info["fields"]))
+            rosters["teams"]["overwatch"]["main"] = ["@everyone"]
+            save_json(path, rosters)
+            with self.assertRaisesRegex(ValueError, "without mentions"):
+                load_team_rosters(path)
 
     def test_app_id_checked_before_guild_api(self):
         rest = Mock()
@@ -267,6 +288,56 @@ class BuilderIntegrationTests(unittest.TestCase):
                          ["Agenda", "Discussion", "Decisions", "Action Items"])
         self.assertIn({"id": GUILD, "type": 0, "allow": "0", "deny": str(P["view"])},
                       forum["permission_overwrites"])
+
+    def test_lounge_merge_preserves_both_channel_ids_and_archives_old_information(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        primary = next(ch for ch in self.state["channels"] if ch["name"] == "lounge-info")
+        archived = next(ch for ch in self.state["channels"] if ch["name"] == "lounge-information-archive")
+        primary_id, archived_id = primary["id"], archived["id"]
+        primary["name"] = "lounge-updates"
+        primary["parent_id"] = next(c["id"] for c in self.state["channels"] if c["name"] == "Announcements")
+        archived["name"] = "lounge-information"
+        archived["parent_id"] = next(c["id"] for c in self.state["channels"] if c["name"] == "Esports Lounge")
+        legacy = Planner(self.cfg, self.state)
+        actions = legacy.build(live=True)["actions"]
+        self.assertEqual(legacy.channels["lounge-updates"], primary_id)
+        self.assertEqual(legacy.channels["lounge-information"], archived_id)
+        self.assertTrue(any(a["label"] == "Update announcement lounge-info" for a in actions))
+        self.run_once(server)
+        self.assertEqual(archived["name"], "lounge-information-archive")
+        self.assertEqual(Planner(self.cfg, self.state).build(live=True)["actions"], [])
+
+
+class SocialFeedTests(unittest.IsolatedAsyncioTestCase):
+    async def test_instagram_seeds_once_and_resumes_after_send_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "feed.json"
+            old = instagram.Post(100, "1", "https://www.instagram.com/p/example-old/")
+            new = instagram.Post(200, "2", "https://www.instagram.com/reel/example-new/")
+            send = AsyncMock()
+            await instagram.deliver([old], send, path)
+            send.assert_not_awaited()
+            send.side_effect = RuntimeError("not delivered")
+            with self.assertRaises(RuntimeError):
+                await instagram.deliver([old, new], send, path)
+            self.assertEqual(read_json(path), [100, "1"])
+            send.side_effect = None
+            send.reset_mock()
+            await instagram.deliver([old, new], send, path)
+            await instagram.deliver([old, new], send, path)
+            send.assert_awaited_once_with(new)
+
+    async def test_instagram_posts_use_the_club_account_and_verified_urls(self):
+        media = {"data": [{"id": "1", "permalink": "https://www.instagram.com/p/demo/",
+                          "timestamp": "2026-12-16T12:00:00+00:00"},
+                         {"id": "2", "permalink": "https://example.org/p/demo/"}]}
+        with patch("src.instagram.get_graph", side_effect=[{"username": "esportscsuci", "user_id": "42"}, media]):
+            posts = await instagram.fetch_posts("test")
+        self.assertEqual([post.media_id for post in posts], ["1"])
+        with patch("src.instagram.get_graph", return_value={"username": "other", "user_id": "42"}):
+            with self.assertRaisesRegex(ValueError, "official"):
+                await instagram.fetch_posts("test")
 
 
 class TransportTests(unittest.TestCase):

@@ -100,6 +100,10 @@ def load_config(path=ROOT / "config/server.json"):
     for sequence in (cfg["roles"], cats, [c for cat in cats for c in cat["channels"]]):
         for field in ("name", "key"):
             check_unique(sequence, field)
+    names = [item["name"] for item in [*cats, *channels.values()]]
+    previous_names = [ch["previous_name"] for ch in channels.values() if "previous_name" in ch]
+    if len(set(previous_names)) != len(previous_names) or set(names) & set(previous_names):
+        raise ValueError("Previous channel names must be unique and unused by the current configuration.")
     if len(roles) > 249 or len(channels) + len(cats) > 500:
         raise ValueError("Discord role or channel limit exceeded.")
     logo_hash = hashlib.sha256((ROOT / LOGO).read_bytes()).hexdigest()
@@ -118,13 +122,13 @@ def load_config(path=ROOT / "config/server.json"):
                         or len(set(tags)) != len(tags)):
                     raise ValueError(f"Invalid forum tags for {ch['key']}.")
     for item in list(channels.values()) + cats:
-        if item["policy"] not in {"read", "talk", *PRIVATE}:
+        if item["policy"] not in {"read", "talk", "social", *PRIVATE}:
             raise ValueError(f"Unknown access policy for {item['key']}.")
     if any(role not in roles for group in PRIVATE.values() for role in group):
         raise ValueError("An access-policy role is missing.")
     defaults = cfg["onboarding"]["defaults"]
     if (len(set(defaults)) != len(defaults) or len(defaults) < 7
-            or any(channels[key]["policy"] not in ("talk", "read") for key in defaults)
+            or any(channels[key]["policy"] not in ("talk", "read", "social") for key in defaults)
             or sum(channels[key]["policy"] == "talk" for key in defaults) < 5):
         raise ValueError("Onboarding needs seven public defaults, five writable.")
     check_unique(cfg["onboarding"]["prompts"], "title")
@@ -141,16 +145,24 @@ def load_config(path=ROOT / "config/server.json"):
         u = urlsplit(link)
         if u.scheme != "https" or not u.hostname or u.username or u.password:
             raise ValueError(f"Invalid HTTPS resource: {name}.")
+    equipment = cfg["lounge_equipment"]
+    if (not isinstance(equipment["summary"], str) or not isinstance(equipment["specifications"], list)
+            or any(not isinstance(row, str) for row in equipment["specifications"])
+            or not 1 <= len("\n".join([equipment["summary"], *equipment["specifications"]])) <= 1024):
+        raise ValueError("Use a short confirmed inventory in lounge_equipment.")
     return cfg
 
 
 def overwrites(policy, ids, channel_type):
     def role(key, allow=0, deny=0):
         return {"id": ids[key], "type": 0, "allow": str(allow), "deny": str(deny)}
-    if policy == "read":
-        return [role("everyone", deny=POST)] + [
+    if policy in ("read", "social"):
+        entries = [role("everyone", deny=POST)] + [
             role(key, allow=bits("send", "threads_send", "react")) for key in sorted(PUBLISHERS)
         ]
+        if policy == "social":
+            entries.append(role("social-feed", allow=bits("send", "embed", "attach")))
+        return entries
     if policy in PRIVATE:
         return [role("everyone", deny=bits("view"))] + [
             role(key, allow=bits("view", "send", "connect")) for key in sorted(PRIVATE[policy])

@@ -6,6 +6,9 @@ TEAM_SERVERS = {
     "overrivals": "Overwatch + Marvel Rivals",
     "valorant": "VALORANT",
 }
+SOCIAL_LINKS = {"instagram": "Instagram", "youtube": "YouTube", "twitch": "Twitch", "club": "Club website"}
+ROSTER_TEAMS = {"marvel-rivals": "Marvel Rivals · CSUCI Dolphins", "overwatch": "Overwatch",
+                "valorant-red": "VALORANT · CSUCI Red"}
 
 
 def resources(cfg):
@@ -18,12 +21,11 @@ def resources(cfg):
         "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), "rules", [("Discord Guidelines", "https://discord.com/guidelines")]),
         "resources": ("Resources", "", "resources", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
         "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Ask general questions in [[get-help]]. For private matters or officer contact, use the campus contact page.", "officers", [("Campus contact", links["contact"])]),
-        "socials": ("Club links", "", "socials", [("Club website", links["club"]), ("Instagram", links["instagram"]), ("Twitch", links["twitch"]), ("YouTube", links["youtube"])]),
-        "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-information]].", None, []),
+        "socials": ("Club links", "", "socials", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
+        "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].", None, []),
         "announcements": ("Club Updates", "Club news appears here. Adjust your update preferences in Channels & Roles.", None, []),
         "event-announcements": ("Upcoming Events", "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.", "events", [("Campus event calendar", links["events"])]),
-        "lounge-information": ("Esports Lounge", "The CSUCI Esports Lounge is in Trinity Hall. Check the university page for current hours and closures before visiting.", "lounge", [("Location and lounge hours", links["lounge"])]),
-        "lounge-updates": ("Lounge Updates", "Check the university page for current hours. Officers can post day-of closures and schedule changes here.", None, [("Lounge hours", links["lounge"])]),
+        "lounge-updates": ("Esports Lounge", "Find us in Trinity Hall. Check the university page for usual hours and this channel for holiday hours, closures, and other changes.", "lounge", [("Location and lounge hours", links["lounge"]), ("About the lounge", links["loungeEquipment"])]),
         "team-information": ("Competitive Teams", "Find Overwatch, Marvel Rivals, and VALORANT captains in [[esports-servers]]. Once a captain confirms your place on the roster, an officer can grant access to the private team channels here.", "teams", [("Get involved", links["teams"])]),
         "esports-servers": ("Join our team servers", "**OverRivals 2** — Overwatch and Marvel Rivals\n**CSUCI Esports - Valorant** — VALORANT\n\nAsk the captains or staff about tryouts, practices, and joining a roster.", None, [(label, team_invites[key]) for key, label in TEAM_SERVERS.items() if key in team_invites]),
         "tryouts": ("Tryouts", "Official tryout windows and sign-up instructions will be posted here when confirmed. Choose Tryout Updates in Channels & Roles if you want reminders.", "tryouts", []),
@@ -43,4 +45,17 @@ def embed(cfg, key, spec):
         output["description"] = content
     if key == "meet-the-crew":
         output["fields"] = officer_fields(cfg)
+    if key == "lounge-updates":
+        equipment = cfg["lounge_equipment"]
+        availability = "\n".join([equipment["summary"], *equipment["specifications"]])
+        output["fields"] = [{"name": "Available equipment", "value": availability}]
+    if key == "team-information" and (rosters := cfg.get("team_rosters")):
+        output["description"] += f"\n\n**{rosters['term']} rosters**"
+        output["fields"] = []
+        for team, label in ROSTER_TEAMS.items():
+            players = rosters["teams"][team]
+            lines = (["**Main roster**"] if players["substitutes"] else []) + players["main"]
+            if players["substitutes"]:
+                lines.extend(["", "**Substitutes**", *players["substitutes"]])
+            output["fields"].append({"name": label, "value": "\n".join(lines)})
     return output

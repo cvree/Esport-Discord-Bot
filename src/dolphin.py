@@ -15,8 +15,10 @@ from discord import app_commands
 from discord.ext import tasks
 
 from src.credentials import load_token
+from src import instagram
 from src.lfg import ClubStore, cleaned
 from src.model import BUILDER, GUILD, ROOT, SNOWFLAKE, load_config, officer_fields, read_json
+from src.resources import SOCIAL_LINKS
 
 GUILD_OBJECT = discord.Object(id=int(GUILD))
 NO_MENTIONS = discord.AllowedMentions.none()
@@ -164,6 +166,7 @@ class Dolphin(discord.Client):
             await self.tree.sync(guild=GUILD_OBJECT)
             print("DOLPHIN commands are ready in CSUCI Esport 2027.", flush=True)
         self.sweep.start()
+        self.instagram_feed.start()
 
     async def on_ready(self):
         print("DOLPHIN is online. Try /help in #bot-commands.", flush=True)
@@ -174,6 +177,29 @@ class Dolphin(discord.Client):
         if channel.guild.id != int(GUILD):
             raise ValueError("The channel map must point to the verified staging guild.")
         return channel
+
+    @tasks.loop(minutes=10)
+    async def instagram_feed(self):
+        try:
+            token = load_token("instagram", missing_ok=True)
+            if token is None:
+                return
+            channel = await self.mapped_channel("socials")
+            if channel.name != "socials" or not isinstance(channel, discord.TextChannel):
+                raise ValueError("Instagram needs the verified #socials text channel.")
+
+            async def send(post):
+                await channel.send(f"**New on Instagram**\n{post.url}", nonce=post.media_id,
+                                   allowed_mentions=NO_MENTIONS)
+
+            await instagram.deliver(await instagram.fetch_posts(token), send)
+        except (discord.DiscordException, ValueError, RuntimeError, KeyError, OSError) as error:
+            logging.warning("Instagram feed could not post (%s). Check the token and #socials access.",
+                            type(error).__name__)
+
+    @instagram_feed.before_loop
+    async def before_instagram_feed(self):
+        await self.wait_until_ready()
 
     @tasks.loop(seconds=50)
     async def sweep(self):
@@ -298,7 +324,9 @@ def register(bot):
 
     @command("lounge", "Get official CSUCI Esports Lounge hours and directions.")
     async def lounge(interaction: discord.Interaction):
-        await reply(interaction, "Esports Lounge · Trinity Hall", f"[Current hours and directions]({links['lounge']})")
+        await reply(interaction, "Esports Lounge · Trinity Hall",
+                    f"[Current hours and directions]({links['lounge']})\n"
+                    f"Closures, schedule changes, and equipment: <#{bot.channel_ids['lounge-updates']}>.")
 
     @command("join", "Find club registration and the university contact.")
     async def join(interaction: discord.Interaction):
@@ -331,8 +359,8 @@ def register(bot):
 
     @command("socials", "Get the club website and social links.")
     async def socials(interaction: discord.Interaction):
-        await reply(interaction, "Club links", f"[Club website]({links['club']}) · " +
-                    " · ".join(f"[{n.title()}]({links[n]})" for n in ("instagram", "twitch", "youtube")))
+        await reply(interaction, "Club links", " · ".join(f"[{label}]({links[key]})"
+                    for key, label in SOCIAL_LINKS.items()))
 
     @command("suggest", "Share a suggestion in the club’s suggestions forum.")
     async def suggest(interaction: discord.Interaction, title: str, idea: str):

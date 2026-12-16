@@ -298,6 +298,12 @@
       "name": "Ask Me",
       "kind": "pronoun",
       "color": 0
+    },
+    {
+      "key": "social-feed",
+      "name": "Social Feed",
+      "kind": "integration",
+      "color": 0
     }
   ],
   "categories": [
@@ -345,8 +351,8 @@
           "key": "socials",
           "name": "socials",
           "type": 0,
-          "policy": "read",
-          "topic": "Club social media and streams."
+          "policy": "social",
+          "topic": "Instagram, YouTube, and Twitch posts from CSUCI Esports."
         },
         {
           "key": "faq",
@@ -368,13 +374,6 @@
           "type": 5,
           "policy": "read",
           "topic": "Club announcements and important notices."
-        },
-        {
-          "key": "lounge-updates",
-          "name": "lounge-updates",
-          "type": 5,
-          "policy": "read",
-          "topic": "Hours changes, closures and lounge events."
         },
         {
           "key": "event-announcements",
@@ -468,18 +467,19 @@
       "policy": "talk",
       "channels": [
         {
+          "key": "lounge-updates",
+          "name": "lounge-info",
+          "previous_name": "lounge-updates",
+          "type": 5,
+          "policy": "read",
+          "topic": "Lounge hours, holiday changes, closures, and available gaming equipment."
+        },
+        {
           "key": "lounge-chat",
           "name": "lounge-chat",
           "type": 0,
           "policy": "talk",
           "topic": "Talk with lounge visitors and share campus gaming plans."
-        },
-        {
-          "key": "lounge-information",
-          "name": "lounge-information",
-          "type": 0,
-          "policy": "read",
-          "topic": "Find the official university lounge location and hours."
         },
         {
           "key": "lounge-support",
@@ -781,6 +781,14 @@
           "topic": "Private officer discussion."
         },
         {
+          "key": "lounge-information",
+          "name": "lounge-information-archive",
+          "previous_name": "lounge-information",
+          "type": 0,
+          "policy": "officer",
+          "topic": "Archived lounge reference. Post current hours and notices in #lounge-info."
+        },
+        {
           "key": "event-planning",
           "name": "event-planning",
           "type": 0,
@@ -968,6 +976,7 @@
     "defaults": [
       "welcome",
       "rules",
+      "socials",
       "introductions",
       "general",
       "looking-for-group",
@@ -1432,6 +1441,7 @@
     "engage": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html",
     "events": "https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html",
     "lounge": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html",
+    "loungeEquipment": "https://www.csuci.edu/office-departments/studentaffairs/esports/about-us.html",
     "teams": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html",
     "contact": "https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html",
     "instagram": "https://www.instagram.com/esportscsuci/",
@@ -1440,6 +1450,10 @@
     "legacyDiscord": "https://discord.gg/EJbdJmSChr",
     "club": "https://www.ciesports.com/",
     "stagingInvite": null
+  },
+  "lounge_equipment": {
+    "summary": "Gaming PCs and a console gaming station.",
+    "specifications": []
   },
   "roster": {
     "term": "Fall 2026–Spring 2027",

@@ -4,10 +4,11 @@
   "icon_hash": null,
   "manual": [
     "Rules Screening",
-    "Server Guide",
+    "Server Guide: point the lounge task to #lounge-info and show #socials in the channel list",
     "Moderator 2FA",
     "Raid alerts and security review",
     "Officer and roster role assignment",
+    "Social feed authorization",
     "Mobile and non-admin acceptance"
   ],
   "unmanaged_channels": [],
@@ -854,6 +855,23 @@
       "capture": "@role:ask-me"
     },
     {
+      "label": "Create role Social Feed",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Social Feed",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:social-feed"
+    },
+    {
       "label": "Create category Start Here",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -1408,10 +1426,16 @@
             "type": 0,
             "allow": "274877909056",
             "deny": "0"
+          },
+          {
+            "id": "@role:social-feed",
+            "type": 0,
+            "allow": "51200",
+            "deny": "0"
           }
         ],
         "parent_id": "@category:start-here",
-        "topic": "Club social media and streams.",
+        "topic": "Instagram, YouTube, and Twitch posts from CSUCI Esports.",
         "nsfw": false,
         "type": 0
       },
@@ -1846,87 +1870,6 @@
         "type": 0
       },
       "capture": "@channel:lounge-chat"
-    },
-    {
-      "label": "Create text lounge-information",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "lounge-information",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "563327910545472"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:esports-lounge-director",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:event-coordinator",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:officer",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:social-media-marketing-lead",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:esports-lounge",
-        "topic": "Find the official university lounge location and hours.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:lounge-information"
     },
     {
       "label": "Create text lounge-support",
@@ -3916,6 +3859,75 @@
       "capture": "@channel:officer-chat"
     },
     {
+      "label": "Create text lounge-information-archive",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "lounge-information-archive",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Archived lounge reference. Post current hours and notices in #lounge-info.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:lounge-information"
+    },
+    {
       "label": "Create text event-planning",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -5034,87 +5046,6 @@
       "capture": "@channel:announcements"
     },
     {
-      "label": "Create announcement lounge-updates",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "lounge-updates",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "563327910545472"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:esports-lounge-director",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:event-coordinator",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:officer",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:social-media-marketing-lead",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:announcements",
-        "topic": "Hours changes, closures and lounge events.",
-        "nsfw": false,
-        "type": 5
-      },
-      "capture": "@channel:lounge-updates"
-    },
-    {
       "label": "Create announcement event-announcements",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -5296,6 +5227,87 @@
         "type": 15
       },
       "capture": "@channel:suggestions"
+    },
+    {
+      "label": "Create announcement lounge-info",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "lounge-info",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:esports-lounge",
+        "topic": "Lounge hours, holiday changes, closures, and available gaming equipment.",
+        "nsfw": false,
+        "type": 5
+      },
+      "capture": "@channel:lounge-updates"
     },
     {
       "label": "Create forum game-forum",
@@ -5571,20 +5583,16 @@
           "position": 0
         },
         {
-          "id": "@channel:lounge-updates",
+          "id": "@channel:event-announcements",
           "position": 1
         },
         {
-          "id": "@channel:event-announcements",
+          "id": "@channel:competitive-updates",
           "position": 2
         },
         {
-          "id": "@channel:competitive-updates",
-          "position": 3
-        },
-        {
           "id": "@channel:bulletin-board",
-          "position": 4
+          "position": 3
         },
         {
           "id": "@channel:introductions",
@@ -5619,11 +5627,11 @@
           "position": 7
         },
         {
-          "id": "@channel:lounge-chat",
+          "id": "@channel:lounge-updates",
           "position": 0
         },
         {
-          "id": "@channel:lounge-information",
+          "id": "@channel:lounge-chat",
           "position": 1
         },
         {
@@ -5763,32 +5771,36 @@
           "position": 1
         },
         {
-          "id": "@channel:event-planning",
+          "id": "@channel:lounge-information",
           "position": 2
         },
         {
-          "id": "@channel:marketing-planning",
+          "id": "@channel:event-planning",
           "position": 3
         },
         {
-          "id": "@channel:competitive-planning",
+          "id": "@channel:marketing-planning",
           "position": 4
         },
         {
-          "id": "@channel:membership-administration",
+          "id": "@channel:competitive-planning",
           "position": 5
         },
         {
-          "id": "@channel:moderation-alerts",
+          "id": "@channel:membership-administration",
           "position": 6
         },
         {
-          "id": "@channel:moderation-logs",
+          "id": "@channel:moderation-alerts",
           "position": 7
         },
         {
-          "id": "@channel:bot-management",
+          "id": "@channel:moderation-logs",
           "position": 8
+        },
+        {
+          "id": "@channel:bot-management",
+          "position": 9
         },
         {
           "id": "@channel:club-collaborating",
@@ -6452,7 +6464,7 @@
               "url": "attachment://socials.png"
             },
             "footer": {
-              "text": "CSUCI resource · socials · 7c473c71e4987d5c04"
+              "text": "CSUCI resource · socials · 807fb1c330f329cf7d"
             }
           }
         ],
@@ -6467,14 +6479,14 @@
               {
                 "type": 2,
                 "style": 5,
-                "label": "Club website",
-                "url": "https://www.ciesports.com/"
+                "label": "Instagram",
+                "url": "https://www.instagram.com/esportscsuci/"
               },
               {
                 "type": 2,
                 "style": 5,
-                "label": "Instagram",
-                "url": "https://www.instagram.com/esportscsuci/"
+                "label": "YouTube",
+                "url": "https://www.youtube.com/@CSUCIesports"
               },
               {
                 "type": 2,
@@ -6485,13 +6497,13 @@
               {
                 "type": 2,
                 "style": 5,
-                "label": "YouTube",
-                "url": "https://www.youtube.com/@CSUCIesports"
+                "label": "Club website",
+                "url": "https://www.ciesports.com/"
               }
             ]
           }
         ],
-        "nonce": "7c473c71e4987d5c04",
+        "nonce": "807fb1c330f329cf7d",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -6501,7 +6513,7 @@
         ]
       },
       "file": "graphics\\export\\socials.png",
-      "sha256": "ab4f10db458b9a86cab330904aede7366fcc3c1e74d3ef9f2f6fdd40bf2fa034",
+      "sha256": "86f0a7436e7186335c57ede9b1d990d473c6445c5e9b96ff177105335b82830f",
       "upload": "message"
     },
     {
@@ -6513,9 +6525,9 @@
           {
             "title": "FAQ",
             "color": 1478399,
-            "description": "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-information]].",
+            "description": "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].",
             "footer": {
-              "text": "CSUCI resource · faq · 1c4051afe68346f377"
+              "text": "CSUCI resource · faq · 925cd18833bf1660ec"
             }
           }
         ],
@@ -6524,7 +6536,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "1c4051afe68346f377",
+        "nonce": "925cd18833bf1660ec",
         "enforce_nonce": true
       }
     },
@@ -6603,18 +6615,24 @@
     {
       "label": "Post resource: Esports Lounge",
       "method": "POST",
-      "route": "/channels/@channel:lounge-information/messages",
+      "route": "/channels/@channel:lounge-updates/messages",
       "body": {
         "embeds": [
           {
             "title": "Esports Lounge",
             "color": 1478399,
-            "description": "The CSUCI Esports Lounge is in Trinity Hall. Check the university page for current hours and closures before visiting.",
+            "description": "Find us in Trinity Hall. Check the university page for usual hours and this channel for holiday hours, closures, and other changes.",
+            "fields": [
+              {
+                "name": "Available equipment",
+                "value": "Gaming PCs and a console gaming station."
+              }
+            ],
             "image": {
               "url": "attachment://lounge.png"
             },
             "footer": {
-              "text": "CSUCI resource · lounge-information · 9d9039c4954d93217c"
+              "text": "CSUCI resource · lounge-updates · a1b2de65df061e942b"
             }
           }
         ],
@@ -6631,11 +6649,17 @@
                 "style": 5,
                 "label": "Location and lounge hours",
                 "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "About the lounge",
+                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/about-us.html"
               }
             ]
           }
         ],
-        "nonce": "9d9039c4954d93217c",
+        "nonce": "a1b2de65df061e942b",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -6647,42 +6671,6 @@
       "file": "graphics\\export\\lounge.png",
       "sha256": "9d1458b71fa924aed3814ecca5502b6471b5194f45fbaf36c0313c3d8ff4be37",
       "upload": "message"
-    },
-    {
-      "label": "Post resource: Lounge Updates",
-      "method": "POST",
-      "route": "/channels/@channel:lounge-updates/messages",
-      "body": {
-        "embeds": [
-          {
-            "title": "Lounge Updates",
-            "color": 1478399,
-            "description": "Check the university page for current hours. Officers can post day-of closures and schedule changes here.",
-            "footer": {
-              "text": "CSUCI resource · lounge-updates · 077e73ac33f090dc09"
-            }
-          }
-        ],
-        "allowed_mentions": {
-          "parse": [],
-          "replied_user": false
-        },
-        "components": [
-          {
-            "type": 1,
-            "components": [
-              {
-                "type": 2,
-                "style": 5,
-                "label": "Lounge hours",
-                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html"
-              }
-            ]
-          }
-        ],
-        "nonce": "077e73ac33f090dc09",
-        "enforce_nonce": true
-      }
     },
     {
       "label": "Post resource: Competitive Teams",
@@ -7566,6 +7554,7 @@
         "default_channel_ids": [
           "@channel:welcome",
           "@channel:rules",
+          "@channel:socials",
           "@channel:introductions",
           "@channel:general",
           "@channel:looking-for-group",
@@ -7575,5 +7564,5 @@
       }
     }
   ],
-  "approval": "93797e901575a5c693e3cf02ede1ca305393302cccc55695523dec0bb0f400e9"
+  "approval": "1228f067c26df6fcbad242da54e9c5727ada6aae886444497166305fb14e57e9"
 }
