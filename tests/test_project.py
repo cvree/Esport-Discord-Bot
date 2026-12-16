@@ -288,7 +288,8 @@ class BuilderIntegrationTests(unittest.TestCase):
     def test_emoji_update_keeps_live_choices_and_uploads_animation(self):
         server = FakeDiscord(self.state)
         self.run_once(server)
-        names = {"game_overwatch", "game_valorant", "game_league", "game_minecraft", "game_smash"}
+        names = {"game_overwatch", "game_valorant", "game_league", "game_minecraft", "game_smash",
+                 "game_marvel_rivals", "game_deadlock", "game_fortnite"}
         self.state["emojis"] = [emoji for emoji in self.state["emojis"] if emoji["name"].startswith("dolphin_")]
         onboarding = self.state["onboarding"]
         custom_choices = []
@@ -297,13 +298,13 @@ class BuilderIntegrationTests(unittest.TestCase):
                 if option["emoji"]["name"] in names:
                     option["emoji"] = {"id": None, "name": "🎮"}
                     custom_choices.append(option["id"])
-        self.assertEqual(len(custom_choices), 5)
+        self.assertEqual(len(custom_choices), len(names))
         onboarding["prompts"][0]["options"][0]["description"] = "A description edited in Discord"
         before = {option["id"]: (option["description"], option["role_ids"], option["channel_ids"])
                   for prompt in onboarding["prompts"] for option in prompt["options"]}
         planner = Planner(self.cfg, self.state)
         plan = planner.build_emoji_update()
-        self.assertEqual(len(plan["actions"]), 22)
+        self.assertEqual(len(plan["actions"]), 26)
         with patch("src.builder.log"), patch("builtins.print"):
             execute(plan, planner, server)
         options = [option for prompt in self.state["onboarding"]["prompts"] for option in prompt["options"]]
@@ -642,7 +643,7 @@ class MarkupCollector(HTMLParser):
 class ArtifactTests(unittest.TestCase):
     def test_supplied_server_emoji_upload_dimensions(self):
         paths = [path for path in (ROOT / "emojis").iterdir() if not path.name.startswith("dolphin_")]
-        self.assertEqual(len(paths), 21)
+        self.assertEqual(len(paths), 25)
         for path in paths:
             with self.subTest(path=path.name), Image.open(path) as image:
                 self.assertEqual(image.size, (128, 128))

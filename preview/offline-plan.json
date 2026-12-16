@@ -6139,6 +6139,18 @@
       "upload": "emoji"
     },
     {
+      "label": "Upload emoji creepy_grin",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "creepy_grin"
+      },
+      "capture": "@emoji:creepy_grin",
+      "file": "emojis\\creepy_grin.png",
+      "sha256": "8216b671ce4a60661d6678965848910f3d339da77325df6003d1662fea037b2d",
+      "upload": "emoji"
+    },
+    {
       "label": "Upload emoji crying",
       "method": "POST",
       "route": "/guilds/1582189447003246694/emojis",
@@ -6307,6 +6319,30 @@
       "upload": "emoji"
     },
     {
+      "label": "Upload emoji game_deadlock",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_deadlock"
+      },
+      "capture": "@emoji:game_deadlock",
+      "file": "emojis\\game_deadlock.png",
+      "sha256": "5f130d5e19fd5b4cdf70c630b13c23c1fca78067494df0ef961ebdf2c3cd44d0",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_fortnite",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_fortnite"
+      },
+      "capture": "@emoji:game_fortnite",
+      "file": "emojis\\game_fortnite.png",
+      "sha256": "6a6f69a9a277dd3a66494a4dd4a6345155dcc9f71b79e77205f719f302dcb4ff",
+      "upload": "emoji"
+    },
+    {
       "label": "Upload emoji game_league",
       "method": "POST",
       "route": "/guilds/1582189447003246694/emojis",
@@ -6316,6 +6352,18 @@
       "capture": "@emoji:game_league",
       "file": "emojis\\game_league.png",
       "sha256": "3ffe7a36afddad2f1ae83b0875061a69e7f99b7b456487e0103bdd69f36f1deb",
+      "upload": "emoji"
+    },
+    {
+      "label": "Upload emoji game_marvel_rivals",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/emojis",
+      "body": {
+        "name": "game_marvel_rivals"
+      },
+      "capture": "@emoji:game_marvel_rivals",
+      "file": "emojis\\game_marvel_rivals.png",
+      "sha256": "ab897a93e68c1fd48dce92192ccbc81514bb9fd599a71baf814f4a27cbce2bff",
       "upload": "emoji"
     },
     {
@@ -7516,8 +7564,8 @@
                 "id": "100000000000000203",
                 "title": "Marvel Rivals",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "⚡",
+                "emoji_id": "@emoji:game_marvel_rivals",
+                "emoji_name": "game_marvel_rivals",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7530,8 +7578,8 @@
                 "id": "100000000000000204",
                 "title": "Deadlock",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🚦",
+                "emoji_id": "@emoji:game_deadlock",
+                "emoji_name": "game_deadlock",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7572,8 +7620,8 @@
                 "id": "100000000000000207",
                 "title": "Fortnite",
                 "description": "Add the game forum and an interest role.",
-                "emoji_id": null,
-                "emoji_name": "🪂",
+                "emoji_id": "@emoji:game_fortnite",
+                "emoji_name": "game_fortnite",
                 "emoji_animated": false,
                 "channel_ids": [
                   "@channel:game-forum"
@@ -7992,5 +8040,5 @@
       }
     }
   ],
-  "approval": "be8f8eed7dfc718f063735ea4a50acd481c338a368cd2470b817c055bf27ee4c"
+  "approval": "c7b45f8b7272b0eb78ba190677a10edab2d117d18e4f2ae94a6683bd8d2e1d91"
 }

@@ -1104,6 +1104,7 @@
           },
           {
             "title": "Marvel Rivals",
+            "custom_emoji": "game_marvel_rivals",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-marvel-rivals"
@@ -1115,6 +1116,7 @@
           },
           {
             "title": "Deadlock",
+            "custom_emoji": "game_deadlock",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-deadlock"
@@ -1149,6 +1151,7 @@
           },
           {
             "title": "Fortnite",
+            "custom_emoji": "game_fortnite",
             "description": "Add the game forum and an interest role.",
             "roles": [
               "game-fortnite"

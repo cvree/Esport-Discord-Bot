@@ -417,10 +417,10 @@ class Planner:
                 options.append(fields | (self.option_emoji(replacement) if replacement else onboarding_emoji(option)))
             prompts.append(dict(prompt, options=options))
         if replacements:
-            raise ValueError("Match the five game choices in Discord Onboarding before updating their emoji.")
+            raise ValueError("Match the configured game choices in Discord Onboarding before updating their emoji.")
         desired["prompts"] = prompts
         if normalize_onboarding(onboarding) != normalize_onboarding(desired):
-            self.add("Set the five custom game icons in Channels & Roles", "PUT", BASE + "/onboarding", desired)
+            self.add("Update custom game icons in Channels & Roles", "PUT", BASE + "/onboarding", desired)
         info = {"mode": "connected-emoji-update", "guild_id": GUILD,
                 "icon_hash": self.s["guild"].get("icon"), "actions": self.actions}
         return dict(info, approval=digest(info))
@@ -604,7 +604,7 @@ def main():
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
     parser.add_argument("--emojis-only", action="store_true",
-                        help="Only upload the supplied emojis and change the five game picker icons.")
+                        help="Only upload the supplied emojis and update the game picker icons.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
@@ -636,7 +636,7 @@ def main():
         snapshot = read_snapshot(reader, cfg)
         if make_plan(Planner(cfg, snapshot))["actions"] or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
             raise ValueError("Discord verification found missing emojis, changed game choices, or a changed server icon.")
-        print("Discord verified the server emojis and five game picker icons.")
+        print("Discord verified the server emojis and game picker icons.")
 
     if args.mode == "apply":
         with build_lock():

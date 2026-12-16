@@ -14,7 +14,7 @@
 
 ## Emoji update
 
-Preview the five custom game icons under **Onboarding questions** on the local dashboard and the 16 chat emojis under **Graphics**. The builder option `--emojis-only` works with `preview`, `apply`, and `verify`. Review the separate emoji approval code before applying. After approval, confirm both games questions show the five icons and the rest of the games keep their existing symbols. Open the server emoji picker and confirm Kirby plays as a GIF. The upload pack uses 128 × 128 PNG and GIF files under 256 KiB and fits the unboosted server limits. [Discord Emoji API](https://docs.discord.com/developers/resources/emoji#create-guild-emoji) · [Onboarding API](https://docs.discord.com/developers/resources/guild#guild-onboarding-object) · [Discord server limits](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More)
+Preview the custom game icons under **Onboarding questions** on the local dashboard and the chat emojis under **Graphics**. The builder option `--emojis-only` works with `preview`, `apply`, and `verify`. Review the separate emoji approval code before applying. After approval, compare both games questions with the preview and confirm each game keeps its role. Open the server emoji picker and confirm Kirby plays as a GIF. The upload pack uses 128 × 128 PNG and GIF files under 256 KiB and fits the unboosted server limits. [Discord Emoji API](https://docs.discord.com/developers/resources/emoji#create-guild-emoji) · [Onboarding API](https://docs.discord.com/developers/resources/guild#guild-onboarding-object) · [Discord server limits](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More)
 
 ## After public launch approval
 

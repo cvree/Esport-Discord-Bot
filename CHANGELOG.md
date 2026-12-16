@@ -2,6 +2,7 @@
 
 ## Game and reaction emojis
 
+- Add Marvel Rivals, Deadlock, and Fortnite game icons and the Creepy Grin reaction.
 - Use the supplied Overwatch, VALORANT, League of Legends, Minecraft, and Super Smash Bros. icons in Channels & Roles.
 - Add 16 chat reactions, including an animated Kirby. Preview the game choices and reactions locally.
 - Allow a reviewed emoji-only staging update that preserves current onboarding choices and assignments.
