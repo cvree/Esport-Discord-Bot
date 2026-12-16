@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, urlsplit, unquote
 from PIL import Image
 import discord
 
-from src.builder import BASE, Planner, empty_snapshot, execute, inspect
+from src.builder import BASE, INVITE_PATTERN, Planner, empty_snapshot, execute, inspect, load_team_invites
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
 from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, public_clip
 from src.lfg import ClubStore, cleaned, start_time
@@ -108,6 +108,24 @@ class StructureTests(unittest.TestCase):
         snapshot["channels"] = [dict(id=str(i), type=0, name="welcome") for i in (4, 5)]
         with self.assertRaisesRegex(ValueError, "duplicate"):
             Planner(self.cfg, snapshot).build(live=True)
+
+    def test_welcome_and_team_directory_use_current_resources(self):
+        cards = resources(self.cfg)
+        self.assertIn("[[introductions]]", cards["welcome"][1])
+        self.assertIn("[[esports-servers]]", cards["introductions"][1])
+        self.assertEqual(cards["esports-servers"][3], [])
+        self.assertEqual(cards["join-the-club"][3][0][1],
+                         "https://csuci.campuslabs.com/engage/organization/csuci-esports")
+        self.assertNotIn("stats", self.cfg["links"])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "team-invites.json"
+            invites = {"overrivals": "https://discord.gg/example-a", "valorant": "https://discord.gg/example-b"}
+            save_json(path, invites)
+            self.cfg["team_invites"] = load_team_invites(path)
+            self.assertEqual([url for _, url in resources(self.cfg)["esports-servers"][3]], list(invites.values()))
+            save_json(path, dict(invites, valorant="https://another.example/invite"))
+            with self.assertRaisesRegex(ValueError, "approved discord.gg"):
+                load_team_invites(path)
 
     def test_app_id_checked_before_guild_api(self):
         rest = Mock()
@@ -229,6 +247,26 @@ class BuilderIntegrationTests(unittest.TestCase):
         draft = Planner(self.cfg, self.state).build(live=True)
         self.state["guild"]["verification_level"] = 4
         self.assertNotEqual(draft["approval"], Planner(self.cfg, self.state).build(live=True)["approval"])
+
+    def test_invite_filter_preserves_independent_rules_and_alerts_staff(self):
+        self.state["rules"].append({"id": "777777777777777777", "name": "Existing keywords", "trigger_type": 1})
+        plan = self.run_once(FakeDiscord(self.state))
+        rule = next(action for action in plan["actions"] if "Discord invite ads" in action["label"])
+        self.assertEqual(rule["method"], "POST")
+        self.assertEqual(rule["body"]["trigger_metadata"]["regex_patterns"], [INVITE_PATTERN])
+        self.assertEqual(rule["body"]["actions"][1]["metadata"]["channel_id"], "@channel:moderation-alerts")
+        self.assertTrue(re.search(INVITE_PATTERN, "join HTTPS://DISCORD.GG/example"))
+        self.assertTrue(re.search(INVITE_PATTERN, "https://discord.com/invite/example"))
+        self.assertIsNone(re.search(INVITE_PATTERN, "https://discord.com/channels/123/456"))
+        self.assertEqual(Planner(self.cfg, self.state).build(live=True)["actions"], [])
+
+    def test_staff_forum_tags_and_access(self):
+        self.run_once(FakeDiscord(self.state))
+        forum = next(ch for ch in self.state["channels"] if ch["name"] == "staff-meetings")
+        self.assertEqual([tag["name"] for tag in forum["available_tags"]],
+                         ["Agenda", "Discussion", "Decisions", "Action Items"])
+        self.assertIn({"id": GUILD, "type": 0, "allow": "0", "deny": str(P["view"])},
+                      forum["permission_overwrites"])
 
 
 class TransportTests(unittest.TestCase):

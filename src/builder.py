@@ -14,15 +14,32 @@ from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, BUILDER, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
                        ROOT, SNOWFLAKE, channel_map, digest, load_config, overwrites,
                        read_json, save_json)
-from src.resources import embed, resources
+from src.resources import TEAM_SERVERS, embed, resources
 from src.rest import APIError, Rest
 
 BASE = f"/guilds/{GUILD}"
 BLUEPRINT = ROOT / "preview" / "offline-plan.json"
 LIVE = ROOT / ".local" / "live-plan.json"
+TEAM_INVITES = ROOT / ".local" / "team-invites.json"
 MANUAL = ["Rules Screening", "Server Guide", "Moderator 2FA", "Raid alerts and security review",
           "Officer and roster role assignment", "Mobile and non-admin acceptance"]
 TYPE = {0: "text", 2: "voice", 4: "category", 5: "announcement", 15: "forum"}
+LEGACY_RESOURCE_EXCLUSIONS = {
+    "esports-servers", "music-voice", "music-requests", "club-collaborating", "esports-staff",
+    "staff-meetings", "media-planning", "media-drafts", "club-photos",
+}
+INVITE_PATTERN = r"(?i)(?:discord\.gg/|discord(?:app)?\.com/invite/)[a-z0-9-]+"
+
+
+def load_team_invites(path=TEAM_INVITES):
+    if not path.is_file():
+        raise ValueError("Save the two team links in .local/team-invites.json before a connected run.")
+    invites = read_json(path)
+    if (not isinstance(invites, dict) or set(invites) != TEAM_SERVERS.keys()
+            or any(not isinstance(url, str) or not re.fullmatch(r"https://discord\.gg/[A-Za-z0-9-]+", url)
+                   for url in invites.values())):
+        raise ValueError("Use the two approved discord.gg links in .local/team-invites.json.")
+    return invites
 
 
 def log(event, **data):
@@ -197,12 +214,12 @@ class Planner:
             desired["parent_id"] = parent
         if kind in (0, 5, 15):
             desired.update(topic=spec["topic"], nsfw=False)
-        if kind == 15 and key == "game-forum":
+        if kind == 15 and (key == "game-forum" or "tags" in spec):
             previous = {tag["name"]: tag for tag in (found or {}).get("available_tags", [])}
+            names = [game["name"] for game in self.cfg["games"]] if key == "game-forum" else spec["tags"]
             desired["available_tags"] = [
-                {"name": game["name"], "moderated": False,
-                 **({"id": previous[game["name"]]["id"]} if game["name"] in previous else {})}
-                for game in self.cfg["games"]
+                {"name": tag, "moderated": False, **({"id": previous[tag]["id"]} if tag in previous else {})}
+                for tag in names
             ]
         if found:
             changes = patch_fields(found, desired)
@@ -272,13 +289,14 @@ class Planner:
             self.add("Set the native Onboarding questions and defaults", "PUT", BASE + "/onboarding", desired)
 
     def automod(self):
-        for name, trigger, metadata in [("CSUCI · Spam content", 3, {}),
+        for name, trigger, metadata in [("CSUCI · Discord invite ads", 1, {"regex_patterns": [INVITE_PATTERN]}),
+                                        ("CSUCI · Spam content", 3, {}),
                                         ("CSUCI · Harassment presets", 4, {"presets": [2, 3]}),
                                         ("CSUCI · Mention spam", 5, {"mention_total_limit": 5,
                                                                      "mention_raid_protection_enabled": True})]:
             current = self.s["rules"]
             match = choose(current, name)
-            if match is None:
+            if match is None and trigger != 1:
                 same_type = [r for r in current if r["trigger_type"] == trigger]
                 if len(same_type) == 1:
                     match = same_type[0]
@@ -286,8 +304,11 @@ class Planner:
                     raise ValueError(f"Resolve overlapping AutoMod rules before configuring {name}.")
             if match and match["trigger_type"] != trigger:
                 raise ValueError(f"AutoMod rule {name} has an incompatible trigger.")
+            block = {"type": 1}
+            if trigger == 1:
+                block["metadata"] = {"custom_message": "Ask an officer before sharing a Discord invite. Team links are in #esports-servers."}
             desired = {"name": name, "enabled": True, "event_type": 1, "trigger_metadata": metadata,
-                       "actions": [{"type": 1}, {"type": 2, "metadata":
+                       "actions": [block, {"type": 2, "metadata":
                                                  {"channel_id": self.channels["moderation-alerts"]}}],
                        "exempt_roles": [], "exempt_channels": []}
             if match:
@@ -324,7 +345,10 @@ class Planner:
                                     [{"type": 2, "style": 5, "label": name, "url": url}
                                      for name, url in links]}] if links else []}
             file_hash = hashlib.sha256(file.read_bytes()).hexdigest() if file else None
-            signature = digest([body, file_hash, self.channels])[:18]
+            signature = resource_signature(body, file_hash, self.channels)
+            # The original release signed every channel ID. Keep its unchanged posts intact.
+            legacy_ids = {k: v for k, v in self.channels.items() if k not in LEGACY_RESOURCE_EXCLUSIONS}
+            legacy_signature = digest([body, file_hash, legacy_ids])[:18]
             item["footer"] = {"text": f"CSUCI resource · {key} · {signature}"}
             messages = self.s["messages"].get(key, [])
             if len(messages) > 1:
@@ -332,7 +356,8 @@ class Planner:
             route = f"/channels/{self.channels[key]}/messages"
             if messages:
                 old = messages[0]
-                if not any(e.get("footer") == item["footer"] for e in old["embeds"]):
+                legacy_footer = {"text": f"CSUCI resource · {key} · {legacy_signature}"}
+                if not any(e.get("footer") in (item["footer"], legacy_footer) for e in old["embeds"]):
                     body["attachments"] = [{"id": 0, "filename": file.name}] if file else []
                     self.add(f"Update resource: {title}", "PATCH", route + f"/{old['id']}", body,
                              file=str(file.relative_to(ROOT)) if file else None, upload="message")
@@ -390,6 +415,11 @@ POINTER = re.compile(r"@(?:role|category|channel):[a-z0-9-]+")
 LINK = re.compile(r"\[\[([a-z0-9-]+)\]\]")
 
 
+def resource_signature(body, file_hash, channels):
+    linked = {key for item in body["embeds"] for key in LINK.findall(item.get("description", ""))}
+    return digest([body, file_hash, {key: channels[key] for key in linked}])[:18]
+
+
 def substitute(value, ids, channels):
     if isinstance(value, dict):
         return {k: substitute(v, ids, channels) for k, v in value.items()}
@@ -425,7 +455,7 @@ def execute(plan, planner, rest):
             template["embeds"] = [dict(template["embeds"][0])]
             template["embeds"][0].pop("footer", None)
             rendered_ids = {k: ids.get(v, v) for k, v in planner.channels.items()}
-            signature = digest([template, action.get("sha256"), rendered_ids])[:18]
+            signature = resource_signature(template, action.get("sha256"), rendered_ids)
             item["footer"]["text"] = old.rsplit(" · ", 1)[0] + " · " + signature
             if "nonce" in body:
                 body["nonce"] = signature
@@ -475,6 +505,7 @@ def main():
         save_json(BLUEPRINT, plan)
         print(f"{len(plan['actions'])} simulated actions. Full preview: {BLUEPRINT}")
         return
+    cfg["team_invites"] = load_team_invites()
     token = load_token("builder")
     reader = Rest(token)
     if args.mode == "apply":
@@ -486,6 +517,8 @@ def main():
             if not args.approval or args.approval != old["approval"] or plan != old:
                 raise ValueError("The approval is missing or the live plan changed. Run and review a new preview.")
             backup = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
+            for message in snapshot["messages"].get("esports-servers", []):
+                message.pop("components", None)
             save_json(ROOT / "backups" / backup, snapshot)
             execute(plan, planner, Rest(token, writable=True))
             verify(reader, cfg, snapshot["guild"].get("icon"), enforce_icon=not args.set_icon_if_empty)

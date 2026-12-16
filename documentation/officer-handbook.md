@@ -4,7 +4,7 @@
 
 Treat Discord participation, self-described identity, verified club membership, and competitive roster admission as four separate records. Use population counts in the Discord UI for Discord membership. Use CI Sync for verified current members. Review RSVP and participation only for the activity concerned. Captains hold the approved team lists in the club’s authorized system.
 
-1. Direct students to the university’s [CI Sync club registration](https://csuci.campuslabs.com/engage/organization/ci-esports). For members who choose not to use Discord, share [CSUCI’s esports contact route](https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html) and [official calendar](https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html).
+1. Direct students to the university’s [CI Sync club registration](https://csuci.campuslabs.com/engage/organization/csuci-esports). For members who choose not to use Discord, share [CSUCI’s esports contact route](https://www.csuci.edu/office-departments/studentaffairs/esports/contact-us.html) and [official calendar](https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html).
 2. An authorized officer confirms membership privately in CI Sync. Ask the student to identify their Discord account without sending a student ID or credential. The owner or authorized role manager grants Verified Club Member to the confirmed Discord account.
 3. For official teams, captains confirm the roster and ask the owner or authorized role manager to grant the exact team role. A Team Captain label by itself gives access only to competitive planning. Captains need their own verified team role for team rooms.
 4. Verify officer accounts directly and map the displayed names in configuration to Members in Discord by hand. Never infer IDs from display names. Keep permissions and access focused on active responsibilities. Remove obsolete roles as part of term handover.
@@ -14,6 +14,12 @@ Treat Discord participation, self-described identity, verified club membership, 
 - Point rule questions to **#rules**. Use AutoMod alerts as a lead, verify context and apply the least disruptive action that protects members. Keep content links, time, action and outcome in the private moderation channel only when useful. Do not mirror full conversations or transcripts.
 - Offer private help through authorized moderators and the campus contact route. Route university conduct matters to university processes. Keep those records in authorized university systems. For Discord policy violations, use Discord’s native reporting on the relevant content.
 - Keep 2FA enabled for moderators and owners. Keep role overrides limited to the required category. If a compromised credential is suspected, rotate it immediately and review the audit log. Keep builder credentials separate from the community app.
+
+## Staff meetings, collaborations, and media
+
+- Use one post per meeting in **#staff-meetings**. Title it with the date and topic. Add an Agenda, Discussion, Decisions, or Action Items tag, and record who owns each next step and when it’s due.
+- Use **#club-collaborating** to plan with campus clubs. Ask an officer before sharing any internal notes outside CSUCI Esports.
+- Use **#media-planning** for assignments, **#media-drafts** for review, and **#club-photos** for photos shared with staff. Get permission before publishing.
 
 ## Raid response checklist
 

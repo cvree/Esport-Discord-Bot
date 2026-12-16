@@ -41,5 +41,6 @@ Users can still use plain-text LFG, forums, native Events, polls, Discord report
 - [Server configuration](config/server.json) controls server, channels, roles, onboarding, rules, officer names and official links.
 - [Graphics configuration](config/graphics.json) and [editable source](graphics/source/render.py) control the exported visual collection.
 - [Integration audit](documentation/integrations.md) covers launch choices and optional setup.
+- The staging team directory uses two owner-approved Discord invite URLs stored in the ignored `.local/team-invites.json` with `overrivals` and `valorant` keys. Keep the file local. The offline preview runs without it.
 - [Officer handbook](documentation/officer-handbook.md), [templates](documentation/templates.md), and [acceptance checklist](documentation/acceptance.md) cover operation and migration.
 - **TEST_PROJECT.bat** runs local checks. Backups, logs, encrypted credentials, runtime dependencies, deployment state and the community store are excluded from Git. The two static sites have no tracking scripts.

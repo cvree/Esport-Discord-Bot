@@ -2,14 +2,21 @@
 
 from src.model import officer_fields
 
+TEAM_SERVERS = {
+    "overrivals": "Overwatch + Marvel Rivals",
+    "valorant": "VALORANT",
+}
+
 
 def resources(cfg):
     links = cfg["links"]
+    team_invites = cfg.get("team_invites", {})
     return {
-        "welcome": ("Welcome to CSUCI Esports", "Pick your games in **Channels & Roles**. Introduce yourself in [[introductions]] or join a game in [[looking-for-group]].", "welcome", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
-        "join-the-club": ("Join the Club", "Current CSUCI students can register through CI Sync. Contact officers through the university esports page if you need help. A Discord profile role is self-selected and does not verify club membership.", "join", [("Register in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
+        "welcome": ("Welcome to CSUCI Esports", "Start in [[introductions]]. Tell us what you play and when you’re usually on.\n\nOpen **Channels & Roles** at the top of the channel list to pick your games, roles, and updates. You can change them anytime.\n\nReady to play? Post in [[looking-for-group]] or check out [[esports-servers]].", "welcome", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
+        "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", None, []),
+        "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", "join", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
         "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), "rules", [("Discord Guidelines", "https://discord.com/guidelines")]),
-        "resources": ("Resources", "", "resources", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"]), ("Overwatch stats", links["stats"])]),
+        "resources": ("Resources", "", "resources", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
         "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Ask general questions in [[get-help]]. For private matters or officer contact, use the campus contact page.", "officers", [("Campus contact", links["contact"])]),
         "socials": ("Club links", "", "socials", [("Club website", links["club"]), ("Instagram", links["instagram"]), ("Twitch", links["twitch"]), ("YouTube", links["youtube"])]),
         "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-information]].", None, []),
@@ -17,7 +24,8 @@ def resources(cfg):
         "event-announcements": ("Upcoming Events", "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.", "events", [("Campus event calendar", links["events"])]),
         "lounge-information": ("Esports Lounge", "The CSUCI Esports Lounge is in Trinity Hall. Check the university page for current hours and closures before visiting.", "lounge", [("Location and lounge hours", links["lounge"])]),
         "lounge-updates": ("Lounge Updates", "Check the university page for current hours. Officers can post day-of closures and schedule changes here.", None, [("Lounge hours", links["lounge"])]),
-        "team-information": ("Competitive Teams", "The official spaces cover Overwatch, VALORANT and Marvel Rivals. Once a captain verifies your place on the roster, an officer can grant access. Game-interest roles are for community discovery.", "teams", [("Get involved", links["teams"])]),
+        "team-information": ("Competitive Teams", "Find Overwatch, Marvel Rivals, and VALORANT captains in [[esports-servers]]. Once a captain confirms your place on the roster, an officer can grant access to the private team channels here.", "teams", [("Get involved", links["teams"])]),
+        "esports-servers": ("Join our team servers", "**OverRivals 2** — Overwatch and Marvel Rivals\n**CSUCI Esports - Valorant** — VALORANT\n\nAsk the captains or staff about tryouts, practices, and joining a roster.", None, [(label, team_invites[key]) for key, label in TEAM_SERVERS.items() if key in team_invites]),
         "tryouts": ("Tryouts", "Official tryout windows and sign-up instructions will be posted here when confirmed. Choose Tryout Updates in Channels & Roles if you want reminders.", "tryouts", []),
         "match-schedules": ("Match Schedules", "Look here for confirmed fixtures. Match announcements should include date, time zone, opponent and a stream link when available.", None, []),
         "competitive-updates": ("Competition Updates", "Find confirmed results, fixtures and club team news. See [[team-information]] for roster access.", None, []),

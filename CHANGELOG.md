@@ -1,5 +1,12 @@
 # Changelog
 
+## Staging community update
+
+- Put introductions first, add an intro template, and add a directory for the two existing team servers.
+- Add private collaboration, esports staff, and media categories, plus shared music rooms.
+- Add a Discord invite spam filter that alerts moderators.
+- Fix the CI Sync button, update officer names, and remove the Overwatch stats link from member resources.
+
 ## Member personalization
 
 - Use members’ Discord names in the Server Guide welcome and DOLPHIN’s private help reply.

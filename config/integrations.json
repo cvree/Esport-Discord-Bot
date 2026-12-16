@@ -140,14 +140,14 @@
     "url": "https://support.discord.com/hc/en-us/articles/4422142836759-Discord-Activities"
   },
   {
-    "name": "Music bots",
-    "decision": "Rejected",
-    "free": "Use member-led watch parties and permitted native Activities.",
-    "limits": "Provider catalogs and availability change. No hosted music dependency is included.",
-    "permissions": "Hosted music bots generally require voice Connect and Speak.",
-    "privacy": "Music service and rights terms apply. Approved links and native playback are adequate.",
+    "name": "Jockie Music",
+    "decision": "Optional",
+    "free": "One free bot can play and queue music in the Music voice room.",
+    "limits": "Use one shared session. The 24/7 mode is paid and optional. Track availability varies by source.",
+    "permissions": "Allow text replies in #music-requests and Connect and Speak in Music. Skip Administrator and server-wide management permissions.",
+    "privacy": "The third-party app can see messages in rooms it can access. Keep it out of staff and team rooms and use only supported music sources.",
     "maintenance": "Low",
-    "url": "https://support.discord.com/hc/en-us/articles/4422142836759-Discord-Activities"
+    "url": "https://discord.com/discovery/applications/411916947773587456"
   },
   {
     "name": "Discord Activities",

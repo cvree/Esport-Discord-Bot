@@ -35,7 +35,6 @@ def hub(cfg):
         ("Competitive teams", links["teams"], "", "🏆"),
         ("Contact officers", links["contact"], "", "💬"),
         ("Volunteer with the club", links["contact"], "Casting, design, and events", "⭐"),
-        ("Overwatch statistics", links["stats"], "Community project", "📊"),
         ("Join Discord", links["stagingInvite"] or links["engage"],
          "Via the CSUCI Esports page" if not links["stagingInvite"] else "", "🐬"),
     ]

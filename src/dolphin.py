@@ -302,7 +302,7 @@ def register(bot):
 
     @command("join", "Find club registration and the university contact.")
     async def join(interaction: discord.Interaction):
-        await reply(interaction, "Join the Club", f"[CI Sync]({links['register']}) · [University contact]({links['contact']})")
+        await reply(interaction, "Join the Club", f"[Sign in to CI Sync to join]({links['register']}) · [University contact]({links['contact']})")
 
     @command("events", "List scheduled Discord events and link to campus events.")
     async def events(interaction: discord.Interaction):
@@ -393,10 +393,10 @@ def register(bot):
         await interaction.response.send_message(chosen.stem.replace("_", " ").title(),
                                                 file=discord.File(chosen), ephemeral=True)
 
-    @command("meta", "Find game discussions and the community Overwatch stats project.")
+    @command("meta", "Find game discussions.")
     async def meta(interaction: discord.Interaction):
         await reply(interaction, "Game resources",
-                    f"Talk in <#{bot.channel_ids['game-forum']}>. [Community Overwatch stats]({links['stats']}).")
+                    f"Ask for tips or share updates in <#{bot.channel_ids['game-forum']}>.")
 
     async def publish(interaction, game, mode, pace, rank, count, time, description, notify):
         game = next((name for name in names if name.casefold() == game.strip().casefold()), None)

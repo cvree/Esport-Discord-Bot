@@ -405,18 +405,18 @@
       "policy": "talk",
       "channels": [
         {
+          "key": "introductions",
+          "name": "introductions",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Say hello, share what you play, and tell us when you like to queue. Every detail is optional."
+        },
+        {
           "key": "general",
           "name": "general",
           "type": 0,
           "policy": "talk",
           "topic": "Talk games, campus and club life."
-        },
-        {
-          "key": "introductions",
-          "name": "introductions",
-          "type": 0,
-          "policy": "talk",
-          "topic": "Introduce yourself with a nickname and favorite game. Share only what feels comfortable."
         },
         {
           "key": "looking-for-group",
@@ -515,6 +515,13 @@
           "type": 0,
           "policy": "read",
           "topic": "Learn how official team rosters and practices work."
+        },
+        {
+          "key": "esports-servers",
+          "name": "esports-servers",
+          "type": 0,
+          "policy": "read",
+          "topic": "Join the Overwatch, Marvel Rivals, or VALORANT team servers."
         },
         {
           "key": "tryouts",
@@ -689,6 +696,19 @@
           "name": "Join to Create",
           "type": 2,
           "policy": "talk"
+        },
+        {
+          "key": "music-voice",
+          "name": "Music",
+          "type": 2,
+          "policy": "talk"
+        },
+        {
+          "key": "music-requests",
+          "name": "music-requests",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Queue music here for the Music voice channel."
         }
       ]
     },
@@ -810,6 +830,70 @@
           "topic": "Deployment notes and bot permissions."
         }
       ]
+    },
+    {
+      "key": "club-collaboration",
+      "name": "Club Collaboration",
+      "policy": "collaboration",
+      "channels": [
+        {
+          "key": "club-collaborating",
+          "name": "club-collaborating",
+          "type": 0,
+          "policy": "collaboration",
+          "topic": "Plan projects and events with other campus clubs."
+        }
+      ]
+    },
+    {
+      "key": "esports-staff-category",
+      "name": "Esports Staff",
+      "policy": "esports-staff",
+      "channels": [
+        {
+          "key": "esports-staff",
+          "name": "esports-staff",
+          "type": 0,
+          "policy": "esports-staff",
+          "topic": "Private coordination for esports staff and team captains."
+        },
+        {
+          "key": "staff-meetings",
+          "name": "staff-meetings",
+          "type": 15,
+          "policy": "esports-staff",
+          "topic": "Start one post per meeting. List topics, decisions, next steps, and who owns them.",
+          "tags": ["Agenda", "Discussion", "Decisions", "Action Items"]
+        }
+      ]
+    },
+    {
+      "key": "media-making",
+      "name": "Media Making",
+      "policy": "media",
+      "channels": [
+        {
+          "key": "media-planning",
+          "name": "media-planning",
+          "type": 0,
+          "policy": "media",
+          "topic": "Plan graphics, streams, videos, and announcements."
+        },
+        {
+          "key": "media-drafts",
+          "name": "media-drafts",
+          "type": 0,
+          "policy": "media",
+          "topic": "Share work for review before publishing."
+        },
+        {
+          "key": "club-photos",
+          "name": "club-photos",
+          "type": 0,
+          "policy": "media",
+          "topic": "Share club photos privately. Get permission before publishing."
+        }
+      ]
     }
   ],
   "games": [
@@ -884,8 +968,8 @@
     "defaults": [
       "welcome",
       "rules",
-      "general",
       "introductions",
+      "general",
       "looking-for-group",
       "lounge-chat",
       "get-help"
@@ -1344,7 +1428,7 @@
     "Follow Discord’s Community Guidelines and applicable CSUCI policies."
   ],
   "links": {
-    "register": "https://csuci.campuslabs.com/engage/organization/ci-esports",
+    "register": "https://csuci.campuslabs.com/engage/organization/csuci-esports",
     "engage": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html",
     "events": "https://www.csuci.edu/office-departments/studentaffairs/esports/events-calendar.html",
     "lounge": "https://www.csuci.edu/office-departments/studentaffairs/esports/location-and-lounge-hours.html",
@@ -1355,7 +1439,6 @@
     "twitch": "https://www.twitch.tv/csuci_esports",
     "legacyDiscord": "https://discord.gg/EJbdJmSChr",
     "club": "https://www.ciesports.com/",
-    "stats": "https://cvree.github.io/StatSparrOW/stats.html",
     "stagingInvite": null
   },
   "roster": {
@@ -1363,19 +1446,19 @@
     "Executive Board": [
       [
         "President",
-        "cvree (Connor)"
+        "Connor (Cvree)"
       ],
       [
         "Vice President",
-        "Nick"
+        "Nick (goodsir)"
       ],
       [
         "Treasurer",
-        "Gabby | Mahina"
+        "Gabby (Mahina)"
       ],
       [
         "Club Advisor",
-        "sykeademic"
+        "Daniel (sykeademic)"
       ],
       [
         "Secretary",
@@ -1385,33 +1468,33 @@
     "Marketing and Media": [
       [
         "Event Coordinator",
-        "ChaosWolf113 (Zack)"
+        "Zack (Chaoswolf113)"
       ],
       [
         "Social Media / Marketing Lead",
-        "frandon"
+        "Frandon (frandon)"
       ],
       [
         "Content Managers",
-        "frandon, cvree (Connor), Will"
+        "Frandon (frandon), Connor (Cvree), Will (will)"
       ],
       [
         "Graphic Designers",
-        "A_alienz0803, Farkuzu, Lucent"
+        "a_alinez0803, Jerry (farkuzu), Alfonso (lucent)"
       ]
     ],
     "Competitive Teams": [
       [
         "Overwatch Captains",
-        "soarin, Nick"
+        "Soarin (Soarin), Nick (goodsir)"
       ],
       [
         "Marvel Rivals Captain",
-        "Lucent"
+        "Alfonso (lucent)"
       ],
       [
         "VALORANT Captain",
-        "Gabby | Mahina"
+        "Gabby (Mahina)"
       ],
       [
         "League of Legends Captain",

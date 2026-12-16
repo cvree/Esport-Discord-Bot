@@ -44,6 +44,8 @@ PRIVATE = {
                       "graphic-designer", "broadcast-team"},
     "competitive": EXEC | {"officer", "team-captain"},
     "moderation": EXEC | {"moderator"},
+    "collaboration": EXEC | {"officer", "event-coordinator"},
+    "esports-staff": EXEC | {"officer", "esports-lounge-director", "moderator", "team-captain"},
 }
 for _team in ("overwatch-team", "valorant-team", "marvel-rivals-team"):
     PRIVATE[_team] = EXEC | {"moderator", _team}
@@ -109,6 +111,12 @@ def load_config(path=ROOT / "config/server.json"):
         for ch in cat["channels"]:
             if ch["type"] not in (0, 2, 5, 15) or len(ch.get("topic", "")) > 1024:
                 raise ValueError(f"Invalid type or topic for {ch['key']}.")
+            if "tags" in ch:
+                tags = ch["tags"]
+                if (ch["type"] != 15 or not isinstance(tags, list) or not 1 <= len(tags) <= 20
+                        or any(not isinstance(tag, str) or not 1 <= len(tag.strip()) <= 20 for tag in tags)
+                        or len(set(tags)) != len(tags)):
+                    raise ValueError(f"Invalid forum tags for {ch['key']}.")
     for item in list(channels.values()) + cats:
         if item["policy"] not in {"read", "talk", *PRIVATE}:
             raise ValueError(f"Unknown access policy for {item['key']}.")
