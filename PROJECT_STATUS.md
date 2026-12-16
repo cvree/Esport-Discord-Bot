@@ -1,8 +1,6 @@
 # CSUCI Esports 2027 status
 
-The approved emoji update is live on staging. Discord verified 21 uploads, five game icons in Channels & Roles, and the existing role assignments and server icon. The server now has 33 static emojis and one animated emoji.
-
-Four more uploads are ready for review. Marvel Rivals, Deadlock, and Fortnite will join the custom game picker icons, and Creepy Grin will join the chat reactions.
+Both approved emoji updates are live on staging. Discord verified 25 uploads, eight game icons in Channels & Roles, the existing role assignments, and the original server icon. The server now has 37 static emojis and one animated emoji.
 
 The 31 approved changes are live on staging. Instagram is the first social link, `#lounge-info` shows hours and a general equipment summary, and `#team-information` contains all three Fall 2026 lineups. The old lounge information channel is in the private staff archive. [Social feed setup](documentation/integrations.md#social-feeds) requires Discord and Instagram authorization before automated posts can go live.
 
