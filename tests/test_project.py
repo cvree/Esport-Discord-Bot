@@ -20,7 +20,7 @@ from src import instagram
 from src.builder import (BASE, INVITE_PATTERN, STREAMCORD, STREAMCORD_POSTING, Planner, empty_snapshot, execute, inspect,
                          load_team_invites, load_team_rosters)
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
-from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, public_clip
+from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, lobby_image, public_clip
 from src.lfg import ClubStore, cleaned, start_time
 from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, TICKET_BOT, channel_map,
                        load_config, overwrites, read_json, save_json)
@@ -116,7 +116,8 @@ class StructureTests(unittest.TestCase):
         self.assertEqual(channels["tabletop-games-club"]["policy"], "tabletop-collaboration")
         self.assertEqual({key for key, roles in PRIVATE.items() if "tabletop-games-club" in roles},
                          {"tabletop-collaboration"})
-        self.assertEqual({key for key, roles in PRIVATE.items() if "esports-staff" in roles}, {"esports-staff"})
+        self.assertEqual({key for key, roles in PRIVATE.items() if "esports-staff" in roles},
+                         {"esports-staff", "staff-announcements"})
 
     def test_offline_plan_constrains_target_and_icon(self):
         plan = Planner(self.cfg, empty_snapshot()).build(live=False)
@@ -312,6 +313,90 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.assertEqual(ticket[-1], {"id": self.cfg["dolphin_id"], "type": 1, "allow": str(TICKET_BOT), "deny": "0"})
         everyone = archived["permission_overwrites"][0]
         self.assertEqual(int(everyone["deny"]) & (P["view"] | P["send"]), P["view"] | P["send"])
+
+    def test_presentation_preserves_role_properties_and_existing_forum_tags(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        channels = {channel["name"]: channel for channel in self.state["channels"]}
+        forum = channels["game-forum"]
+        tags = deepcopy(forum["available_tags"])
+        overwatch = next(role for role in self.state["roles"] if role["name"] == "Game · Overwatch")
+        overwatch["colors"]["primary_color"] = 0
+        forum["available_tags"][0]["emoji_id"] = None
+        meeting = channels["staff-meetings"]
+        meeting["parent_id"] = channels["Esports Staff"]["id"]
+        self.state["messages"]["esports-servers"][0]["embeds"][0]["footer"]["text"] = "old"
+        plan = Planner(self.cfg, self.state).build_presentation_update()
+        self.assertEqual(len(plan["actions"]), 4)
+        self.assertEqual(set(plan["actions"][0]["body"]), {"colors"})
+        expected = next(a for a in plan["actions"] if a["label"] == "Update resource: Join our team servers")
+        self.assertEqual(expected["body"]["embeds"][0]["image"]["url"], "attachment://team-servers.png")
+        original_request = server.request
+        deferred = []
+
+        def block_role_edit(method, route, body, **kwargs):
+            if route == plan["actions"][0]["route"]:
+                raise APIError(method, route, 403, 50013)
+            return original_request(method, route, body, **kwargs)
+
+        with patch.object(server, "request", side_effect=block_role_edit), patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, Planner(self.cfg, self.state), server, deferred_colors=deferred)
+        self.assertEqual(deferred, [plan["actions"][0]])
+        remaining = Planner(self.cfg, self.state).build_presentation_update()
+        self.assertEqual(remaining["actions"], deferred)
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(remaining, Planner(self.cfg, self.state), server)
+        self.assertEqual(forum["available_tags"], tags)
+        self.assertEqual(meeting["parent_id"], channels["Officers and Staff"]["id"])
+        self.assertFalse(Planner(self.cfg, self.state).build_presentation_update()["actions"])
+
+    def test_presentation_clears_only_confirmed_deleted_onboarding_channels(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        onboarding = self.state["onboarding"]
+        deleted = "100000000000006891"
+        onboarding["default_channel_ids"].append(deleted)
+        title = "What brings you to CSUCI Esports?"
+        prompt = next(p for p in onboarding["prompts"] if p["title"] == title)
+        choice = prompt["options"][0]
+        channels = [*choice["channel_ids"]]
+        choice["channel_ids"].append(deleted)
+        casual = next(o for o in prompt["options"] if o["title"] == "Play casually")
+        looking_for_group = casual["channel_ids"].copy()
+        casual["channel_ids"] = [deleted]
+        self.state["deleted_onboarding_channels"] = [deleted]
+        actions = Planner(self.cfg, self.state).build_presentation_update()["actions"]
+        self.assertEqual(len(actions), 1)
+        updated = actions[0]["body"]
+        self.assertEqual(updated["default_channel_ids"], onboarding["default_channel_ids"][:-1])
+        revised = next(p for p in updated["prompts"] if p["title"] == title)["options"][0]
+        self.assertEqual(revised["channel_ids"], channels)
+        self.assertEqual(revised["role_ids"], choice["role_ids"])
+        fallback = next(o for p in updated["prompts"] for o in p["options"] if o["title"] == "Play casually")
+        self.assertEqual(fallback["channel_ids"], looking_for_group)
+        self.assertEqual(fallback["role_ids"], [])
+
+    def test_channel_intros_reuse_existing_messages_and_skip_special_channels(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_channel_intros()
+        self.assertTrue(plan["actions"])
+        self.assertTrue(any("channel-intros" in action.get("file", "") for action in plan["actions"]))
+        self.assertFalse(any("team-servers.png" in action.get("file", "") for action in plan["actions"]))
+        excluded = {planner.channels[key] for key in ("staff-meetings", "game-forum", "get-help", "outdated-club-info")}
+        self.assertTrue(all(action["route"].split("/")[2] not in excluded for action in plan["actions"]))
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
+        self.state["forums"] = {"staff-meetings": []}
+        guides = Planner(self.cfg, self.state).build_channel_intros()["actions"]
+        self.assertEqual(len(guides), 1)
+        self.assertTrue(guides[0]["route"].endswith("/threads"))
+        self.assertEqual(guides[0]["body"]["message"]["embeds"][0]["image"]["url"],
+                         "attachment://staff-meetings.png")
+        self.state["forums"]["staff-meetings"].append({"owner_id": BUILDER, "name": guides[0]["body"]["name"]})
+        self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
 
     def test_emoji_update_keeps_live_choices_and_uploads_animation(self):
         server = FakeDiscord(self.state)
@@ -619,7 +704,9 @@ class LfgTests(unittest.TestCase):
                 self.assertNotIn("@everyone", welcome.title)
                 random_pick = bot.tree.get_command("randomgame", guild=guild)
                 await random_pick.callback(interaction, my_games=True)
-                self.assertEqual(send.call_args.kwargs["embed"].description, "Fortnite")
+                self.assertEqual(send.call_args.kwargs["embed"].title, "Fortnite")
+                self.assertEqual(send.call_args.kwargs["embed"].image.url, "attachment://game-fortnite.png")
+                self.assertEqual(send.call_args.kwargs["file"].filename, "game-fortnite.png")
                 lfg = bot.tree.get_command("lfg", guild=guild)
                 with self.assertRaisesRegex(ValueError, "Choose a game"):
                     await lfg.callback(interaction, game="unknown", mode="Duo", pace="Casual", count=1)
@@ -710,6 +797,23 @@ class TicketTests(unittest.IsolatedAsyncioTestCase):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_game_cards_and_existing_lobby_attachments(self):
+        cfg = load_config()
+        colors = {role["key"]: role["color"] for role in cfg["roles"]}
+        self.assertEqual(len({colors[game["role"]] for game in cfg["games"]}), 13)
+        keys = [game["role"] for game in cfg["games"]] + ["team-servers", "team-games"]
+        for key in keys:
+            file = ROOT / "graphics/export" / f"{key}.png"
+            with self.subTest(key=key), Image.open(file) as graphic:
+                self.assertEqual(graphic.size, (960, 480))
+                self.assertLess(file.stat().st_size, 1024 * 1024)
+        old_message = SimpleNamespace(embeds=[], attachments=[])
+        cdn = "https://cdn.discordapp.com/attachments/1/2/game-overwatch.png"
+        new_message = SimpleNamespace(embeds=[discord.Embed.from_dict({"image": {"url": cdn + "?size=960"}})],
+                                      attachments=[])
+        self.assertIsNone(lobby_image(old_message))
+        self.assertEqual(lobby_image(new_message), cdn)
+
     def test_supplied_server_emoji_upload_dimensions(self):
         paths = [path for path in (ROOT / "emojis").iterdir() if not path.name.startswith("dolphin_")]
         self.assertEqual(len(paths), 25)

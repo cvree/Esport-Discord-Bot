@@ -10,12 +10,13 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import quote
 
 from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
                        ROOT, SNOWFLAKE, TICKET_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
-from src.resources import ROSTER_TEAMS, TEAM_SERVERS, embed, resources
+from src.resources import ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, embed, resources
 from src.rest import APIError, Rest
 
 BASE = f"/guilds/{GUILD}"
@@ -23,6 +24,13 @@ BLUEPRINT = ROOT / "preview" / "offline-plan.json"
 LIVE = ROOT / ".local" / "live-plan.json"
 EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
+PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
+CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
+PRESENTATION_RESOURCES = ("esports-servers", "team-information", "staff-announcements")
+PRESENTATION_PROMPTS = {"What games are you interested in?", "More games",
+                        "What brings you to CSUCI Esports?", "What updates would you like?"}
+PRESENTATION_ACCENTS = {"president", "officer", "moderator", "esports-staff", "verified-club-member"}
+STAFF_TAG_ICONS = {"Agenda": "📋", "Discussion": "💬", "Decisions": "📌", "Action Items": "✅"}
 TEAM_INVITES = ROOT / ".local" / "team-invites.json"
 TEAM_ROSTERS = ROOT / ".local" / "team-rosters.json"
 STREAMCORD = "375805687529209857"
@@ -91,7 +99,7 @@ def normalize(field, value):
         return sorted((str(x["id"]), int(x["type"]), int(x["allow"]), int(x["deny"]))
                       for x in value or [])
     if field == "available_tags":
-        return [(x["name"], x.get("moderated", False)) for x in value or []]
+        return [(x["name"], x.get("moderated", False), x.get("emoji_id"), x.get("emoji_name")) for x in value or []]
     if field == "actions":
         return sorted((x["type"], (x.get("metadata") or {}).get("channel_id"),
                        (x.get("metadata") or {}).get("custom_message")) for x in value or [])
@@ -157,6 +165,60 @@ def inspect_support(rest, cfg):
             "onboarding": rest.request("GET", BASE + "/onboarding")}
 
 
+def inspect_presentation(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    roles = rest.request("GET", BASE + "/roles")
+    member = rest.request("GET", BASE + f"/members/{BUILDER}")
+    highest = max((role_rank(role) for role in roles if role["id"] in member["roles"]), default=(0, 0))
+    onboarding = rest.request("GET", BASE + "/onboarding")
+    selected = {channel for prompt in onboarding["prompts"] for option in prompt["options"]
+                for channel in option["channel_ids"]}
+    unknown = (selected | set(onboarding["default_channel_ids"])) - {row["id"] for row in channels}
+    deleted = []
+    for channel in sorted(unknown):
+        try:
+            rest.request("GET", f"/channels/{channel}")
+        except APIError as error:
+            if error.status != 404 or error.code != 10003:
+                raise
+            deleted.append(channel)
+    return {"guild": guild, "channels": channels,
+            "roles": roles, "builder_role_rank": highest, "deleted_onboarding_channels": deleted,
+            "emojis": rest.request("GET", BASE + "/emojis"),
+            "onboarding": onboarding,
+            "messages": inspect_messages(rest, cfg, channels, PRESENTATION_RESOURCES)}
+
+
+def inspect_channel_intros(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    configured = channel_map(cfg)
+    active = rest.request("GET", BASE + "/threads/active")["threads"]
+    forums = {}
+    for key, spec in configured.items():
+        if spec["type"] != 15 or not (forum := find_channel(channels, spec)):
+            continue
+        threads = [row for row in active if row["parent_id"] == forum["id"]]
+        before = ""
+        while not any(row["name"] == forum_guide_name(spec) and row["owner_id"] == BUILDER for row in threads):
+            page = rest.request("GET", f"/channels/{forum['id']}/threads/archived/public?limit=100" + before)
+            threads.extend(page["threads"])
+            if not page["has_more"] or not page["threads"]:
+                break
+            cursor = quote(page["threads"][-1]["thread_metadata"]["archive_timestamp"], safe="")
+            if before == f"&before={cursor}":
+                raise ValueError(f"Discord repeated the archived thread list for #{spec['name']}.")
+            before = f"&before={cursor}"
+        forums[key] = [row for row in threads if row["owner_id"] == BUILDER and row["name"] == forum_guide_name(spec)]
+    return {"guild": guild, "channels": channels,
+            "messages": inspect_messages(rest, cfg, channels, channel_intro_posts(cfg)), "forums": forums}
+
+
+def forum_guide_name(spec):
+    return f"Start here · {spec['name'].replace('-', ' ').title()}"
+
+
 def inspect(rest, cfg):
     guild = inspect_guild(rest, cfg)
     roles = rest.request("GET", BASE + "/roles")
@@ -188,8 +250,15 @@ def inspect(rest, cfg):
     except APIError as error:
         if error.status != 404 or "COMMUNITY" in guild["features"]:
             raise
-    for key in resources(cfg):
-        spec = channel_map(cfg)[key]
+    view["messages"] = inspect_messages(rest, cfg, channels, resources(cfg))
+    return view
+
+
+def inspect_messages(rest, cfg, channels, keys):
+    specs = channel_map(cfg)
+    messages = {}
+    for key in keys:
+        spec = specs[key]
         ch = find_channel(channels, spec)
         if not ch:
             continue
@@ -208,8 +277,8 @@ def inspect(rest, cfg):
         else:
             if not markers:
                 raise ValueError(f"Review #{key} manually: no managed message found in 2,000 messages.")
-        view["messages"][key] = markers
-    return view
+        messages[key] = markers
+    return messages
 
 
 class Planner:
@@ -286,12 +355,7 @@ class Planner:
         if kind in (0, 5, 15):
             desired.update(topic=spec["topic"], nsfw=False)
         if kind == 15 and (key == "game-forum" or "tags" in spec):
-            previous = {tag["name"]: tag for tag in (found or {}).get("available_tags", [])}
-            names = [game["name"] for game in self.cfg["games"]] if key == "game-forum" else spec["tags"]
-            desired["available_tags"] = [
-                {"name": tag, "moderated": False, **({"id": previous[tag]["id"]} if tag in previous else {})}
-                for tag in names
-            ]
+            desired["available_tags"] = self.forum_tags(spec, found)
         if found:
             changes = patch_fields(found, desired)
             if found["type"] != kind:
@@ -301,6 +365,25 @@ class Planner:
         else:
             self.add(f"Create {TYPE[kind]} {name}", "POST", BASE + "/channels",
                      dict(desired, type=kind), capture=cid)
+
+    def forum_tags(self, spec, found):
+        previous = {tag["name"]: tag for tag in (found or {}).get("available_tags", [])}
+        names = spec.get("tags", [])
+        icons = {name: {"emoji_id": None, "emoji_name": icon} for name, icon in STAFF_TAG_ICONS.items()}
+        if spec["key"] == "game-forum":
+            names = [game["name"] for game in self.cfg["games"]]
+            options = {o["title"]: o for p in self.cfg["onboarding"]["prompts"] for o in p["options"]}
+            icons = {}
+            for name in names:
+                emoji = self.option_emoji(options[name])
+                icons[name] = {"emoji_id": emoji["emoji_id"],
+                               "emoji_name": None if emoji["emoji_id"] else emoji["emoji_name"]}
+        tags = [dict(previous.get(name, {"name": name, "moderated": False}), **icons.get(name, {}))
+                for name in names]
+        tags.extend(tag for name, tag in previous.items() if name not in names)
+        if len(tags) > 20:
+            raise ValueError(f"Review #{spec['name']} before adding more than 20 tags.")
+        return tags
 
     def guild_plan(self):
         guild = self.s["guild"]
@@ -394,6 +477,80 @@ class Planner:
                 "actions": self.actions, "activation": "DOLPHIN posts its ticket button in #get-help after restart."}
         return dict(info, approval=digest(info))
 
+    def build_presentation_update(self):
+        live = self.s["channels"]
+        color_blocked = []
+        for spec in self.cfg["roles"]:
+            row = choose(self.s["roles"], spec["name"], lambda item: not item.get("managed"))
+            if row is None:
+                continue
+            self.roles[spec["key"]] = row["id"]
+            if spec["kind"] not in ("game", "team") and spec["key"] not in PRESENTATION_ACCENTS:
+                continue
+            primary = row.get("colors", {}).get("primary_color", row.get("color", 0))
+            if primary != spec["color"]:
+                highest = self.s.get("builder_role_rank")
+                if highest is not None and role_rank(row) >= highest:
+                    color_blocked.append(spec["name"])
+                    continue
+                colors = dict(row.get("colors") or {}, primary_color=spec["color"])
+                self.add(f"Update color for {spec['name']}", "PATCH", BASE + f"/roles/{row['id']}", {"colors": colors})
+
+        for emoji in self.s["emojis"]:
+            if emoji.get("available", True) and emoji["name"].startswith("game_"):
+                self.emojis[emoji["name"]] = {"emoji_id": emoji["id"], "emoji_name": emoji["name"],
+                                              "emoji_animated": emoji.get("animated", False)}
+        specs = channel_map(self.cfg)
+        for key in ("staff-meetings", "esports-servers", "team-information"):
+            found = find_channel(live, specs[key])
+            if not found:
+                raise ValueError(f"Find the existing #{specs[key]['name']} before applying the presentation update.")
+            self.channels[key] = found["id"]
+        officers = choose(live, "Officers and Staff", lambda channel: channel["type"] == 4)
+        if not officers:
+            raise ValueError("Find the existing Officers and Staff category before applying the update.")
+        self.channel(specs["staff-meetings"], officers["id"])
+        self.channel(specs["staff-announcements"], officers["id"])
+        forum = find_channel(live, specs["game-forum"])
+        if forum:
+            tags = self.forum_tags(specs["game-forum"], forum)
+            changes = patch_fields(forum, {"available_tags": tags})
+            if changes:
+                self.add("Add icons to the existing game forum tags", "PATCH", f"/channels/{forum['id']}", changes)
+        self.messages(PRESENTATION_RESOURCES)
+        self.presentation_onboarding()
+        info = {"mode": "connected-presentation-update", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions, "blocked_role_colors": color_blocked}
+        return dict(info, approval=digest(info))
+
+    def presentation_onboarding(self):
+        current = self.s["onboarding"]
+        desired = onboarding_settings(current)
+        deleted = set(self.s.get("deleted_onboarding_channels", []))
+        desired["default_channel_ids"] = [channel for channel in desired["default_channel_ids"] if channel not in deleted]
+        channels = channel_map(self.cfg)
+        configured = {(p["title"], o["title"]): o for p in self.cfg["onboarding"]["prompts"]
+                      if p["title"] in PRESENTATION_PROMPTS for o in p["options"]}
+        for prompt in desired["prompts"]:
+            for option in prompt["options"]:
+                lost_channel = any(channel in deleted for channel in option["channel_ids"])
+                option["channel_ids"] = [channel for channel in option["channel_ids"] if channel not in deleted]
+                spec = configured.get((prompt["title"], option["title"]))
+                if spec:
+                    custom = spec.get("custom_emoji")
+                    if custom and custom not in self.emojis:
+                        raise ValueError(f"Find the existing {custom} emoji before changing onboarding.")
+                    option.update(self.option_emoji(spec))
+                if lost_channel and not (option["channel_ids"] or option["role_ids"]):
+                    replacements = [find_channel(self.s["channels"], channels[key])
+                                    for key in (spec or {}).get("channels", []) if channels[key]["policy"] == "talk"]
+                    option["channel_ids"] = [channel["id"] for channel in replacements if channel]
+                    if not option["channel_ids"]:
+                        raise ValueError(f"Choose a live public channel for {option['title']} before updating onboarding.")
+        if normalize_onboarding(current) != normalize_onboarding(desired):
+            label = "Refresh icons and clear deleted channel references" if deleted else "Refresh game and information icons in Channels & Roles"
+            self.add(label, "PUT", BASE + "/onboarding", desired)
+
     def automod(self):
         for name, trigger, metadata in [("CSUCI · Discord invite ads", 1, {"regex_patterns": [INVITE_PATTERN]}),
                                         ("CSUCI · Spam content", 3, {}),
@@ -477,7 +634,6 @@ class Planner:
         return dict(info, approval=digest(info))
 
     def media(self):
-        self.plan_emojis()
         for file in sorted((ROOT / "stickers").glob("*.png")):
             name = "Dolphin " + file.stem.removeprefix("dolphin_").replace("_", " ").title()
             if not choose(self.s["stickers"], name):
@@ -485,8 +641,10 @@ class Planner:
                          {"name": name, "description": f"CSUCI Clubhouse mascot: {name[8:]}", "tags": "🐬"},
                          file=str(file.relative_to(ROOT)), upload="sticker")
 
-    def messages(self):
-        for key, spec in resources(self.cfg).items():
+    def messages(self, keys=None, *, templates=None):
+        templates = resources(self.cfg) if templates is None else templates
+        for key in templates if keys is None else keys:
+            spec = templates[key]
             title, _, graphic, links = spec
             item = embed(self.cfg, key, spec)
             file = ROOT / "graphics" / "export" / f"{graphic}.png" if graphic else None
@@ -510,18 +668,55 @@ class Planner:
                 old = messages[0]
                 legacy_footer = {"text": f"CSUCI resource · {key} · {legacy_signature}"}
                 if not any(e.get("footer") in (item["footer"], legacy_footer) for e in old["embeds"]):
-                    body["attachments"] = [{"id": 0, "filename": file.name}] if file else []
+                    body["attachments"] = [{"id": 0, "filename": file.name, "description": title}] if file else []
                     self.add(f"Update resource: {title}", "PATCH", route + f"/{old['id']}", body,
                              file=str(file.relative_to(ROOT)) if file else None, upload="message")
             else:
                 body.update(nonce=signature, enforce_nonce=True)
                 if file:
-                    body["attachments"] = [{"id": 0, "filename": file.name}]
+                    body["attachments"] = [{"id": 0, "filename": file.name, "description": title}]
                 self.add(f"Post resource: {title}", "POST", route, body,
                          file=str(file.relative_to(ROOT)) if file else None, upload="message")
 
+    def build_channel_intros(self):
+        specs = channel_map(self.cfg)
+        for key, spec in specs.items():
+            found = find_channel(self.s["channels"], spec)
+            if found:
+                self.channels[key] = found["id"]
+        posts = channel_intro_posts(self.cfg)
+        applicable = [key for key in posts if key in self.channels and
+                      all(link in self.channels for link in LINK.findall(posts[key][1]))]
+        self.messages(applicable, templates=posts)
+        found = {channel["id"]: channel for channel in self.s["channels"]}
+        for key, threads in self.s.get("forums", {}).items():
+            forum = found[self.channels[key]]
+            spec = specs[key]
+            name = forum_guide_name(spec)
+            existing = [thread for thread in threads if thread["name"] == name and thread["owner_id"] == BUILDER]
+            if len(existing) > 1:
+                raise ValueError(f"Review duplicate guides in #{spec['name']}.")
+            if existing:
+                continue
+            if forum.get("flags", 0) & (1 << 4):
+                continue
+            file = f"graphics/export/channel-intros/{key}.png"
+            title = name.split(" · ", 1)[1]
+            message = {"embeds": [{"title": title, "description": spec["topic"], "color": 0x168EFF,
+                                    "image": {"url": f"attachment://{key}.png"}}],
+                       "allowed_mentions": ALLOWED_MENTIONS,
+                       "attachments": [{"id": 0, "filename": f"{key}.png", "description": f"{title} channel card"}]}
+            self.add(f"Post the intro guide in #{spec['name']}", "POST", f"/channels/{forum['id']}/threads",
+                     {"name": name, "message": message, "auto_archive_duration": 1440},
+                     file=file, upload="message")
+        info = {"mode": "connected-channel-intros", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions,
+                "skipped_channels": sorted(set(posts) - set(applicable))}
+        return dict(info, approval=digest(info))
+
     def build(self, *, live, icon=False):
         self.roles_plan()
+        self.plan_emojis()
         for cat in self.cfg["categories"]:
             self.channel(dict(cat, type=4))
             for ch in cat["channels"]:
@@ -597,7 +792,7 @@ def substitute(value, ids, channels):
     return value
 
 
-def execute(plan, planner, rest):
+def execute(plan, planner, rest, *, deferred_colors=None):
     ids = {}
     for idx, action in enumerate(plan["actions"], 1):
         route = substitute(action["route"], ids, planner.channels)
@@ -626,8 +821,17 @@ def execute(plan, planner, rest):
             if "nonce" in body:
                 body["nonce"] = signature
         log("write-start", step=idx, label=action["label"])
-        result = rest.request(action["method"], route, body, file=file, sticker=upload == "sticker",
-                              nonce_safe="enforce_nonce" in body if isinstance(body, dict) else False)
+        try:
+            result = rest.request(action["method"], route, body, file=file, sticker=upload == "sticker",
+                                  nonce_safe="enforce_nonce" in body if isinstance(body, dict) else False)
+        except APIError as error:
+            color_only = route.startswith(BASE + "/roles/") and action["method"] == "PATCH" and set(body) == {"colors"}
+            if deferred_colors is None or not color_only or error.status != 403 or error.code != 50013:
+                raise
+            deferred_colors.append(action)
+            log("write-deferred", step=idx, label=action["label"])
+            print(f"{idx:3}/{len(plan['actions'])}  Deferred: {action['label']} (Discord role hierarchy)")
+            continue
         if "capture" in action:
             if not SNOWFLAKE.fullmatch(str(result["id"])):
                 raise ValueError("Discord returned an invalid ID.")
@@ -667,11 +871,15 @@ def main():
                        help="Only upload the supplied emojis and update the game picker icons.")
     scope.add_argument("--support-only", action="store_true",
                        help="Only update support, media and archive channels.")
+    scope.add_argument("--presentation-only", action="store_true",
+                       help="Only update the game graphics, selected role colors, and staff channels.")
+    scope.add_argument("--channel-intros-only", action="store_true",
+                       help="Add or update introductions in existing text and voice chat channels.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
     cfg = load_config()
-    scoped = args.emojis_only or args.support_only
+    scoped = args.emojis_only or args.support_only or args.presentation_only or args.channel_intros_only
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -679,11 +887,11 @@ def main():
         save_json(BLUEPRINT, plan)
         print(f"{len(plan['actions'])} simulated actions. Full preview: {BLUEPRINT}")
         return
-    if not scoped:
+    if not scoped or args.presentation_only or args.channel_intros_only:
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
     dolphin_setup = ROOT / ".local/dolphin.json"
-    if not args.emojis_only and dolphin_setup.exists():
+    if (not scoped or args.support_only) and dolphin_setup.exists():
         dolphin = read_json(dolphin_setup)["application_id"]
         if dolphin == BUILDER or not SNOWFLAKE.fullmatch(dolphin):
             raise ValueError("Check the saved DOLPHIN application ID before applying channel permissions.")
@@ -692,25 +900,39 @@ def main():
         raise ValueError("Connect DOLPHIN before deploying the ticket channel.")
     token = load_token("builder")
     reader = Rest(token)
-    live_file = SUPPORT_LIVE if args.support_only else EMOJI_LIVE if args.emojis_only else LIVE
-    read_snapshot = inspect_support if args.support_only else inspect_emojis if args.emojis_only else inspect
+    live_file, read_snapshot = LIVE, inspect
+    if args.support_only:
+        live_file, read_snapshot = SUPPORT_LIVE, inspect_support
+    elif args.emojis_only:
+        live_file, read_snapshot = EMOJI_LIVE, inspect_emojis
+    elif args.presentation_only:
+        live_file, read_snapshot = PRESENTATION_LIVE, inspect_presentation
+    elif args.channel_intros_only:
+        live_file, read_snapshot = CHANNEL_INTROS_LIVE, inspect_channel_intros
 
     def make_plan(planner):
+        if args.channel_intros_only:
+            return planner.build_channel_intros()
+        if args.presentation_only:
+            return planner.build_presentation_update()
         if args.support_only:
             return planner.build_support_update()
         if args.emojis_only:
             return planner.build_emoji_update()
         return planner.build(live=True, icon=args.set_icon_if_empty)
 
-    def verify_live(prior_icon=None):
+    def verify_live(prior_icon=None, deferred_colors=()):
         if not scoped:
             verify(reader, cfg, prior_icon, enforce_icon=(args.mode == "apply" and not args.set_icon_if_empty))
             return
         snapshot = read_snapshot(reader, cfg)
-        if make_plan(Planner(cfg, snapshot))["actions"] or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
+        remaining = make_plan(Planner(cfg, snapshot))["actions"]
+        if remaining != list(deferred_colors) or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
             raise ValueError("Discord verification found remaining changes or a changed server icon.")
-        print("Discord verified the support, media and archive changes." if args.support_only
-              else "Discord verified the server emojis and game picker icons.")
+        if deferred_colors:
+            print(f"Discord verified all applied changes. {len(deferred_colors)} role color update(s) remain.")
+        else:
+            print("Discord verified all changes in the approved update.")
 
     if args.mode == "apply":
         with build_lock():
@@ -727,8 +949,9 @@ def main():
                 for item in message["embeds"]:
                     item.pop("fields", None)
             save_json(ROOT / "backups" / backup, snapshot)
-            execute(plan, planner, Rest(token, writable=True))
-            verify_live(snapshot["guild"].get("icon"))
+            deferred_colors = [] if args.presentation_only else None
+            execute(plan, planner, Rest(token, writable=True), deferred_colors=deferred_colors)
+            verify_live(snapshot["guild"].get("icon"), deferred_colors or ())
         return
     if args.mode == "verify":
         verify_live()
@@ -740,6 +963,8 @@ def main():
         print(action["label"])
     if plan.get("activation"):
         print(plan["activation"])
+    for role in plan.get("blocked_role_colors", []):
+        print(f"Role color needs the server owner: {role}")
     print(f"{len(plan['actions'])} proposed writes. Full preview: {live_file}")
     print(f"Approval code: {plan['approval']}")
 

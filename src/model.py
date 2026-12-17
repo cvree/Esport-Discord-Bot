@@ -46,6 +46,7 @@ PUBLISHERS = EXEC | {"officer", "moderator", "event-coordinator",
                     "esports-lounge-director", "social-media-marketing-lead"}
 TICKET_STAFF = EXEC | {"officer", "moderator", "esports-staff"}
 TICKET_BOT = bits("view", "send", "history", "threads_private", "threads_send", "threads_manage")
+ESPORTS_STAFF = TICKET_STAFF | {"esports-lounge-director", "team-captain"}
 PRIVATE = {
     "officer": EXEC | {"officer", "moderator", "esports-lounge-director"},
     "executive": EXEC,
@@ -57,7 +58,8 @@ PRIVATE = {
     "archive": EXEC | {"officer", "moderator"},
     "collaboration": EXEC | {"officer", "event-coordinator"},
     "tabletop-collaboration": EXEC | {"officer", "event-coordinator", "tabletop-games-club"},
-    "esports-staff": EXEC | {"officer", "esports-lounge-director", "moderator", "team-captain", "esports-staff"},
+    "esports-staff": ESPORTS_STAFF,
+    "staff-announcements": ESPORTS_STAFF,
 }
 for _team in ("overwatch-team", "valorant-team", "marvel-rivals-team"):
     PRIVATE[_team] = EXEC | {"moderator", _team}
@@ -160,6 +162,12 @@ def load_config(path=ROOT / "config/server.json"):
         u = urlsplit(link)
         if u.scheme != "https" or not u.hostname or u.username or u.password:
             raise ValueError(f"Invalid HTTPS resource: {name}.")
+    for game in cfg["games"]:
+        sources = [ROOT / item for item in game["art"]]
+        if (not 1 <= len(sources) <= 2
+                or any(not path.resolve().is_relative_to(ROOT) or path.suffix != ".png" or not path.is_file()
+                       for path in sources)):
+            raise ValueError(f"Missing local game artwork for {game['name']}.")
     equipment = cfg["lounge_equipment"]
     if (not isinstance(equipment["summary"], str) or not isinstance(equipment["specifications"], list)
             or any(not isinstance(row, str) for row in equipment["specifications"])
@@ -177,6 +185,10 @@ def overwrites(policy, ids, channel_type):
     if policy == "archive":
         return [role("everyone", deny=bits("view") | POST),
                 *(role(key, allow=bits("view", "history")) for key in sorted(PRIVATE[policy]))]
+    if policy == "staff-announcements":
+        return [role("everyone", deny=bits("view") | POST),
+                *(role(key, allow=bits("view", "history") | (P["send"] if key in TICKET_STAFF else 0))
+                  for key in sorted(ESPORTS_STAFF))]
     if policy in ("read", "social"):
         entries = [role("everyone", deny=POST)] + [
             role(key, allow=bits("send", "threads_send", "react")) for key in sorted(PUBLISHERS)

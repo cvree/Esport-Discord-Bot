@@ -9,7 +9,7 @@
       "key": "president",
       "name": "President",
       "kind": "executive",
-      "color": 16766556,
+      "color": 16769418,
       "hoist": true
     },
     {
@@ -46,14 +46,14 @@
       "key": "officer",
       "name": "Officer",
       "kind": "staff",
-      "color": 5163775,
+      "color": 9164287,
       "hoist": true
     },
     {
       "key": "moderator",
       "name": "Moderator",
       "kind": "staff",
-      "color": 5163775
+      "color": 13153279
     },
     {
       "key": "event-coordinator",
@@ -95,25 +95,25 @@
       "key": "overwatch-team",
       "name": "Overwatch Team",
       "kind": "team",
-      "color": 6597375
+      "color": 16755549
     },
     {
       "key": "valorant-team",
       "name": "VALORANT Team",
       "kind": "team",
-      "color": 6597375
+      "color": 16747422
     },
     {
       "key": "marvel-rivals-team",
       "name": "Marvel Rivals Team",
       "kind": "team",
-      "color": 6597375
+      "color": 16115832
     },
     {
       "key": "verified-club-member",
       "name": "Verified Club Member",
       "kind": "verified",
-      "color": 9167568
+      "color": 10348239
     },
     {
       "key": "current-dolphin",
@@ -149,79 +149,79 @@
       "key": "game-overwatch",
       "name": "Game · Overwatch",
       "kind": "game",
-      "color": 0
+      "color": 16755549
     },
     {
       "key": "game-valorant",
       "name": "Game · VALORANT",
       "kind": "game",
-      "color": 0
+      "color": 16747422
     },
     {
       "key": "game-marvel-rivals",
       "name": "Game · Marvel Rivals",
       "kind": "game",
-      "color": 0
+      "color": 16115832
     },
     {
       "key": "game-deadlock",
       "name": "Game · Deadlock",
       "kind": "game",
-      "color": 0
+      "color": 15456436
     },
     {
       "key": "game-league-of-legends",
       "name": "Game · League of Legends",
       "kind": "game",
-      "color": 0
+      "color": 8774123
     },
     {
       "key": "game-rocket-league",
       "name": "Game · Rocket League",
       "kind": "game",
-      "color": 0
+      "color": 9547007
     },
     {
       "key": "game-fortnite",
       "name": "Game · Fortnite",
       "kind": "game",
-      "color": 0
+      "color": 13150975
     },
     {
       "key": "game-minecraft",
       "name": "Game · Minecraft",
       "kind": "game",
-      "color": 0
+      "color": 10804864
     },
     {
       "key": "game-super-smash-bros",
       "name": "Game · Super Smash Bros.",
       "kind": "game",
-      "color": 0
+      "color": 16753023
     },
     {
       "key": "game-counter-strike-2",
       "name": "Game · Counter-Strike 2",
       "kind": "game",
-      "color": 0
+      "color": 15320957
     },
     {
       "key": "game-apex-legends",
       "name": "Game · Apex Legends",
       "kind": "game",
-      "color": 0
+      "color": 16156548
     },
     {
       "key": "game-fighting-games",
       "name": "Game · Fighting Games",
       "kind": "game",
-      "color": 0
+      "color": 16098021
     },
     {
       "key": "game-other-games",
       "name": "Game · Other Games",
       "kind": "game",
-      "color": 0
+      "color": 12109532
     },
     {
       "key": "event-updates",
@@ -325,7 +325,7 @@
       "key": "esports-staff",
       "name": "Esports Staff",
       "kind": "staff",
-      "color": 0
+      "color": 8053186
     },
     {
       "key": "tabletop-games-club",
@@ -795,6 +795,26 @@
           "topic": "Officer reference messages and handover."
         },
         {
+          "key": "staff-announcements",
+          "name": "staff-announcements",
+          "type": 0,
+          "policy": "staff-announcements",
+          "topic": "Private announcements for Esports Staff, captains, officers, and moderators."
+        },
+        {
+          "key": "staff-meetings",
+          "name": "staff-meetings",
+          "type": 15,
+          "policy": "esports-staff",
+          "topic": "Start one post per meeting with the date and topic. Use tags for agendas, discussion, decisions, and action items.",
+          "tags": [
+            "Agenda",
+            "Discussion",
+            "Decisions",
+            "Action Items"
+          ]
+        },
+        {
           "key": "officer-chat",
           "name": "officer-chat",
           "type": 0,
@@ -877,14 +897,6 @@
           "type": 0,
           "policy": "esports-staff",
           "topic": "Private coordination for esports staff and team captains."
-        },
-        {
-          "key": "staff-meetings",
-          "name": "staff-meetings",
-          "type": 15,
-          "policy": "esports-staff",
-          "topic": "Start one post per meeting. List topics, decisions, next steps, and who owns them.",
-          "tags": ["Agenda", "Discussion", "Decisions", "Action Items"]
         }
       ]
     },
@@ -956,55 +968,95 @@
   "games": [
     {
       "name": "Overwatch",
-      "role": "game-overwatch"
+      "role": "game-overwatch",
+      "art": [
+        "emojis/game_overwatch.png"
+      ]
     },
     {
       "name": "VALORANT",
-      "role": "game-valorant"
+      "role": "game-valorant",
+      "art": [
+        "emojis/game_valorant.png"
+      ]
     },
     {
       "name": "Marvel Rivals",
-      "role": "game-marvel-rivals"
+      "role": "game-marvel-rivals",
+      "art": [
+        "emojis/game_marvel_rivals.png"
+      ]
     },
     {
       "name": "Deadlock",
-      "role": "game-deadlock"
+      "role": "game-deadlock",
+      "art": [
+        "emojis/game_deadlock.png"
+      ]
     },
     {
       "name": "League of Legends",
-      "role": "game-league-of-legends"
+      "role": "game-league-of-legends",
+      "art": [
+        "emojis/game_league.png"
+      ]
     },
     {
       "name": "Rocket League",
-      "role": "game-rocket-league"
+      "role": "game-rocket-league",
+      "art": [
+        "graphics/source/game-icons/race-car.png",
+        "graphics/source/game-icons/soccer-ball.png"
+      ]
     },
     {
       "name": "Fortnite",
-      "role": "game-fortnite"
+      "role": "game-fortnite",
+      "art": [
+        "emojis/game_fortnite.png"
+      ]
     },
     {
       "name": "Minecraft",
-      "role": "game-minecraft"
+      "role": "game-minecraft",
+      "art": [
+        "emojis/game_minecraft.png"
+      ]
     },
     {
       "name": "Super Smash Bros.",
-      "role": "game-super-smash-bros"
+      "role": "game-super-smash-bros",
+      "art": [
+        "emojis/game_smash.png"
+      ]
     },
     {
       "name": "Counter-Strike 2",
-      "role": "game-counter-strike-2"
+      "role": "game-counter-strike-2",
+      "art": [
+        "graphics/source/game-icons/stopwatch.png"
+      ]
     },
     {
       "name": "Apex Legends",
-      "role": "game-apex-legends"
+      "role": "game-apex-legends",
+      "art": [
+        "graphics/source/game-icons/mountain.png"
+      ]
     },
     {
       "name": "Fighting Games",
-      "role": "game-fighting-games"
+      "role": "game-fighting-games",
+      "art": [
+        "graphics/source/game-icons/boxing-glove.png"
+      ]
     },
     {
       "name": "Other Games",
-      "role": "game-other-games"
+      "role": "game-other-games",
+      "art": [
+        "graphics/source/game-icons/controller.png"
+      ]
     }
   ],
   "competitive": [
@@ -1044,7 +1096,8 @@
             "title": "Current Dolphin",
             "description": "Current CSUCI student.",
             "roles": [
-              "current-dolphin", "members"
+              "current-dolphin",
+              "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1053,7 +1106,8 @@
             "title": "Future Dolphin",
             "description": "Interested in attending CSUCI.",
             "roles": [
-              "future-dolphin", "members"
+              "future-dolphin",
+              "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1062,7 +1116,8 @@
             "title": "Alumni Dolphin",
             "description": "Former CSUCI student.",
             "roles": [
-              "alumni-dolphin", "members"
+              "alumni-dolphin",
+              "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1071,7 +1126,8 @@
             "title": "Dolphin Friend",
             "description": "Friend or community member.",
             "roles": [
-              "dolphin-friend", "members"
+              "dolphin-friend",
+              "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1080,7 +1136,8 @@
             "title": "CSUCI Staff / Faculty",
             "description": "University employee.",
             "roles": [
-              "csuci-staff-faculty", "members"
+              "csuci-staff-faculty",
+              "members"
             ],
             "channels": [],
             "emoji": "🐬"
@@ -1139,7 +1196,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🚦"
+            "emoji": "👁️"
           },
           {
             "title": "League of Legends",
@@ -1151,7 +1208,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🏆"
+            "emoji": "👑"
           },
           {
             "title": "Rocket League",
@@ -1162,7 +1219,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🚗"
+            "emoji": "⚽"
           },
           {
             "title": "Fortnite",
@@ -1174,7 +1231,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🪂"
+            "emoji": "🦙"
           }
         ]
       },
@@ -1194,7 +1251,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🧱"
+            "emoji": "⛏️"
           },
           {
             "title": "Super Smash Bros.",
@@ -1206,7 +1263,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🥊"
+            "emoji": "💥"
           },
           {
             "title": "Counter-Strike 2",
@@ -1217,7 +1274,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "💣"
+            "emoji": "⏱️"
           },
           {
             "title": "Apex Legends",
@@ -1228,7 +1285,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🛰️"
+            "emoji": "🔺"
           },
           {
             "title": "Fighting Games",
@@ -1239,7 +1296,7 @@
             "channels": [
               "game-forum"
             ],
-            "emoji": "🕹️"
+            "emoji": "🥊"
           },
           {
             "title": "Other Games",
@@ -1267,16 +1324,16 @@
             "channels": [
               "introductions"
             ],
-            "emoji": "🌊"
+            "emoji": "👋"
           },
           {
             "title": "Play casually",
             "description": "Add the matching channel.",
             "roles": [],
             "channels": [
-              "game-night-chat"
+              "looking-for-group"
             ],
-            "emoji": "🌊"
+            "emoji": "🎮"
           },
           {
             "title": "Compete on a team",
@@ -1285,7 +1342,7 @@
             "channels": [
               "team-information"
             ],
-            "emoji": "🌊"
+            "emoji": "🏆"
           },
           {
             "title": "Attend campus events",
@@ -1294,7 +1351,7 @@
             "channels": [
               "event-announcements"
             ],
-            "emoji": "🌊"
+            "emoji": "📅"
           },
           {
             "title": "Visit the esports lounge",
@@ -1303,7 +1360,7 @@
             "channels": [
               "lounge-chat"
             ],
-            "emoji": "🌊"
+            "emoji": "🖥️"
           },
           {
             "title": "Create content or stream",
@@ -1312,7 +1369,7 @@
             "channels": [
               "content-creation"
             ],
-            "emoji": "🌊"
+            "emoji": "🎥"
           },
           {
             "title": "Cast or broadcast esports",
@@ -1321,7 +1378,7 @@
             "channels": [
               "casting-opportunities"
             ],
-            "emoji": "🌊"
+            "emoji": "🎙️"
           },
           {
             "title": "Help organize the club",
@@ -1330,7 +1387,7 @@
             "channels": [
               "bulletin-board"
             ],
-            "emoji": "🌊"
+            "emoji": "📋"
           }
         ]
       },
@@ -1349,7 +1406,7 @@
             "channels": [
               "event-announcements"
             ],
-            "emoji": "🔔"
+            "emoji": "📅"
           },
           {
             "title": "Lounge updates",
@@ -1360,7 +1417,7 @@
             "channels": [
               "lounge-updates"
             ],
-            "emoji": "🔔"
+            "emoji": "🖥️"
           },
           {
             "title": "Competitive matches",
@@ -1371,7 +1428,7 @@
             "channels": [
               "competitive-updates"
             ],
-            "emoji": "🔔"
+            "emoji": "🏆"
           },
           {
             "title": "Tryout opportunities",
@@ -1382,7 +1439,7 @@
             "channels": [
               "tryouts"
             ],
-            "emoji": "🔔"
+            "emoji": "📋"
           },
           {
             "title": "Member streams",
@@ -1393,7 +1450,7 @@
             "channels": [
               "live-now"
             ],
-            "emoji": "🔔"
+            "emoji": "📺"
           },
           {
             "title": "Game nights",
@@ -1404,7 +1461,7 @@
             "channels": [
               "game-night-chat"
             ],
-            "emoji": "🔔"
+            "emoji": "🎮"
           },
           {
             "title": "Content creation opportunities",
@@ -1415,7 +1472,7 @@
             "channels": [
               "content-creation"
             ],
-            "emoji": "🔔"
+            "emoji": "🎥"
           },
           {
             "title": "Looking for group",
@@ -1426,7 +1483,7 @@
             "channels": [
               "looking-for-group"
             ],
-            "emoji": "🔔"
+            "emoji": "👥"
           }
         ]
       },

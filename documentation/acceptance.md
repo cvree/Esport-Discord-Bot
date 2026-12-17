@@ -22,6 +22,16 @@ Use `--support-only` with the builder's `preview`, `apply`, and `verify` modes. 
 
 In Discord, click **🎫 Open Ticket** as a regular member and open the private conversation. Click again and confirm the same conversation opens. Confirm a second regular member cannot see it, and an Esports Staff member can see it under **#get-help**. Click **Close Ticket** and **Confirm close**. Check that Discord locks the conversation and keeps it available to the requester and staff. If DOLPHIN is offline, follow **#report-a-problem**. Discord provides private threads without a paid ticket service. The bot stores only the requester’s Discord ID and the thread ID while a ticket is open. [Discord private threads and permissions](https://docs.discord.com/developers/topics/threads#public-private-threads) · [Discord thread creation](https://docs.discord.com/developers/resources/channel#start-thread-without-message)
 
+## Game art and staff channels
+
+Use `--presentation-only` for the separate Discord dry run. After approval, open **#esports-servers** and **#team-information** to check the banners and links. Check **#game-forum** for game icons, and **Officers and Staff** for the existing meeting forum and the new announcements channel. Confirm an Esports Staff member can open the forum and a regular member cannot see either channel. Check that a new `/lfg` card retains its image when someone joins or leaves. Role colors are solid and tuned for Discord’s dark theme. Discord uses a member’s highest role color in chat. [Forum tag fields](https://docs.discord.com/developers/resources/channel#forum-tag-object) · [Discord role colors](https://support.discord.com/hc/en-us/articles/214836687-Discord-Roles-and-Permissions)
+
+## Channel introductions
+
+Open [Channel introductions](../preview/index.html#channel-intros). Expand a category and click the channel name to open its 960 × 480 PNG. Run `graphics/source/render-channel-intros.ps1` to regenerate the set, then refresh the dashboard.
+
+Use `--channel-intros-only` for a separate live dry run. The builder edits its existing resource messages and publishes one **Start here** guide per eligible forum. Voice room cards go in the room’s text chat. Archive cards and the **#get-help** card are available in the preview. Missing channels and forums that require a manual tag choice are skipped. Use a forum guide’s post menu to pin it. [Discord voice channel chat](https://support.discord.com/hc/en-us/articles/4412085582359-Text-Channels-Text-Chat-In-Voice-Channels) · [Discord forums](https://docs.discord.com/developers/resources/channel#start-thread-in-forum-or-media-channel)
+
 ## After public launch approval
 
 Create an officer-approved new staging invite with appropriate expiry/uses and record it in the approved publishing configuration. Add it to the link hub, then build the static page again. Publish the website only if approved. Use the migration template to introduce the new clubhouse. A human authorized in the legacy server can post a redirect after approval. The builder has no permissions flow or route for the old guild. Do not transfer or sweep old membership automatically.

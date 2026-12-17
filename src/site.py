@@ -4,6 +4,7 @@ from html import escape as esc
 import shutil
 
 from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
+from src.resources import channel_intro, resources
 
 
 def page(title, body, css):
@@ -69,13 +70,39 @@ def dashboard(cfg):
                   f'{f"<small>{esc(ch["topic"])}</small>" if ch.get("topic") else ""}</li>'
                   for ch in cat["channels"]) + "</ul></details>"
         for cat in cfg["categories"])
-    roles = "".join(f'<li><i style="--role:#{r["color"]:06x}"></i><strong>{esc(r["name"])}</strong>'
-                    f'<span>{esc(r["kind"].title())}</span></li>' for r in cfg["roles"])
+    option_art = {o["title"]: o for prompt in cfg["onboarding"]["prompts"] for o in prompt["options"]}
+    game_icons = {game["role"]: option_art[game["name"]] for game in cfg["games"]}
+    game_icons.update({team["roster_role"]: option_art[team["name"]] for team in cfg["competitive"]})
+    roles = []
+    for role in cfg["roles"]:
+        emblem = game_icons.get(role["key"], {})
+        emoji = emblem.get("emoji", "")
+        custom = emblem.get("custom_emoji")
+        icon = (f'<img class="option-icon" src="../emojis/{esc(custom)}.png" alt="" width="24" height="24"> '
+                if custom else f'<span aria-hidden="true">{esc(emoji)}</span> ' if emoji else "")
+        roles.append(f'<li><i style="--role:#{role["color"]:06x}"></i><strong>{icon}{esc(role["name"])}</strong>'
+                     f'<span>{esc(role["kind"].title())}</span></li>')
     palette = "".join(f'<li><i style="--role:{esc(color)}"></i><strong>{esc(name)}</strong>'
                       f'<span>{esc(color)}</span></li>' for name, color in graphics["palette"].items())
     cards = "".join(f'<figure>{link("../graphics/export/"+key+".png", title.replace(chr(10)," "), "download")}'
                     f'<img loading="lazy" src="../graphics/export/{key}.png" width="1280" height="640" alt="{esc(title.replace(chr(10)," ") + (". " + subtitle if subtitle else ""))}"></figure>'
                     for key, title, subtitle, _, _ in graphics["cards"])
+    game_cards = "".join(f'<figure>{link(f"../graphics/export/{key}.png", title, "download")}'
+                         f'<img loading="lazy" src="../graphics/export/{key}.png" width="960" height="480" '
+                         f'alt="{esc(title)}"></figure>'
+                         for key, title in [("team-servers", "Team Servers"), ("team-games", "Competitive Teams"),
+                                            *((game["role"], game["name"]) for game in cfg["games"])])
+    published_resources = resources(cfg)
+    channel_cards = []
+    for category in cfg["categories"]:
+        thumbnails = []
+        for channel in category["channels"]:
+            title, _, _, _ = channel_intro(channel, published_resources)
+            card = f"../graphics/export/channel-intros/{channel['key']}.png"
+            thumbnails.append(f'<figure>{link(card, title, "download")}'
+                              f'<img loading="lazy" src="{card}" width="960" height="480" alt="{esc(title)}"></figure>')
+        channel_cards.append(f'<details><summary>{esc(category["name"])}</summary>'
+                             '<div class="gallery">' + "".join(thumbnails) + "</div></details>")
     emoji = "".join(f'<figure><img loading="lazy" src="../emojis/dolphin_{emotion}.png" '
                     f'width="128" height="128" alt=""><figcaption>{esc(emotion.title())}</figcaption></figure>'
                     for emotion in graphics["emotions"])
@@ -100,20 +127,22 @@ def dashboard(cfg):
                         '<ul class="clean">' + "".join(onboarding_option(o) for o in q["options"]) + "</ul></details>"
                         for q in cfg["onboarding"]["prompts"])
     content = f"""<header class="top wrap">{logo("../" + LOGO)}<span>CSUCI Esports</span>
-<nav class="nav" aria-label="Preview sections"><a href="#server">Server</a><a href="#art">Graphics</a><a href="#apps">Integrations</a><a href="#ready">Readiness</a></nav></header>
+<nav class="nav" aria-label="Preview sections"><a href="#server">Server</a><a href="#channel-intros">Channel intros</a><a href="#art">Graphics</a><a href="#apps">Integrations</a><a href="#ready">Readiness</a></nav></header>
 <main class="wrap" id="main"><section class="hero"><div><h1>Discord<br>Preview</h1>
 <div class="nav">{link("../link-hub/index.html","Open link hub","button")}{link("offline-plan.json","Read offline plan","pill")}</div>
 </div><img src="../stickers/dolphin_welcome.png" alt="Smiling blue dolphin mascot" width="320" height="320"></section>
 <section id="server"><h2>Server architecture</h2><div class="split"><div>{sections}</div>
-<div><h3>Onboarding questions</h3>{questions}<h3>Role hierarchy</h3><ul class="clean scroll">{roles}</ul></div></div></section>
+<div><h3>Onboarding questions</h3>{questions}<h3>Role hierarchy</h3><ul class="clean scroll">{''.join(roles)}</ul></div></div></section>
 <section id="art"><h2>Graphics gallery</h2><ul class="clean palette">{palette}</ul>
 <div class="gallery">{cards}
 <figure>{link("../graphics/export/spring-2027-qr.png","Spring 2027 recruitment poster","download")}
 <img loading="lazy" width="1080" height="1350" alt="Spring recruitment poster with a QR code to campus esports resources" src="../graphics/export/spring-2027-qr.png"></figure>
 <figure>{link("../graphics/export/dolphin-app-icon.png","DOLPHIN app icon","download")}
 <img loading="lazy" width="1024" height="1024" alt="Smiling blue dolphin on a navy background" src="../graphics/export/dolphin-app-icon.png"></figure></div>
+<h3>Game cards</h3><div class="gallery">{game_cards}</div>
 <h3>Mascot expressions</h3><div class="mascots">{emoji}</div>
 <h3>Chat reactions</h3><div class="mascots">{reactions}</div></section>
+<section id="channel-intros"><h2>Channel introductions</h2>{''.join(channel_cards)}</section>
 <section id="apps"><h2>Free integrations</h2>{apps}</section>
 <section id="ready"><h2>Readiness</h2><div class="tiles">
 <div class="tile"><strong>Configuration</strong><small>{len(plan['actions'])} proposed actions in the offline rehearsal</small></div>

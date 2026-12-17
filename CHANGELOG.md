@@ -1,5 +1,17 @@
 # Changelog
 
+## Channel introductions
+
+- Add 72 illustrated channel cards and a browsable preview grouped by category.
+- Show each game and team role alongside its game icon in the preview.
+- Prepare a separate Discord update for existing text, announcement, voice chat, and forum channels.
+
+## Game cards and staff channels
+
+- Add 13 game cards, a team-server banner, and a competitive teams banner.
+- Use game art in DOLPHIN lobbies and replies, and identify game and staff forum tags with emoji.
+- Give each game a distinct role color. Put staff meetings and a private announcement channel in Officers and Staff.
+
 ## Private support and channel organization
 
 - Open and close private support tickets through DOLPHIN in `#get-help`.

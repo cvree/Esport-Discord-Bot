@@ -22,6 +22,12 @@ Treat Discord participation, self-described identity, verified club membership, 
 - Give confirmed Tabletop Games Club officers the **Tabletop Games Club** role after they join. It gives access to **#tabletop-games-club** under Club Collaboration. Give the **Esports Staff** role to esports staff who need the staff area and meeting forum.
 - Use **#media-planning** for assignments, **#media-drafts** for review, and **#club-photos** for photos shared with staff. Get permission before publishing.
 
+### Game posts and meetings
+
+- Open the **Game cards** section of the [local preview](../preview/index.html#art) and download the matching graphic. Put the game, time, and RSVP or tryout link in the message text so members can read it without opening the image.
+- Start one **#staff-meetings** forum post per meeting. Use **Agenda** before the meeting and leave decisions, an owner, and a due date in the post afterward. Use **#staff-announcements** for deadlines, schedule changes, and decisions that staff need to see.
+- The eight supplied game images carry through to the Discord game picker, forum tags, and cards. The other cards use [Noto Emoji artwork](https://github.com/googlefonts/noto-emoji/tree/3f09871afd5de7289104b2feb6192f5c196af32a/2D/png/128) with the included [Apache 2.0 license](../graphics/source/game-icons/Apache-2.0.txt) and [artwork notice](../graphics/source/game-icons/LICENSE-Noto-Emoji.txt). Render the editable layouts with `python -m graphics.source.game_cards` from the project folder.
+
 ## Raid response checklist
 
 1. Open **Safety Setup** or an Activity Alert and pause invite joins and, when indicated, server DMs. Alert the owner and moderators in **#moderation-alerts**.

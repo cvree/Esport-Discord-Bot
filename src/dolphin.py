@@ -42,7 +42,7 @@ def format_embed(title, description):
     return discord.Embed(title=title, description=description, color=0x168EFF)
 
 
-def group_embed(group):
+def group_embed(group, image=None):
     players = ", ".join(f"<@{uid}>" for uid in group["players"]) or "Open spots available"
     body = f"**{group['pace']} · {discord.utils.escape_markdown(group['mode'])}**\n"
     body += f"Host: <@{group['owner']}> · Starts <t:{group['start_at']}:f>\n"
@@ -53,7 +53,21 @@ def group_embed(group):
     item = format_embed(group["game"] + (" · Closed" if group["inactive"] else " · Looking for group"), body)
     item.add_field(name=f"Joined · {len(group['players'])}/{group['slots']}", value=players, inline=False)
     item.set_footer(text=f"DOLPHIN lobby {group['id']}")
+    if image:
+        item.set_image(url=image)
     return item
+
+
+def lobby_image(message):
+    urls = [embed.image.url for embed in message.embeds] + [file.url for file in message.attachments]
+    for url in filter(None, urls):
+        parsed = urlsplit(url)
+        filename = parsed.path.rsplit("/", 1)[-1]
+        if (parsed.scheme == "https" and parsed.hostname in {"cdn.discordapp.com", "media.discordapp.net"}
+                and parsed.path.startswith("/attachments/") and filename.startswith("game-")
+                and filename.endswith(".png")):
+            return parsed._replace(query="", fragment="").geturl()
+    return None
 
 
 class TargetCommands(app_commands.CommandTree):
@@ -113,7 +127,8 @@ class LobbyView(discord.ui.View):
                 return
             group = self.bot.store.get(self.group)
             try:
-                await interaction.message.edit(embed=group_embed(group), allowed_mentions=NO_MENTIONS,
+                await interaction.message.edit(embed=group_embed(group, lobby_image(interaction.message)),
+                                               allowed_mentions=NO_MENTIONS,
                                                view=LobbyView(self.bot, self.group, disabled=group["inactive"]))
             except discord.HTTPException:
                 result += " The public card couldn’t be refreshed."
@@ -219,7 +234,8 @@ class Dolphin(discord.Client):
                 try:
                     channel = await self.mapped_channel("looking-for-group")
                     post = await channel.fetch_message(message)
-                    await post.edit(embed=group_embed(self.store.get(group)), allowed_mentions=NO_MENTIONS,
+                    await post.edit(embed=group_embed(self.store.get(group), lobby_image(post)),
+                                    allowed_mentions=NO_MENTIONS,
                                     view=LobbyView(self, group, disabled=True))
                 except discord.NotFound:
                     pass
@@ -304,12 +320,18 @@ def register(bot):
     def command(name, description):
         return tree.command(name=name, description=description, guild=GUILD_OBJECT)
 
-    async def reply(interaction, title, content, *, fields=None, view=None):
+    async def reply(interaction, title, content, *, fields=None, view=None, art=None):
         item = format_embed(title, content)
         for field in fields or []:
             item.add_field(**field, inline=False)
+        assets = {}
+        if art:
+            file = ROOT / "graphics/export" / f"{art}.png"
+            if file.is_file():
+                item.set_image(url=f"attachment://{file.name}")
+                assets["file"] = discord.File(file, description=title)
         try:
-            await interaction.response.send_message(embed=item, ephemeral=True, view=view)
+            await interaction.response.send_message(embed=item, ephemeral=True, view=view, **assets)
         except AttributeError:
             # discord.py marks this response done after Discord accepts it and
             # before it decodes the returned message. Plain replies need no
@@ -362,11 +384,12 @@ def register(bot):
     async def teams(interaction: discord.Interaction):
         await reply(interaction, "Competitive Teams",
                     ", ".join(g["name"] for g in cfg["competitive"]) + " · "
-                    f"<#{bot.channel_ids['team-information']}>")
+                    f"<#{bot.channel_ids['team-information']}>", art="team-games")
 
     @command("tryouts", "Find official tryout announcements.")
     async def tryouts(interaction: discord.Interaction):
-        await reply(interaction, "Tryouts", f"See <#{bot.channel_ids['tryouts']}> for confirmed dates and details.")
+        await reply(interaction, "Tryouts", f"See <#{bot.channel_ids['tryouts']}> for confirmed dates and details.",
+                    art="team-games")
 
     @command("socials", "Get the club website and social links.")
     async def socials(interaction: discord.Interaction):
@@ -413,7 +436,8 @@ def register(bot):
         if not games:
             await reply(interaction, "Pick your games", "Choose a game in **Channels & Roles** and try again.")
             return
-        await reply(interaction, "Game pick", random.choice(games))
+        game = random.choice(games)
+        await reply(interaction, game, "", art=game_roles[game])
 
     @command("coinflip", "Flip a coin to settle a friendly choice.")
     async def coinflip(interaction: discord.Interaction):
@@ -433,9 +457,17 @@ def register(bot):
                                                 file=discord.File(chosen), ephemeral=True)
 
     @command("meta", "Find game discussions.")
-    async def meta(interaction: discord.Interaction):
-        await reply(interaction, "Game resources",
-                    f"Ask for tips or share updates in <#{bot.channel_ids['game-forum']}>.")
+    @app_commands.autocomplete(game=suggest_game)
+    async def meta(interaction: discord.Interaction, game: str | None = None):
+        selected = next((name for name in names if game and name.casefold() == game.strip().casefold()), None)
+        if game and selected is None:
+            raise ValueError("Choose a game from the list.")
+        forum_id = bot.channel_ids.get("game-forum")
+        if forum_id and isinstance(bot.get_channel(forum_id), discord.ForumChannel):
+            content = f"Ask for tips or share updates in <#{forum_id}>. Choose the game’s tag."
+        else:
+            content = f"Find other players in <#{bot.channel_ids['looking-for-group']}>."
+        await reply(interaction, selected or "Game resources", content, art=game_roles.get(selected))
 
     async def publish(interaction, game, mode, pace, rank, count, time, description, notify):
         game = next((name for name in names if name.casefold() == game.strip().casefold()), None)
@@ -459,9 +491,13 @@ def register(bot):
                         (f"ping:member:{interaction.user.id}", bot.settings["ping_per_member_seconds"]))
                     if not cooldown:
                         ping = role
+            file = ROOT / "graphics/export" / f"{game_roles[game]}.png"
+            artwork = file.is_file() and channel.permissions_for(interaction.guild.me).attach_files
+            attachments = {"file": discord.File(file, description=f"{game} game card")} if artwork else {}
             post = await channel.send(content=ping.mention if ping else None,
                                       allowed_mentions=discord.AllowedMentions(roles=[ping]) if ping else NO_MENTIONS,
-                                      embed=group_embed(bot.store.get(group)), view=LobbyView(bot, group))
+                                      embed=group_embed(bot.store.get(group), f"attachment://{file.name}" if artwork else None),
+                                      view=LobbyView(bot, group), **attachments)
         except (discord.HTTPException, ValueError):
             bot.store.discard(group)
             raise
