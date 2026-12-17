@@ -2,7 +2,6 @@
 
 import argparse
 import asyncio
-from datetime import UTC, datetime
 import logging
 from pathlib import Path
 import random
@@ -19,6 +18,7 @@ from src import instagram
 from src.lfg import ClubStore, cleaned
 from src.model import BUILDER, GUILD, ROOT, SNOWFLAKE, load_config, officer_fields, read_json
 from src.resources import SOCIAL_LINKS
+from src.role_picker import PICKER_KEY, RolePicker
 from src.tickets import TicketDesk
 
 GUILD_OBJECT = discord.Object(id=int(GUILD))
@@ -40,34 +40,6 @@ def public_clip(raw):
 
 def format_embed(title, description):
     return discord.Embed(title=title, description=description, color=0x168EFF)
-
-
-def group_embed(group, image=None):
-    players = ", ".join(f"<@{uid}>" for uid in group["players"]) or "Open spots available"
-    body = f"**{group['pace']} · {discord.utils.escape_markdown(group['mode'])}**\n"
-    body += f"Host: <@{group['owner']}> · Starts <t:{group['start_at']}:f>\n"
-    if group["rank"]:
-        body += "Experience: " + discord.utils.escape_markdown(group["rank"]) + "\n"
-    if group["description"]:
-        body += "\n" + discord.utils.escape_markdown(group["description"]) + "\n"
-    item = format_embed(group["game"] + (" · Closed" if group["inactive"] else " · Looking for group"), body)
-    item.add_field(name=f"Joined · {len(group['players'])}/{group['slots']}", value=players, inline=False)
-    item.set_footer(text=f"DOLPHIN lobby {group['id']}")
-    if image:
-        item.set_image(url=image)
-    return item
-
-
-def lobby_image(message):
-    urls = [embed.image.url for embed in message.embeds] + [file.url for file in message.attachments]
-    for url in filter(None, urls):
-        parsed = urlsplit(url)
-        filename = parsed.path.rsplit("/", 1)[-1]
-        if (parsed.scheme == "https" and parsed.hostname in {"cdn.discordapp.com", "media.discordapp.net"}
-                and parsed.path.startswith("/attachments/") and filename.startswith("game-")
-                and filename.endswith(".png")):
-            return parsed._replace(query="", fragment="").geturl()
-    return None
 
 
 class TargetCommands(app_commands.CommandTree):
@@ -96,45 +68,6 @@ class TargetCommands(app_commands.CommandTree):
             await interaction.response.send_message(message, ephemeral=True)
 
 
-class LobbyView(discord.ui.View):
-    def __init__(self, bot, group, *, disabled=False):
-        super().__init__(timeout=None)
-        self.bot = bot
-        self.group = group
-        for action, style in (("join", discord.ButtonStyle.primary), ("leave", discord.ButtonStyle.secondary),
-                              ("close", discord.ButtonStyle.secondary)):
-            button = discord.ui.Button(label=action.title(), style=style, disabled=disabled,
-                                       custom_id=f"csuci:lfg:{group}:{action}")
-            async def callback(interaction, choice=action):
-                await self.click(interaction, choice)
-            button.callback = callback
-            self.add_item(button)
-
-    async def click(self, interaction, choice):
-        if interaction.guild_id != int(GUILD) or interaction.channel_id != self.bot.channel_ids["looking-for-group"]:
-            await interaction.response.send_message("That lobby belongs to staging.", ephemeral=True)
-            return
-        await interaction.response.defer(ephemeral=True, thinking=True)
-        async with self.bot.group_lock:
-            group = self.bot.store.get(self.group)
-            if not group or group["message"] != interaction.message.id:
-                await interaction.followup.send("This lobby is no longer active.", ephemeral=True)
-                return
-            try:
-                result = self.bot.store.act(self.group, interaction.user.id, choice)
-            except ValueError as error:
-                await interaction.followup.send(str(error), ephemeral=True)
-                return
-            group = self.bot.store.get(self.group)
-            try:
-                await interaction.message.edit(embed=group_embed(group, lobby_image(interaction.message)),
-                                               allowed_mentions=NO_MENTIONS,
-                                               view=LobbyView(self.bot, self.group, disabled=group["inactive"]))
-            except discord.HTTPException:
-                result += " The public card couldn’t be refreshed."
-        await interaction.followup.send(result, ephemeral=True)
-
-
 class TriviaView(discord.ui.View):
     def __init__(self, user, row):
         super().__init__(timeout=90)
@@ -157,7 +90,8 @@ class TriviaView(discord.ui.View):
 class Dolphin(discord.Client):
     def __init__(self, settings, ids, roles, expected_id, sync=False):
         voice = settings["enable_temporary_voice"]
-        super().__init__(intents=discord.Intents(guilds=True, voice_states=voice), allowed_mentions=NO_MENTIONS)
+        super().__init__(intents=discord.Intents(guilds=True, voice_states=voice, guild_reactions=True),
+                         allowed_mentions=NO_MENTIONS)
         self.tree = TargetCommands(self)
         self.cfg = load_config()
         self.settings = settings
@@ -165,9 +99,9 @@ class Dolphin(discord.Client):
         self.channel_ids = ids
         self.role_ids = roles
         self.store = ClubStore(ROOT / ".local/community.sqlite3")
-        self.group_lock = asyncio.Lock()
         self.voice_lock = asyncio.Lock()
         self.tickets = TicketDesk(self)
+        self.role_picker = RolePicker(self)
         register(self)
 
     async def setup_hook(self):
@@ -177,8 +111,6 @@ class Dolphin(discord.Client):
         registered = self.tree.get_commands(guild=GUILD_OBJECT)
         if {c.name for c in registered} != set(COMMANDS):
             raise RuntimeError("The DOLPHIN command catalog failed validation.")
-        for group, message in self.store.active_message_ids():
-            self.add_view(LobbyView(self, group), message_id=message)
         self.add_view(self.tickets.open_button)
         self.add_view(self.tickets.close_button)
         if self.sync:
@@ -193,6 +125,18 @@ class Dolphin(discord.Client):
             await self.tickets.publish_panel()
         except (discord.DiscordException, ValueError, KeyError) as error:
             logging.getLogger("dolphin").warning("Ticket panel could not start (%s)", type(error).__name__)
+        try:
+            await self.role_picker.publish()
+            if self.role_picker.messages:
+                print(f"DOLPHIN role picker is ready with {len(self.role_picker.messages)} panels.", flush=True)
+        except (discord.DiscordException, ValueError, KeyError) as error:
+            logging.getLogger("dolphin").warning("Role picker could not start (%s)", type(error).__name__)
+
+    async def on_raw_reaction_add(self, payload):
+        await self.role_picker.react(payload, adding=True)
+
+    async def on_raw_reaction_remove(self, payload):
+        await self.role_picker.react(payload, adding=False)
 
     async def mapped_channel(self, key):
         cid = self.channel_ids[key]
@@ -229,19 +173,6 @@ class Dolphin(discord.Client):
 
     @tasks.loop(seconds=50)
     async def sweep(self):
-        async with self.group_lock:
-            for group, message in self.store.expired_posts():
-                try:
-                    channel = await self.mapped_channel("looking-for-group")
-                    post = await channel.fetch_message(message)
-                    await post.edit(embed=group_embed(self.store.get(group), lobby_image(post)),
-                                    allowed_mentions=NO_MENTIONS,
-                                    view=LobbyView(self, group, disabled=True))
-                except discord.NotFound:
-                    pass
-                except discord.HTTPException:
-                    continue
-                self.store.mark_expired(group)
         if self.settings["enable_temporary_voice"]:
             guild = self.get_guild(int(GUILD))
             if guild:
@@ -344,14 +275,18 @@ def register(bot):
         if delay:
             raise ValueError(f"Try again in {delay} seconds.")
 
+    def picker_channel():
+        picker = bot.channel_ids.get(PICKER_KEY)
+        return f"<#{picker}>" if picker else "**Channels & Roles**"
+
     @command("help", "See your games, useful channels and DOLPHIN commands.")
     async def help_command(interaction: discord.Interaction):
         name = discord.utils.escape_mentions(discord.utils.escape_markdown(interaction.user.display_name))
         preferences = game_preferences(game_roles, bot.role_ids, interaction.user)
         games = (f"**Your games** · {', '.join(preferences)}"
-                 if preferences else "Pick your games in **Channels & Roles**.")
+                 if preferences else f"Pick your games in {picker_channel()}.")
         await reply(interaction, f"Hi {name}!", games + "\n" +
-                    f"<#{bot.channel_ids['looking-for-group']}> · <#{bot.channel_ids['event-announcements']}>",
+                    f"<#{bot.channel_ids['event-announcements']}>",
                     fields=[{"name": "Commands", "value": " ".join(f"`/{name}`" for name in COMMANDS)}])
 
     @command("lounge", "Get official CSUCI Esports Lounge hours and directions.")
@@ -417,12 +352,12 @@ def register(bot):
         await interaction.followup.send("Clip shared.", ephemeral=True)
 
     @command("randomgame", "Pick a game at random.")
-    @app_commands.describe(my_games="Pick only from the games you chose in Channels & Roles")
+    @app_commands.describe(my_games="Pick only from your game roles")
     async def random_game(interaction: discord.Interaction, my_games: bool = False):
         pool = game_preferences(game_roles, bot.role_ids, interaction.user) if my_games else names
         games = [name for name in pool if name != "Other Games"]
         if not games:
-            await reply(interaction, "Pick your games", "Choose a game in **Channels & Roles** and try again.")
+            await reply(interaction, "Pick your games", f"Choose a game in {picker_channel()} and try again.")
             return
         game = random.choice(games)
         await reply(interaction, game, "", art=game_roles[game])
@@ -454,7 +389,10 @@ def register(bot):
         if forum_id and isinstance(bot.get_channel(forum_id), discord.ForumChannel):
             content = f"Ask for tips or share updates in <#{forum_id}>. Choose the game’s tag."
         else:
-            content = f"Find other players in <#{bot.channel_ids['looking-for-group']}>."
+            game = game_roles.get(selected, "").removeprefix("game-")
+            game = {"super-smash-bros": "smash", "other-games": "variety-games"}.get(game, game)
+            destination = bot.channel_ids.get(game) or bot.channel_ids.get("general")
+            content = f"Find tips and share your own in <#{destination}>." if destination else f"Pick a game in {picker_channel()}."
         await reply(interaction, selected or "Game resources", content, art=game_roles.get(selected))
 
 def main():

@@ -413,6 +413,193 @@
       "capture": "@role:csuci-staff-faculty"
     },
     {
+      "label": "Create role She / Her",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "She / Her",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:she-her"
+    },
+    {
+      "label": "Create role He / Him",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "He / Him",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:he-him"
+    },
+    {
+      "label": "Create role They / Them",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "They / Them",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:they-them"
+    },
+    {
+      "label": "Create role Any Pronouns",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Any Pronouns",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:any-pronouns"
+    },
+    {
+      "label": "Create role Ask Me",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Ask Me",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:ask-me"
+    },
+    {
+      "label": "Create role Social Feed",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Social Feed",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:social-feed"
+    },
+    {
+      "label": "Create role Members",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Members",
+        "permissions": "0",
+        "hoist": true,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:members"
+    },
+    {
+      "label": "Create role Bots",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Bots",
+        "permissions": "0",
+        "hoist": true,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:bots"
+    },
+    {
+      "label": "Create role Esports Staff",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Esports Staff",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 8053186,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:esports-staff"
+    },
+    {
+      "label": "Create role Tabletop Games Club",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Tabletop Games Club",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:tabletop-games-club"
+    },
+    {
+      "label": "Create role DOLPHIN Role Picker",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "DOLPHIN Role Picker",
+        "permissions": "268435456",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:role-picker-service"
+    },
+    {
       "label": "Create role Game · Overwatch",
       "method": "POST",
       "route": "/guilds/1582189447003246694/roles",
@@ -736,23 +923,6 @@
       "capture": "@role:game-night-alerts"
     },
     {
-      "label": "Create role Looking for Group",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Looking for Group",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:looking-for-group"
-    },
-    {
       "label": "Create role Content Creator Opportunities",
       "method": "POST",
       "route": "/guilds/1582189447003246694/roles",
@@ -768,176 +938,6 @@
         }
       },
       "capture": "@role:content-creator-opportunities"
-    },
-    {
-      "label": "Create role She / Her",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "She / Her",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:she-her"
-    },
-    {
-      "label": "Create role He / Him",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "He / Him",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:he-him"
-    },
-    {
-      "label": "Create role They / Them",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "They / Them",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:they-them"
-    },
-    {
-      "label": "Create role Any Pronouns",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Any Pronouns",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:any-pronouns"
-    },
-    {
-      "label": "Create role Ask Me",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Ask Me",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:ask-me"
-    },
-    {
-      "label": "Create role Social Feed",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Social Feed",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:social-feed"
-    },
-    {
-      "label": "Create role Members",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Members",
-        "permissions": "0",
-        "hoist": true,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:members"
-    },
-    {
-      "label": "Create role Bots",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Bots",
-        "permissions": "0",
-        "hoist": true,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:bots"
-    },
-    {
-      "label": "Create role Esports Staff",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Esports Staff",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 8053186,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:esports-staff"
-    },
-    {
-      "label": "Create role Tabletop Games Club",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/roles",
-      "body": {
-        "name": "Tabletop Games Club",
-        "permissions": "0",
-        "hoist": false,
-        "mentionable": false,
-        "colors": {
-          "primary_color": 0,
-          "secondary_color": null,
-          "tertiary_color": null
-        }
-      },
-      "capture": "@role:tabletop-games-club"
     },
     {
       "label": "Upload emoji big_grin",
@@ -1481,6 +1481,87 @@
         "type": 0
       },
       "capture": "@channel:welcome"
+    },
+    {
+      "label": "Create text pick-your-roles",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "pick-your-roles",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "563327910545472"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:event-coordinator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "274877909056",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:start-here",
+        "topic": "React to choose games, events and updates. Remove your reaction anytime to drop its role.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:pick-your-roles"
     },
     {
       "label": "Create text join-the-club",
@@ -2185,27 +2266,6 @@
         "type": 0
       },
       "capture": "@channel:general"
-    },
-    {
-      "label": "Create text looking-for-group",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "looking-for-group",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "562949953421312",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:community",
-        "topic": "Post a game, mode, players needed, and time. React 🙋 or reply to join.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:looking-for-group"
     },
     {
       "label": "Create text gaming-clips",
@@ -6288,7 +6348,7 @@
           }
         ],
         "parent_id": "@category:games",
-        "topic": "Browse by game tag. Use #looking-for-group to recruit players.",
+        "topic": "Browse by game tag for updates, tips and discussions.",
         "nsfw": false,
         "available_tags": [
           {
@@ -6563,28 +6623,32 @@
           "position": 0
         },
         {
-          "id": "@channel:join-the-club",
+          "id": "@channel:pick-your-roles",
           "position": 1
         },
         {
-          "id": "@channel:rules",
+          "id": "@channel:join-the-club",
           "position": 2
         },
         {
-          "id": "@channel:resources",
+          "id": "@channel:rules",
           "position": 3
         },
         {
-          "id": "@channel:meet-the-crew",
+          "id": "@channel:resources",
           "position": 4
         },
         {
-          "id": "@channel:socials",
+          "id": "@channel:meet-the-crew",
           "position": 5
         },
         {
-          "id": "@channel:faq",
+          "id": "@channel:socials",
           "position": 6
+        },
+        {
+          "id": "@channel:faq",
+          "position": 7
         },
         {
           "id": "@channel:announcements",
@@ -6611,28 +6675,24 @@
           "position": 1
         },
         {
-          "id": "@channel:looking-for-group",
+          "id": "@channel:gaming-clips",
           "position": 2
         },
         {
-          "id": "@channel:gaming-clips",
+          "id": "@channel:media-and-memes",
           "position": 3
         },
         {
-          "id": "@channel:media-and-memes",
+          "id": "@channel:game-night-chat",
           "position": 4
         },
         {
-          "id": "@channel:game-night-chat",
+          "id": "@channel:suggestions",
           "position": 5
         },
         {
-          "id": "@channel:suggestions",
-          "position": 6
-        },
-        {
           "id": "@channel:self-promo",
-          "position": 7
+          "position": 6
         },
         {
           "id": "@channel:lounge-updates",
@@ -7049,12 +7109,12 @@
           {
             "title": "Welcome to CSUCI Esports!",
             "color": 1478399,
-            "description": "👋 Wave, react, or send a sticker when someone joins.\n\n🎮 **Pick your games**\nOpen **Channels & Roles** in the server sidebar, then choose every game you play. You can change your picks anytime.\n<:game_overwatch:@emoji:game_overwatch> Overwatch  <:game_deadlock:@emoji:game_deadlock> Deadlock  <:game_marvel_rivals:@emoji:game_marvel_rivals> Marvel Rivals  <:game_valorant:@emoji:game_valorant> VALORANT  <:game_smash:@emoji:game_smash> Smash  🕹️ Variety Games\n\n💬 Say hi in [[introductions]], chat in [[general]], or find teammates in [[looking-for-group]].",
+            "description": "👋 Wave, react, or send a sticker when someone joins.\n\n🎮 **Make the server yours**\nTap reactions in [[pick-your-roles]] to pick your games and alerts. You can also change your choices in **Channels & Roles**.\n<:game_overwatch:@emoji:game_overwatch> Overwatch  <:game_deadlock:@emoji:game_deadlock> Deadlock  <:game_marvel_rivals:@emoji:game_marvel_rivals> Marvel Rivals  <:game_valorant:@emoji:game_valorant> VALORANT  <:game_smash:@emoji:game_smash> Smash  🕹️ Variety Games\n\n💬 Say hi in [[introductions]] or join the conversation in [[general]].",
             "image": {
               "url": "attachment://welcome.png"
             },
             "footer": {
-              "text": "CSUCI resource · welcome · 1c32b234df399e83a9"
+              "text": "CSUCI resource · welcome · a6d78701ef5f5e4448"
             }
           }
         ],
@@ -7081,7 +7141,7 @@
             ]
           }
         ],
-        "nonce": "1c32b234df399e83a9",
+        "nonce": "a6d78701ef5f5e4448",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7093,6 +7153,43 @@
       },
       "file": "graphics\\export\\channel-intros\\welcome.png",
       "sha256": "d0a27e2312f6efad5e9912aa4dd706f2512ae56bf77176fd7a926bb1db4ca0f3",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Pick your roles",
+      "method": "POST",
+      "route": "/channels/@channel:pick-your-roles/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Pick your roles",
+            "color": 1478399,
+            "description": "🎮 **Games** — React to the games you play.\n📣 **Events and alerts** — Pick the updates you want.\n\nTap a reaction below its list to add the role. Tap it again to remove the role. You can make the same choices in **Channels & Roles**.",
+            "image": {
+              "url": "attachment://pick-your-roles.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · pick-your-roles · ba8cfc5c074fad5427"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "ba8cfc5c074fad5427",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "pick-your-roles.png",
+            "description": "Pick your roles"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\pick-your-roles.png",
+      "sha256": "ea2772522722491ab37f503b5e0a63e13d82a205f3e036cac6128980f2a4973e",
       "upload": "message"
     },
     {
@@ -7444,12 +7541,12 @@
           {
             "title": "FAQ",
             "color": 1478399,
-            "description": "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].",
+            "description": "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**How do I pick games or alerts?** React in [[pick-your-roles]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].",
             "image": {
               "url": "attachment://faq.png"
             },
             "footer": {
-              "text": "CSUCI resource · faq · 21de473b6b4315e0ab"
+              "text": "CSUCI resource · faq · a010277c7fdcd394c6"
             }
           }
         ],
@@ -7458,7 +7555,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "21de473b6b4315e0ab",
+        "nonce": "a010277c7fdcd394c6",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7469,7 +7566,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\faq.png",
-      "sha256": "e8378b36e6b1a3d06a0124d80036568087722b31776eaad43ac27e5f83d85c10",
+      "sha256": "f56721b78ef55dfdcfe3fd00701acdb2e283c79747a2d0fd1582bd104df8ebe3",
       "upload": "message"
     },
     {
@@ -8038,43 +8135,6 @@
       "upload": "message"
     },
     {
-      "label": "Post resource: Looking for Group",
-      "method": "POST",
-      "route": "/channels/@channel:looking-for-group/messages",
-      "body": {
-        "embeds": [
-          {
-            "title": "Looking for Group",
-            "color": 1478399,
-            "description": "🎮 Post the game, mode, number of players, and time with your time zone.\n🙋 React or reply if you’d like to join.",
-            "image": {
-              "url": "attachment://looking-for-group.png"
-            },
-            "footer": {
-              "text": "CSUCI resource · looking-for-group · a87b710b384aa63543"
-            }
-          }
-        ],
-        "allowed_mentions": {
-          "parse": [],
-          "replied_user": false
-        },
-        "components": [],
-        "nonce": "a87b710b384aa63543",
-        "enforce_nonce": true,
-        "attachments": [
-          {
-            "id": 0,
-            "filename": "looking-for-group.png",
-            "description": "Looking for Group"
-          }
-        ]
-      },
-      "file": "graphics\\export\\channel-intros\\looking-for-group.png",
-      "sha256": "6f11f379ea12837fb4eea55c29d17f009564385e78febd41b6cf22b5f1feb464",
-      "upload": "message"
-    },
-    {
       "label": "Post resource: Music Requests",
       "method": "POST",
       "route": "/channels/@channel:music-requests/messages",
@@ -8434,7 +8494,7 @@
                 "emoji_name": "🎮",
                 "emoji_animated": false,
                 "channel_ids": [
-                  "@channel:looking-for-group"
+                  "@channel:general"
                 ],
                 "role_ids": []
               },
@@ -8617,20 +8677,6 @@
                 "role_ids": [
                   "@role:content-creator-opportunities"
                 ]
-              },
-              {
-                "id": "100000000000000508",
-                "title": "Looking for group",
-                "description": "Opt in to this notification category.",
-                "emoji_id": null,
-                "emoji_name": "👥",
-                "emoji_animated": false,
-                "channel_ids": [
-                  "@channel:looking-for-group"
-                ],
-                "role_ids": [
-                  "@role:looking-for-group"
-                ]
               }
             ],
             "id": "100000000000000500",
@@ -8713,7 +8759,7 @@
           "@channel:socials",
           "@channel:introductions",
           "@channel:general",
-          "@channel:looking-for-group",
+          "@channel:pick-your-roles",
           "@channel:lounge-chat",
           "@channel:get-help",
           "@channel:game-night-chat"
@@ -8721,5 +8767,5 @@
       }
     }
   ],
-  "approval": "a4db2e6bd9474da88e36fc0fa55a0e6ea8f981da7a2cd5d2175dc4cbd94d361c"
+  "approval": "bf4b904196a81ba4becc74da9ba3713e2abd7f30dee5eb3b04f64e4a151ba04a"
 }

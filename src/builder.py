@@ -13,10 +13,11 @@ import sys
 from urllib.parse import quote
 
 from src.credentials import load_token
-from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
+from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
                        ROOT, SNOWFLAKE, TICKET_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
 from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, embed, resources
+from src.role_picker import PICKER_KEY, PICKER_ROLE, panel_options
 from src.rest import APIError, Rest
 
 BASE = f"/guilds/{GUILD}"
@@ -27,6 +28,7 @@ SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
 COMMUNITY_LIVE = ROOT / ".local" / "community-plan.json"
+ROLE_PICKER_LIVE = ROOT / ".local" / "role-picker-plan.json"
 JOCKIE_MUSIC = "411916947773587456"
 WELCOME_SWAP = "welcome-channel-swap"
 SUPPRESS_JOIN_NOTICES = (1 << 0) | (1 << 3)
@@ -270,13 +272,48 @@ def inspect_community(rest, cfg):
     channels = rest.request("GET", BASE + "/channels")
     roles = rest.request("GET", BASE + "/roles")
     landing, chat = welcome_pair(guild, channels)
-    keys = ("music-requests", "looking-for-group", "music-voice",
+    keys = ("music-requests", "music-voice",
             *(spec["key"] for spec in channel_map(cfg).values() if spec["type"] == 2 and "practice" in spec["key"]))
     messages = inspect_messages(rest, cfg, channels, keys)
     messages["welcome"] = inspect_channel_messages(rest, landing, ("general", "welcome"))
     messages["general"] = inspect_channel_messages(rest, chat, ("general", "welcome"))
     return {"guild": guild, "roles": roles, "channels": channels, "messages": messages,
             "music_bot_installed": jockie_installed(rest), "emojis": rest.request("GET", BASE + "/emojis")}
+
+
+def inspect_role_picker(rest, cfg):
+    snapshot = inspect_support(rest, cfg)
+    snapshot["member_roles"] = rest.request("GET", BASE + f"/members/{cfg['dolphin_id']}")["roles"]
+    snapshot["emojis"] = rest.request("GET", BASE + "/emojis")
+    channels = snapshot["channels"]
+    snapshot["messages"] = inspect_messages(rest, cfg, channels, ("welcome", "faq", PICKER_KEY))
+    retiring = choose(channels, "looking-for-group", lambda row: row["type"] == 0)
+    if retiring:
+        posts = rest.request("GET", f"/channels/{retiring['id']}/messages?limit=100")
+        snapshot["retiring_channel"] = {"id": retiring["id"], "posts": len(posts),
+                                       "member_posts": sum(not p["author"].get("bot") for p in posts)}
+    return snapshot
+
+
+def picker_scope_is_safe(roles, service_id, eligible_ids):
+    ordered = sorted((row for row in roles if row["id"] != GUILD and not row.get("managed")), key=role_rank)
+    cutoff = len(eligible_ids)
+    return (len(ordered) > cutoff and ordered[cutoff]["id"] == service_id
+            and {row["id"] for row in ordered[:cutoff]} == set(eligible_ids)
+            and all(not row.get("managed") and int(row["permissions"]) == 0 for row in ordered[:cutoff]))
+
+
+def picker_role_positions(roles, service_id, eligible):
+    ordered = sorted((row for row in roles if row["id"] != GUILD), key=role_rank)
+    moving = {*eligible, service_id}
+    last = max(index for index, row in enumerate(ordered) if row["id"] in moving)
+    low = ordered[:last + 1]
+    protected = [row["id"] for row in low if row["id"] not in moving and not row.get("managed")]
+    slots = [index for index, row in enumerate(low, 1) if not row.get("managed")]
+    if not any(row["id"] == service_id for row in low):
+        slots.append(len(low) + 1)
+    return [{"id": role, "position": position}
+            for role, position in zip([*eligible, service_id, *protected], slots, strict=True)]
 
 
 def jockie_installed(rest):
@@ -417,6 +454,9 @@ class Planner:
         if spec["policy"] == "ticket" and (dolphin := self.cfg.get("dolphin_id")):
             desired["permission_overwrites"].append({"id": dolphin, "type": 1,
                                                        "allow": str(TICKET_BOT), "deny": "0"})
+        if key == PICKER_KEY and (dolphin := self.cfg.get("dolphin_id")):
+            desired["permission_overwrites"].append({"id": dolphin, "type": 1,
+                                                       "allow": str(PICKER_BOT), "deny": "0"})
         if key == "socials" and found:
             direct_access = {"id": STREAMCORD, "type": 1, "allow": str(STREAMCORD_POSTING), "deny": "0"}
             installed = any((role.get("tags") or {}).get("bot_id") == STREAMCORD for role in self.s["roles"])
@@ -838,12 +878,14 @@ class Planner:
         if flags & SUPPRESS_JOIN_NOTICES:
             self.add("Turn on join notices and their sticker reply button", "PATCH", BASE,
                      {"system_channel_flags": flags & ~SUPPRESS_JOIN_NOTICES})
-        for key in ("introductions", "looking-for-group", "music-requests"):
+        for key in ("introductions", PICKER_KEY, "music-requests"):
             channel = find_channel(rows, specs[key])
+            if key == PICKER_KEY and not channel:
+                continue
             if not channel:
                 raise ValueError(f"Find the existing #{key} before applying the update.")
             self.channels[key] = channel["id"]
-            if key != "introductions" and channel.get("topic") != specs[key]["topic"]:
+            if key == "music-requests" and channel.get("topic") != specs[key]["topic"]:
                 self.add(f"Update the #{key} topic", "PATCH", f"/channels/{channel['id']}", {"topic": specs[key]["topic"]})
         voice = ([(spec["key"], key) for key in team_keys for spec in categories[key]["channels"] if spec["type"] == 2]
                  + [("music-voice", "play-together")])
@@ -862,10 +904,89 @@ class Planner:
                              f"/channels/{row['id']}/permissions/{JOCKIE_MUSIC}",
                              {field: value for field, value in access.items() if field != "id"})
         posts = channel_intro_posts(self.cfg)
-        self.messages(["welcome", "general", "looking-for-group", "music-requests", *(key for key, _ in voice)], templates=posts)
+        if PICKER_KEY not in self.channels:
+            title, body, art, buttons = posts["welcome"]
+            body = body.replace("Tap reactions in [[pick-your-roles]] to pick your games and alerts. "
+                                "You can also change your choices in **Channels & Roles**.",
+                                "Choose your games and alerts in **Channels & Roles**.")
+            posts["welcome"] = (title, body, art, buttons)
+        self.messages(["welcome", "general", "music-requests", *(key for key, _ in voice)], templates=posts)
         info = {"mode": "connected-community-update", "guild_id": GUILD, "icon_hash": guild.get("icon"),
                 "actions": self.actions, "music_bot_installed": jockie,
                 "activation": "DOLPHIN will restart and remove /lfg, /duo, and /kudos from this server."}
+        return dict(info, approval=digest(info))
+
+    def build_role_picker(self):
+        rows, live_roles = self.s["channels"], self.s["roles"]
+        specs = channel_map(self.cfg)
+        picker_roles = {key for _, _, options in panel_options(self.cfg) for _, key, _, _, _ in options}
+        service = choose(live_roles, PICKER_ROLE, lambda row: not row.get("managed"))
+        service_ref = service["id"] if service else "@role:role-picker-service"
+        for role in self.cfg["roles"]:
+            if role["key"] == "role-picker-service":
+                continue
+            found = choose(live_roles, role["name"], lambda row: not row.get("managed"))
+            if found:
+                self.roles[role["key"]] = found["id"]
+        rank_keys = {self.roles[key] for key in picker_roles}
+        eligible = [row["id"] for row in sorted(live_roles, key=role_rank) if row["id"] in rank_keys]
+        if any(int(role["permissions"]) for role in live_roles if role["id"] in rank_keys):
+            raise ValueError("A role-picker choice has guild permissions. Review its configuration.")
+        if not service:
+            self.add("Create the DOLPHIN role picker service role", "POST", BASE + "/roles",
+                     {"name": PICKER_ROLE, "permissions": "0", "hoist": False, "mentionable": False}, capture=service_ref)
+        if not picker_scope_is_safe(live_roles, service_ref, eligible):
+            self.add("Place the opt-in roles below DOLPHIN’s service role", "PATCH", BASE + "/roles",
+                     picker_role_positions(live_roles, service_ref, eligible))
+        guard = {"service": service_ref, "eligible": eligible}
+        if not service or int(service["permissions"]) != P["roles"]:
+            self.add("Allow the DOLPHIN service role to manage roles below it", "PATCH", BASE + f"/roles/{service_ref}",
+                     {"permissions": str(P["roles"])})
+            self.actions[-1]["role_scope"] = guard
+        if service_ref not in self.s["member_roles"]:
+            self.add("Assign the service role to DOLPHIN", "PUT", BASE + f"/members/{self.cfg['dolphin_id']}/roles/{service_ref}", None)
+            self.actions[-1]["role_scope"] = guard
+
+        start = choose(rows, "Start Here", lambda row: row["type"] == 4)
+        if not start:
+            raise ValueError("Find the Start Here category before deploying the role picker.")
+        self.channels.update({key: row["id"] for key, row in intro_channels(self.cfg, rows).items()})
+        self.channel(specs[PICKER_KEY], start["id"])
+        picker_id, welcome = self.channels[PICKER_KEY], self.channels["welcome"]
+        siblings = sorted((row for row in rows if row.get("parent_id") == start["id"] and row["type"] == 0),
+                          key=lambda row: (row["position"], int(row["id"])))
+        order = [row["id"] for row in siblings if row["id"] != picker_id]
+        order.insert(order.index(welcome) + 1, picker_id)
+        if order != [row["id"] for row in siblings]:
+            self.add("Place #pick-your-roles right below #welcome", "PATCH", BASE + "/channels",
+                     [{"id": cid, "position": index + siblings[0]["position"]} for index, cid in enumerate(order)])
+
+        old = self.s.get("retiring_channel")
+        old_id = old["id"] if old else None
+        active = self.s["onboarding"]
+        desired = onboarding_settings(active)
+        desired["default_channel_ids"] = list(dict.fromkeys(
+            [picker_id if cid == old_id else cid for cid in desired["default_channel_ids"]] + [picker_id]))
+        retired_role = choose(live_roles, "Looking for Group", lambda row: not row.get("managed"))
+        for prompt in desired["prompts"]:
+            if prompt["title"] == "What updates would you like?":
+                prompt["options"] = [opt for opt in prompt["options"] if opt["title"].casefold() != "looking for group"]
+            for opt in prompt["options"]:
+                if old_id in opt["channel_ids"]:
+                    opt["channel_ids"].remove(old_id)
+                    if not (opt["channel_ids"] or opt["role_ids"]):
+                        opt["channel_ids"] = [self.channels["general"]]
+        if normalize_onboarding(active) != normalize_onboarding(desired):
+            self.add("Show the role picker in Onboarding and clear Looking for Group links", "PUT", BASE + "/onboarding", desired)
+        self.messages(["welcome", "faq", PICKER_KEY], templates=channel_intro_posts(self.cfg))
+        if old:
+            self.add(f"Delete #looking-for-group ({old['posts']} recent posts, {old['member_posts']} by members)",
+                     "DELETE", f"/channels/{old_id}", None)
+        if retired_role:
+            self.add("Remove the retired Looking for Group notification role", "DELETE", BASE + f"/roles/{retired_role['id']}", None)
+        info = {"mode": "connected-role-picker", "guild_id": GUILD, "icon_hash": self.s["guild"].get("icon"),
+                "actions": self.actions, "retiring_channel": old,
+                "activation": "Restart DOLPHIN to publish and seed the game and alert reaction panels."}
         return dict(info, approval=digest(info))
 
     def build(self, *, live, icon=False):
@@ -959,6 +1080,11 @@ def execute(plan, planner, rest, *, deferred_colors=None):
         upload = action.get("upload")
         if file and hashlib.sha256(file.read_bytes()).hexdigest() != action["sha256"]:
             raise ValueError("An asset changed after the live dry run.")
+        if scope := action.get("role_scope"):
+            service = substitute(scope["service"], ids, planner.channels)
+            eligible = substitute(scope["eligible"], ids, planner.channels)
+            if not picker_scope_is_safe(rest.request("GET", BASE + "/roles"), service, eligible):
+                raise ValueError("Discord role order did not restrict the picker to its opt-in roles.")
         if upload in ("emoji", "icon"):
             field, mime = ("image", EMOJI_TYPES[file.suffix]) if upload == "emoji" else ("icon", "jpeg")
             body[field] = f"data:image/{mime};base64," + base64.b64encode(file.read_bytes()).decode()
@@ -1038,11 +1164,14 @@ def main():
                        help="Add or update introductions in existing text and voice chat channels.")
     scope.add_argument("--community-only", action="store_true",
                        help="Update the welcome swap, paired team voice rooms, and music setup.")
+    scope.add_argument("--role-picker-only", action="store_true",
+                       help="Deploy the Start Here role picker and retire the Looking for Group channel.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
     cfg = load_config()
-    scoped = args.emojis_only or args.support_only or args.presentation_only or args.channel_intros_only or args.community_only
+    scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
+                  args.community_only, args.role_picker_only))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1054,13 +1183,13 @@ def main():
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
     dolphin_setup = ROOT / ".local/dolphin.json"
-    if (not scoped or args.support_only) and dolphin_setup.exists():
+    if (not scoped or args.support_only or args.role_picker_only) and dolphin_setup.exists():
         dolphin = read_json(dolphin_setup)["application_id"]
         if dolphin == BUILDER or not SNOWFLAKE.fullmatch(dolphin):
             raise ValueError("Check the saved DOLPHIN application ID before applying channel permissions.")
         cfg["dolphin_id"] = dolphin
-    if args.support_only and "dolphin_id" not in cfg:
-        raise ValueError("Connect DOLPHIN before deploying the ticket channel.")
+    if (args.support_only or args.role_picker_only) and "dolphin_id" not in cfg:
+        raise ValueError("Connect DOLPHIN before deploying its channel.")
     token = load_token("builder")
     reader = Rest(token)
     live_file, read_snapshot = LIVE, inspect
@@ -1074,8 +1203,12 @@ def main():
         live_file, read_snapshot = CHANNEL_INTROS_LIVE, inspect_channel_intros
     elif args.community_only:
         live_file, read_snapshot = COMMUNITY_LIVE, inspect_community
+    elif args.role_picker_only:
+        live_file, read_snapshot = ROLE_PICKER_LIVE, inspect_role_picker
 
     def make_plan(planner):
+        if args.role_picker_only:
+            return planner.build_role_picker()
         if args.community_only:
             return planner.build_community_update()
         if args.channel_intros_only:
@@ -1097,12 +1230,16 @@ def main():
         remaining = make_plan(verified_planner)["actions"]
         if remaining != list(deferred_colors) or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
             raise ValueError("Discord verification found remaining changes or a changed server icon.")
-        if args.community_only and args.mode == "apply":
+        if (args.community_only or args.role_picker_only) and args.mode == "apply":
             verification_file = ROOT / ".local/verification.json"
             if verification_file.is_file():
                 previous = read_json(verification_file)
                 if previous.get("verified"):
                     previous["channels"].update(verified_planner.channels)
+                    if args.role_picker_only:
+                        previous["channels"].pop("looking-for-group", None)
+                        previous["roles"].pop("looking-for-group", None)
+                        previous["roles"].update(verified_planner.roles)
                     save_json(verification_file, previous)
         if deferred_colors:
             print(f"Discord verified all applied changes. {len(deferred_colors)} role color update(s) remain.")

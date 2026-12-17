@@ -48,12 +48,6 @@
     "copy": "New here? Share a nickname, a game you enjoy and what you hope to find here. You can skip any detail. Glad you’re here."
   },
   {
-    "title": "Looking for Group",
-    "art": "lfg",
-    "destination": "looking-for-group",
-    "copy": "[Game] · [mode] · [casual or competitive] · [rank or open] · [players needed] · [time and time zone]. Reply here to join."
-  },
-  {
     "title": "Trivia",
     "art": "game-nights",
     "destination": "trivia",

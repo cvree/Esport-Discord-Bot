@@ -19,14 +19,15 @@ import discord
 from src import instagram
 from src.builder import (BASE, INVITE_PATTERN, JOCKIE_MUSIC, STREAMCORD, STREAMCORD_POSTING, Planner, empty_snapshot, execute, inspect,
                          jockie_installed,
-                         load_team_invites, load_team_rosters)
+                         load_team_invites, load_team_rosters, picker_scope_is_safe)
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
-from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, lobby_image, public_clip
+from src.dolphin import COMMANDS, Dolphin, TriviaView, public_clip
 from src.lfg import ClubStore, cleaned, start_time
 from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, TICKET_BOT, channel_map,
                        load_config, overwrites, read_json, save_json)
 from src.resources import ROSTER_TEAMS, embed, resources
 from src.rest import APIError, Rest
+from src.role_picker import RolePicker, panel_options
 from src.setup_dolphin import check_install, install_url
 from src.tickets import INTRO, TicketDesk, ticket_name
 
@@ -367,7 +368,7 @@ class BuilderIntegrationTests(unittest.TestCase):
         channels = [*choice["channel_ids"]]
         choice["channel_ids"].append(deleted)
         casual = next(o for o in prompt["options"] if o["title"] == "Play casually")
-        looking_for_group = casual["channel_ids"].copy()
+        casual_destination = casual["channel_ids"].copy()
         casual["channel_ids"] = [deleted]
         self.state["deleted_onboarding_channels"] = [deleted]
         actions = Planner(self.cfg, self.state).build_presentation_update()["actions"]
@@ -378,7 +379,7 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.assertEqual(revised["channel_ids"], channels)
         self.assertEqual(revised["role_ids"], choice["role_ids"])
         fallback = next(o for p in updated["prompts"] for o in p["options"] if o["title"] == "Play casually")
-        self.assertEqual(fallback["channel_ids"], looking_for_group)
+        self.assertEqual(fallback["channel_ids"], casual_destination)
         self.assertEqual(fallback["role_ids"], [])
 
     def test_channel_intros_reuse_existing_messages_and_skip_special_channels(self):
@@ -702,10 +703,7 @@ class LfgTests(unittest.TestCase):
                              set(COMMANDS))
             self.assertTrue({"lfg", "duo", "kudos"}.isdisjoint(COMMANDS))
             self.assertFalse(bot.intents.members or bot.intents.message_content or bot.intents.presences)
-            live = LobbyView(bot, self.group())
-            self.assertEqual([c.label for c in live.children], ["Join", "Leave", "Close"])
-            self.assertTrue(live.is_persistent())
-            self.assertIn("DOLPHIN lobby", group_embed(self.store.get(live.group)).footer.text)
+            self.assertTrue(bot.intents.guild_reactions)
             trivia = TriviaView(1, cfg["trivia"][0])
             self.assertEqual(len(trivia.children[0].options), 3)
             await bot.close()
@@ -741,7 +739,7 @@ class LfgTests(unittest.TestCase):
         async def check():
             cfg = read_json(ROOT / "config/dolphin.json")
             guild = discord.Object(id=int(GUILD))
-            channels = {"looking-for-group": 123, "event-announcements": 456}
+            channels = {"pick-your-roles": 123, "event-announcements": 456}
             with patch("src.dolphin.ClubStore", return_value=self.store):
                 bot = Dolphin(cfg, channels, {"game-fortnite": 77}, "123456789012345678")
             send = AsyncMock()
@@ -780,7 +778,7 @@ class LfgTests(unittest.TestCase):
         async def check():
             cfg = read_json(ROOT / "config/dolphin.json")
             guild = discord.Object(id=int(GUILD))
-            channels = {"looking-for-group": 123, "event-announcements": 456}
+            channels = {"pick-your-roles": 123, "event-announcements": 456}
             with patch("src.dolphin.ClubStore", return_value=self.store):
                 bot = Dolphin(cfg, channels, {}, "123456789012345678")
             send = AsyncMock(side_effect=AttributeError("reply data could not be decoded"))
@@ -857,8 +855,46 @@ class TicketTests(unittest.IsolatedAsyncioTestCase):
             self.assertIsNone(store.ticket(member.id))
 
 
+class RolePickerTests(unittest.IsolatedAsyncioTestCase):
+    def test_options_cover_only_games_and_notifications_and_scope_excludes_protected_roles(self):
+        cfg = load_config()
+        choices = [entry for _, _, options in panel_options(cfg) for entry in options]
+        expected = {r["key"] for r in cfg["roles"] if r["kind"] in ("game", "notification")}
+        self.assertEqual({key for _, key, _, _, _ in choices}, expected)
+        game = {"id": "1", "position": 1, "permissions": "0"}
+        service = {"id": "2", "position": 2, "permissions": str(P["roles"])}
+        managed = {"id": "3", "position": 1, "permissions": "0", "managed": True}
+        self.assertTrue(picker_scope_is_safe([game, service, managed], "2", ["1"]))
+        self.assertFalse(picker_scope_is_safe([game, service, dict(managed, managed=False)], "2", ["1"]))
+
+    async def test_only_picker_reactions_can_grant_or_remove_opt_in_roles(self):
+        class RankedRole(SimpleNamespace):
+            def __ge__(self, other):
+                return self.position >= other.position
+
+        role = RankedRole(name="Game · Overwatch", managed=False, position=1, permissions=SimpleNamespace(value=0))
+        member = SimpleNamespace(bot=False, pending=False, add_roles=AsyncMock(), remove_roles=AsyncMock())
+        guild = SimpleNamespace(get_role=Mock(return_value=role), fetch_member=AsyncMock(return_value=member),
+                                me=SimpleNamespace(top_role=SimpleNamespace(position=2),
+                                                   guild_permissions=SimpleNamespace(manage_roles=True)))
+        bot = SimpleNamespace(user=SimpleNamespace(id=99), channel_ids={"pick-your-roles": 10},
+                              role_ids={"game-overwatch": 200}, get_guild=Mock(return_value=guild))
+        picker = RolePicker(bot)
+        picker.messages = {20: {"🎮": ("🎮", "game-overwatch", role.name)}}
+        event = dict(guild_id=int(GUILD), channel_id=10, message_id=20, user_id=1, emoji="🎮", member=member)
+        await picker.react(SimpleNamespace(**dict(event, message_id=21)), adding=True)
+        member.add_roles.assert_not_awaited()
+        await picker.react(SimpleNamespace(**event), adding=True)
+        member.add_roles.assert_awaited_once()
+        await picker.react(SimpleNamespace(**event), adding=False)
+        member.remove_roles.assert_awaited_once()
+        role.permissions.value = P["roles"]
+        await picker.react(SimpleNamespace(**event), adding=True)
+        self.assertEqual(member.add_roles.await_count, 1)
+
+
 class ArtifactTests(unittest.TestCase):
-    def test_game_cards_and_existing_lobby_attachments(self):
+    def test_game_card_attachments(self):
         cfg = load_config()
         colors = {role["key"]: role["color"] for role in cfg["roles"]}
         self.assertEqual(len({colors[game["role"]] for game in cfg["games"]}), 13)
@@ -868,12 +904,6 @@ class ArtifactTests(unittest.TestCase):
             with self.subTest(key=key), Image.open(file) as graphic:
                 self.assertEqual(graphic.size, (960, 480))
                 self.assertLess(file.stat().st_size, 1024 * 1024)
-        old_message = SimpleNamespace(embeds=[], attachments=[])
-        cdn = "https://cdn.discordapp.com/attachments/1/2/game-overwatch.png"
-        new_message = SimpleNamespace(embeds=[discord.Embed.from_dict({"image": {"url": cdn + "?size=960"}})],
-                                      attachments=[])
-        self.assertIsNone(lobby_image(old_message))
-        self.assertEqual(lobby_image(new_message), cdn)
 
     def test_supplied_server_emoji_upload_dimensions(self):
         paths = [path for path in (ROOT / "emojis").iterdir() if not path.name.startswith("dolphin_")]
@@ -934,7 +964,7 @@ class ArtifactTests(unittest.TestCase):
     def test_core_offline_functions_have_native_channels(self):
         cfg = load_config()
         channels = channel_map(cfg)
-        for key in ("looking-for-group", "general-hangout", "game-forum", "suggestions",
+        for key in ("pick-your-roles", "general-hangout", "game-forum", "suggestions",
                     "community-polls", "report-a-problem", "join-the-club", "event-announcements"):
             self.assertIn(key, channels)
         self.assertIsNone(cfg["links"]["stagingInvite"])

@@ -69,7 +69,7 @@ def hub(cfg):
 <div class="nav">{link(discord_url, discord_label, "button")}{link("#games", "Explore games", "pill")}</div>
 </div><img src="media/welcome.webp" width="560" height="480" alt="The smiling CSUCI Esports dolphin mascot"></section>
 <section id="games" aria-labelledby="games-title"><h2 id="games-title">Pick your games</h2>
-<p class="hub-guide">🎮 In Discord, open <strong>Channels &amp; Roles</strong> and choose the games you play. 👋 Say hi in <strong>#introductions</strong> or find teammates in <strong>#looking-for-group</strong>.</p>
+<p class="hub-guide">🎮 In Discord, tap the reactions in <strong>#pick-your-roles</strong> to choose your games and alerts. 👋 Say hi in <strong>#introductions</strong> or chat in <strong>#general</strong>.</p>
 <div class="hub-games">{''.join(game_tiles)}</div></section>
 <section aria-labelledby="resources-title"><h2 id="resources-title">Club resources</h2>
 <nav class="tiles" aria-label="Club resources">{tiles}</nav>

@@ -146,6 +146,74 @@
       "color": 0
     },
     {
+      "key": "she-her",
+      "name": "She / Her",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "he-him",
+      "name": "He / Him",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "they-them",
+      "name": "They / Them",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "any-pronouns",
+      "name": "Any Pronouns",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "ask-me",
+      "name": "Ask Me",
+      "kind": "pronoun",
+      "color": 0
+    },
+    {
+      "key": "social-feed",
+      "name": "Social Feed",
+      "kind": "integration",
+      "color": 0
+    },
+    {
+      "key": "members",
+      "name": "Members",
+      "kind": "identity",
+      "color": 0,
+      "hoist": true
+    },
+    {
+      "key": "bots",
+      "name": "Bots",
+      "kind": "integration",
+      "color": 0,
+      "hoist": true
+    },
+    {
+      "key": "esports-staff",
+      "name": "Esports Staff",
+      "kind": "staff",
+      "color": 8053186
+    },
+    {
+      "key": "tabletop-games-club",
+      "name": "Tabletop Games Club",
+      "kind": "partner",
+      "color": 0
+    },
+    {
+      "key": "role-picker-service",
+      "name": "DOLPHIN Role Picker",
+      "kind": "integration",
+      "color": 0
+    },
+    {
       "key": "game-overwatch",
       "name": "Game · Overwatch",
       "kind": "game",
@@ -260,77 +328,9 @@
       "color": 0
     },
     {
-      "key": "looking-for-group",
-      "name": "Looking for Group",
-      "kind": "notification",
-      "color": 0
-    },
-    {
       "key": "content-creator-opportunities",
       "name": "Content Creator Opportunities",
       "kind": "notification",
-      "color": 0
-    },
-    {
-      "key": "she-her",
-      "name": "She / Her",
-      "kind": "pronoun",
-      "color": 0
-    },
-    {
-      "key": "he-him",
-      "name": "He / Him",
-      "kind": "pronoun",
-      "color": 0
-    },
-    {
-      "key": "they-them",
-      "name": "They / Them",
-      "kind": "pronoun",
-      "color": 0
-    },
-    {
-      "key": "any-pronouns",
-      "name": "Any Pronouns",
-      "kind": "pronoun",
-      "color": 0
-    },
-    {
-      "key": "ask-me",
-      "name": "Ask Me",
-      "kind": "pronoun",
-      "color": 0
-    },
-    {
-      "key": "social-feed",
-      "name": "Social Feed",
-      "kind": "integration",
-      "color": 0
-    },
-    {
-      "key": "members",
-      "name": "Members",
-      "kind": "identity",
-      "color": 0,
-      "hoist": true
-    },
-    {
-      "key": "bots",
-      "name": "Bots",
-      "kind": "integration",
-      "color": 0,
-      "hoist": true
-    },
-    {
-      "key": "esports-staff",
-      "name": "Esports Staff",
-      "kind": "staff",
-      "color": 8053186
-    },
-    {
-      "key": "tabletop-games-club",
-      "name": "Tabletop Games Club",
-      "kind": "partner",
       "color": 0
     }
   ],
@@ -346,6 +346,13 @@
           "type": 0,
           "policy": "talk",
           "topic": "Wave, react or send a sticker when someone joins. Find the rules, game roles, and introductions here."
+        },
+        {
+          "key": "pick-your-roles",
+          "name": "pick-your-roles",
+          "type": 0,
+          "policy": "read",
+          "topic": "React to choose games, events and updates. Remove your reaction anytime to drop its role."
         },
         {
           "key": "join-the-club",
@@ -446,13 +453,6 @@
           "topic": "Talk games, campus and club life."
         },
         {
-          "key": "looking-for-group",
-          "name": "looking-for-group",
-          "type": 0,
-          "policy": "talk",
-          "topic": "Post a game, mode, players needed, and time. React 🙋 or reply to join."
-        },
-        {
           "key": "gaming-clips",
           "name": "gaming-clips",
           "type": 0,
@@ -528,7 +528,7 @@
           "name": "game-forum",
           "type": 15,
           "policy": "talk",
-          "topic": "Browse by game tag. Use #looking-for-group to recruit players."
+          "topic": "Browse by game tag for updates, tips and discussions."
         }
       ]
     },
@@ -1101,7 +1101,7 @@
       "socials",
       "introductions",
       "general",
-      "looking-for-group",
+      "pick-your-roles",
       "lounge-chat",
       "get-help",
       "game-night-chat"
@@ -1352,7 +1352,7 @@
             "description": "Add the matching channel.",
             "roles": [],
             "channels": [
-              "looking-for-group"
+              "general"
             ],
             "emoji": "🎮"
           },
@@ -1494,17 +1494,6 @@
               "content-creation"
             ],
             "emoji": "🎥"
-          },
-          {
-            "title": "Looking for group",
-            "description": "Opt in to this notification category.",
-            "roles": [
-              "looking-for-group"
-            ],
-            "channels": [
-              "looking-for-group"
-            ],
-            "emoji": "👥"
           }
         ]
       },

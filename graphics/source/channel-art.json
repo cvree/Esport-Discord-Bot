@@ -1,7 +1,7 @@
 {
-  "welcome": ["welcome", "wave"], "join-the-club": ["excited", "ticket"], "rules": ["determined", "shield"], "resources": ["curious", "folder"], "meet-the-crew": ["joy", "people"], "socials": ["celebrate", "camera"], "faq": ["confused", "question"],
+  "welcome": ["welcome", "wave"], "pick-your-roles": ["surprise", "controller"], "join-the-club": ["excited", "ticket", 1], "rules": ["determined", "shield", 2], "resources": ["curious", "folder", 3], "meet-the-crew": ["joy", "people", 4], "socials": ["celebrate", "camera", 5], "faq": ["confused", "question"],
   "announcements": ["welcome", "megaphone"], "event-announcements": ["excited", "calendar"], "competitive-updates": ["celebrate", "trophy"], "bulletin-board": ["curious", "pin"],
-  "introductions": ["embarrassed", "chat"], "general": ["joy", "chat"], "looking-for-group": ["excited", "people"], "gaming-clips": ["surprise", "film"], "media-and-memes": ["confused", "camera"], "game-night-chat": ["celebrate", "controller"], "suggestions": ["curious", "idea"], "self-promo": ["welcome", "megaphone"],
+  "introductions": ["embarrassed", "chat"], "general": ["joy", "chat"], "gaming-clips": ["surprise", "film", 3], "media-and-memes": ["confused", "camera", 4], "game-night-chat": ["celebrate", "controller", 5], "suggestions": ["curious", "idea", 6], "self-promo": ["welcome", "megaphone", 7],
   "lounge-updates": ["welcome", "clock"], "lounge-chat": ["joy", "chat"], "lounge-support": ["grateful", "wrench"],
   "game-forum": ["excited", "controller"], "overwatch": ["determined", "shield"], "deadlock": ["curious", "crosshair"], "marvel-rivals": ["celebrate", "bolt"], "valorant": ["surprise", "crosshair"], "smash": ["joy", "trophy"], "variety-games": ["confused", "controller"],
   "team-information": ["welcome", "people"], "esports-servers": ["excited", "controller"], "tryouts": ["determined", "flag"], "match-schedules": ["curious", "calendar"],

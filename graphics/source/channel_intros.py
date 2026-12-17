@@ -98,14 +98,15 @@ def catalog():
             titles.update({key: title for key, (title, _) in GAME_CHAT.items()})
         emotions = set()
         for index, (key, title) in enumerate(titles.items()):
-            emotion, mark = art[key]
+            emotion, mark, *layout_slot = art[key]
             if emotion in emotions:
                 raise ValueError(f"Repeat dolphin pose in {category['name']}: {emotion}")
             seen.add(key)
             emotions.add(emotion)
             game = category_key.removesuffix("-team") if category_key.endswith("-team") else key
-            palette = (index + 3 * category_index) % len(PALETTES)
-            variant = (index + category_index) % 4
+            slot = layout_slot[0] if layout_slot else index
+            palette = (slot + 3 * category_index) % len(PALETTES)
+            variant = (slot + category_index) % 4
             yield key, TITLES.get(key, title), category["name"], emotion, mark, game, palette, variant
     if art.keys() != seen:
         raise ValueError("The artwork list includes unrecognized channels.")

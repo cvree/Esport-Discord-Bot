@@ -39,6 +39,7 @@ EVERYONE = bits("view", "send", "react", "embed", "attach", "history", "connect"
 ROLE_BITS = {
     "moderator": bits("manage_messages", "threads_manage", "timeout", "audit"),
     "event-coordinator": bits("create_events", "events"),
+    "role-picker-service": bits("roles"),
 }
 POST = bits("send", "threads_send", "threads_create", "threads_private", "polls", "react")
 EXEC = {"president", "vice-president", "treasurer", "secretary", "club-advisor"}
@@ -46,6 +47,7 @@ PUBLISHERS = EXEC | {"officer", "moderator", "event-coordinator",
                     "esports-lounge-director", "social-media-marketing-lead"}
 TICKET_STAFF = EXEC | {"officer", "moderator", "esports-staff"}
 TICKET_BOT = bits("view", "send", "history", "threads_private", "threads_send", "threads_manage")
+PICKER_BOT = bits("view", "send", "history", "embed", "react")
 ESPORTS_STAFF = TICKET_STAFF | {"esports-lounge-director", "team-captain"}
 PRIVATE = {
     "officer": EXEC | {"officer", "moderator", "esports-lounge-director"},

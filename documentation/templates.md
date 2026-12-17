@@ -50,12 +50,6 @@ Use **introductions** and the [graphic](../graphics/export/welcome.png).
 
 > New here? Share a nickname, a game you enjoy and what you hope to find here. You can skip any detail. Glad you’re here.
 
-## Looking for Group
-
-Use **looking-for-group** and the [graphic](../graphics/export/lfg.png).
-
-> [Game] · [mode] · [casual or competitive] · [rank or open] · [players needed] · [time and time zone]. Reply here to join.
-
 ## Trivia
 
 Use **trivia** and the [graphic](../graphics/export/game-nights.png).

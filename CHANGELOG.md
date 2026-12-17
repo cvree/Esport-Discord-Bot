@@ -1,5 +1,10 @@
 # Changelog
 
+## Start Here role picker
+
+- Add games and alert reactions in `#pick-your-roles`, with Channels & Roles available as a fallback.
+- Retire the separate group-finding channel and update links in Onboarding, welcome posts, DOLPHIN, and the link hub.
+
 ## Channel artwork refresh
 
 - Give 81 channel cards distinct layouts with the club dolphin, channel pictograms, and supplied game marks.
