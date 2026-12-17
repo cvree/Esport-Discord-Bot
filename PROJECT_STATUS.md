@@ -2,7 +2,7 @@
 
 The team banners, staff channels, 20 role colors, and Channels & Roles icons are live. **Play casually** points to **#looking-for-group**. DOLPHIN restarted with game art. Discord left the President role’s gold color in place because that role is above Builder.
 
-The local preview contains 72 illustrated channel introductions. Their separate Discord dry run covers existing channels. Discord no longer lists `#game-forum`, so its card is available in the preview and DOLPHIN can use `#looking-for-group` instead after restart.
+The local preview contains 72 illustrated channel introductions. Discord verified all 58 approved updates, including the illustrated guides in `#suggestions` and `#staff-meetings`. Discord no longer lists `#game-forum`. Its card is available in the preview, and DOLPHIN restarted with `#looking-for-group` as the fallback.
 
 The eight approved support changes are live. Discord verified the two Media Making moves, the read-only Archive at the bottom, the ticket permissions, and the [DOLPHIN ticket button](https://discord.com/channels/1582189447003246694/1582481876960940053/1582855916544589895). Opening and closing tickets passed locally. A regular member’s live click-through is still pending.
 
