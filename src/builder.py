@@ -16,7 +16,7 @@ from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, ROLE_BITS,
                        ROOT, SNOWFLAKE, TICKET_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
-from src.resources import ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, embed, resources
+from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, embed, resources
 from src.rest import APIError, Rest
 
 BASE = f"/guilds/{GUILD}"
@@ -206,6 +206,16 @@ def inspect_presentation(rest, cfg):
             "messages": inspect_messages(rest, cfg, channels, PRESENTATION_RESOURCES)}
 
 
+def intro_channels(cfg, rows):
+    matched = {key: found for key, spec in channel_map(cfg).items() if (found := find_channel(rows, spec))}
+    games_name = next(category["name"] for category in cfg["categories"] if category["key"] == "games")
+    games = choose(rows, games_name, lambda row: row["type"] == 4)
+    if games:
+        text_channels = [row for row in rows if row.get("parent_id") == games["id"] and row["type"] == 0]
+        matched.update({row["name"]: row for row in text_channels if row["name"] in GAME_CHAT})
+    return matched
+
+
 def inspect_channel_intros(rest, cfg):
     guild = inspect_guild(rest, cfg)
     channels = rest.request("GET", BASE + "/channels")
@@ -227,8 +237,17 @@ def inspect_channel_intros(rest, cfg):
                 raise ValueError(f"Discord repeated the archived thread list for #{spec['name']}.")
             before = f"&before={cursor}"
         forums[key] = [row for row in threads if row["owner_id"] == BUILDER and row["name"] == forum_guide_name(spec)]
+        for thread in forums[key]:
+            thread_id = thread["id"]
+            starter = rest.request("GET", f"/channels/{thread_id}/messages/{thread_id}")
+            if starter["author"]["id"] != BUILDER:
+                raise ValueError(f"Review the starter message in #{spec['name']} before updating the artwork.")
+            thread["starter_embeds"] = starter.get("embeds", [])
+    posts = channel_intro_posts(cfg)
+    messages = {key: inspect_channel_messages(rest, channel, (key,))
+                for key, channel in intro_channels(cfg, channels).items() if key in posts}
     return {"guild": guild, "channels": channels,
-            "messages": inspect_messages(rest, cfg, channels, channel_intro_posts(cfg)), "forums": forums}
+            "messages": messages, "forums": forums, "emojis": rest.request("GET", BASE + "/emojis")}
 
 
 def forum_guide_name(spec):
@@ -257,7 +276,7 @@ def inspect_community(rest, cfg):
     messages["welcome"] = inspect_channel_messages(rest, landing, ("general", "welcome"))
     messages["general"] = inspect_channel_messages(rest, chat, ("general", "welcome"))
     return {"guild": guild, "roles": roles, "channels": channels, "messages": messages,
-            "music_bot_installed": jockie_installed(rest)}
+            "music_bot_installed": jockie_installed(rest), "emojis": rest.request("GET", BASE + "/emojis")}
 
 
 def jockie_installed(rest):
@@ -336,7 +355,10 @@ def inspect_channel_messages(rest, channel, keys):
 
 class Planner:
     def __init__(self, cfg, snapshot):
-        self.cfg = cfg
+        game_names = {name for name, _ in GAME_MARKS.values()}
+        game_emojis = {row["name"]: f"<:{row['name']}:{row['id']}>" for row in snapshot.get("emojis", [])
+                       if row["name"] in game_names and row.get("available", True) and not row.get("roles")}
+        self.cfg = dict(cfg, welcome_game_emojis=game_emojis)
         self.s = snapshot
         self.roles = {"everyone": GUILD}
         self.categories = {}
@@ -738,38 +760,47 @@ class Planner:
 
     def build_channel_intros(self):
         specs = channel_map(self.cfg)
-        for key, spec in specs.items():
-            found = find_channel(self.s["channels"], spec)
-            if found:
-                self.channels[key] = found["id"]
+        matched = intro_channels(self.cfg, self.s["channels"])
+        self.channels.update({key: channel["id"] for key, channel in matched.items()})
         posts = channel_intro_posts(self.cfg)
         applicable = [key for key in posts if key in self.channels and
                       all(link in self.channels for link in LINK.findall(posts[key][1]))]
         self.messages(applicable, templates=posts)
-        found = {channel["id"]: channel for channel in self.s["channels"]}
+        skipped_forums = []
         for key, threads in self.s.get("forums", {}).items():
-            forum = found[self.channels[key]]
+            forum = matched[key]
             spec = specs[key]
             name = forum_guide_name(spec)
             existing = [thread for thread in threads if thread["name"] == name and thread["owner_id"] == BUILDER]
             if len(existing) > 1:
                 raise ValueError(f"Review duplicate guides in #{spec['name']}.")
-            if existing:
-                continue
-            if forum.get("flags", 0) & (1 << 4):
+            if not existing and forum.get("flags", 0) & (1 << 4):
                 continue
             file = f"graphics/export/channel-intros/{key}.png"
             title = name.split(" · ", 1)[1]
+            art_hash = hashlib.sha256((ROOT / file).read_bytes()).hexdigest()[:18]
+            footer = {"text": f"CSUCI guide art · {key} · {art_hash}"}
             message = {"embeds": [{"title": title, "description": spec["topic"], "color": 0x168EFF,
-                                    "image": {"url": f"attachment://{key}.png"}}],
+                                    "image": {"url": f"attachment://{key}.png"}, "footer": footer}],
                        "allowed_mentions": ALLOWED_MENTIONS,
                        "attachments": [{"id": 0, "filename": f"{key}.png", "description": f"{title} channel card"}]}
-            self.add(f"Post the intro guide in #{spec['name']}", "POST", f"/channels/{forum['id']}/threads",
-                     {"name": name, "message": message, "auto_archive_duration": 1440},
-                     file=file, upload="message")
+            if existing:
+                thread = existing[0]
+                if any(item.get("footer") == footer for item in thread["starter_embeds"]):
+                    continue
+                if thread["thread_metadata"]["archived"]:
+                    skipped_forums.append(key)
+                    continue
+                route = f"/channels/{thread['id']}"
+                self.add(f"Refresh the intro guide in #{spec['name']}", "PATCH", f"{route}/messages/{thread['id']}",
+                         message, file=file, upload="message")
+            else:
+                self.add(f"Post the intro guide in #{spec['name']}", "POST", f"/channels/{forum['id']}/threads",
+                         {"name": name, "message": message, "auto_archive_duration": 1440},
+                         file=file, upload="message")
         info = {"mode": "connected-channel-intros", "guild_id": GUILD,
                 "icon_hash": self.s["guild"].get("icon"), "actions": self.actions,
-                "skipped_channels": sorted(set(posts) - set(applicable))}
+                "skipped_channels": sorted(set(posts) - set(applicable)), "archived_guides": sorted(skipped_forums)}
         return dict(info, approval=digest(info))
 
     def build_community_update(self):
@@ -840,6 +871,10 @@ class Planner:
     def build(self, *, live, icon=False):
         self.roles_plan()
         self.plan_emojis()
+        for name, _ in GAME_MARKS.values():
+            emoji_id = self.emojis.get(name, {}).get("emoji_id", "")
+            if emoji_id.startswith("@emoji:"):
+                self.cfg["welcome_game_emojis"][name] = f"<:{name}:{emoji_id}>"
         for cat in self.cfg["categories"]:
             self.channel(dict(cat, type=4))
             for ch in cat["channels"]:
@@ -929,7 +964,7 @@ def execute(plan, planner, rest, *, deferred_colors=None):
             body[field] = f"data:image/{mime};base64," + base64.b64encode(file.read_bytes()).decode()
             file = None
         # Hash rendered resources against resolved channel IDs so an immediate rerun is clean.
-        if "/messages" in route:
+        if "/messages" in route and body["embeds"][0]["footer"]["text"].startswith("CSUCI resource · "):
             item = body["embeds"][0]
             old = item["footer"]["text"]
             template = dict(action["body"])
@@ -938,6 +973,9 @@ def execute(plan, planner, rest, *, deferred_colors=None):
             template.pop("attachments", None)
             template["embeds"] = [dict(template["embeds"][0])]
             template["embeds"][0].pop("footer", None)
+            if "description" in template["embeds"][0]:
+                description = template["embeds"][0]["description"]
+                template["embeds"][0]["description"] = POINTER.sub(lambda m: ids[m.group(0)], description)
             rendered_ids = {k: ids.get(v, v) for k, v in planner.channels.items()}
             signature = resource_signature(template, action.get("sha256"), rendered_ids)
             item["footer"]["text"] = old.rsplit(" · ", 1)[0] + " · " + signature

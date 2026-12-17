@@ -1,5 +1,11 @@
 # Changelog
 
+## Channel artwork refresh
+
+- Give 81 channel cards their own scenes, with different characters, expressions, compositions, and colors.
+- Add the six public game chats to the illustrated gallery and update existing forum guides in place.
+- Show game badges in Discord’s welcome message and add an illustrated game guide to the public link hub.
+
 ## Welcome, team voice rooms, and music
 
 - Swap the existing welcome and general channels with their histories. Enable waves, reactions, and sticker replies in the welcome chat.

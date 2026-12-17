@@ -9,6 +9,19 @@ TEAM_SERVERS = {
 SOCIAL_LINKS = {"instagram": "Instagram", "youtube": "YouTube", "twitch": "Twitch", "club": "Club website"}
 ROSTER_TEAMS = {"marvel-rivals": "Marvel Rivals · CSUCI Dolphins", "overwatch": "Overwatch",
                 "valorant-red": "VALORANT · CSUCI Red"}
+GAME_CHAT = {
+    "overwatch": ("Overwatch", "Swap hero tips, share highlights, and find people to queue with."),
+    "deadlock": ("Deadlock", "Compare builds, talk laning, and find a squad for the next match."),
+    "marvel-rivals": ("Marvel Rivals", "Talk team-ups, share plays, and find a squad."),
+    "valorant": ("VALORANT", "Trade agent lineups, post your best rounds, and find a stack."),
+    "smash": ("Smash", "Tell us who you main, set up friendlies, or share a wild finish."),
+    "variety-games": ("Variety Games", "Share what you’re playing and invite someone to try it with you."),
+}
+GAME_MARKS = {
+    "overwatch": ("game_overwatch", "🛡️"), "deadlock": ("game_deadlock", "⚙️"),
+    "marvel-rivals": ("game_marvel_rivals", "💥"), "valorant": ("game_valorant", "🎯"),
+    "smash": ("game_smash", "🥊"), "variety-games": (None, "🕹️"),
+}
 
 
 def channel_intro(channel, current):
@@ -23,39 +36,45 @@ def channel_intro(channel, current):
 
 def channel_intro_posts(cfg):
     current = resources(cfg)
-    return {channel["key"]: channel_intro(channel, current)
-            for category in cfg["categories"] for channel in category["channels"]
-            if channel["type"] in (0, 2, 5) and channel["policy"] not in ("ticket", "archive")}
+    return ({channel["key"]: channel_intro(channel, current)
+             for category in cfg["categories"] for channel in category["channels"]
+             if channel["type"] in (0, 2, 5) and channel["policy"] not in ("ticket", "archive")}
+            | {key: (title, body, f"channel-intros/{key}", []) for key, (title, body) in GAME_CHAT.items()})
 
 
 def resources(cfg):
     links = cfg["links"]
     team_invites = cfg.get("team_invites", {})
-    return {
-        "welcome": ("Welcome to CSUCI Esports", "👋 Wave, react, or send a sticker when someone joins.\n🎮 Pick your games in **Channels & Roles**.\n💬 Say hi in [[introductions]], chat in [[general]], or find players in [[looking-for-group]].", "welcome", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
-        "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", None, []),
-        "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", "join", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
-        "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), "rules", [("Discord Guidelines", "https://discord.com/guidelines")]),
-        "resources": ("Resources", "", "resources", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
-        "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a private ticket in [[get-help]] or contact us through the campus esports page.", "officers", [("Campus contact", links["contact"])]),
-        "socials": ("Club links", "", "socials", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
-        "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].", None, []),
-        "announcements": ("Club Updates", "Club news appears here. Adjust your update preferences in Channels & Roles.", None, []),
-        "event-announcements": ("Upcoming Events", "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.", "events", [("Campus event calendar", links["events"])]),
-        "lounge-updates": ("Esports Lounge", "Find us in Trinity Hall. Check the university page for usual hours and this channel for holiday hours, closures, and other changes.", "lounge", [("Location and lounge hours", links["lounge"]), ("About the lounge", links["loungeEquipment"])]),
-        "team-information": ("Competitive Teams", "Find Overwatch, Marvel Rivals, and VALORANT captains in [[esports-servers]]. Once a captain confirms your place on the roster, an officer can grant access to the private team channels here.", "team-games", [("Get involved", links["teams"])]),
-        "esports-servers": ("Join our team servers", "**OverRivals 2** · Overwatch and Marvel Rivals\n**CSUCI Esports - Valorant** · VALORANT\n\nAsk the captains about tryouts, practices, and joining a roster.", "team-servers", [(label, team_invites[key]) for key, label in TEAM_SERVERS.items() if key in team_invites]),
-        "tryouts": ("Tryouts", "Official tryout windows and sign-up instructions will be posted here when confirmed. Choose Tryout Updates in Channels & Roles if you want reminders.", "tryouts", []),
-        "match-schedules": ("Match Schedules", "Look here for confirmed fixtures. Match announcements should include date, time zone, opponent and a stream link when available.", None, []),
-        "competitive-updates": ("Competition Updates", "Find confirmed results, fixtures and club team news. See [[team-information]] for roster access.", None, []),
-        "broadcast-information": ("Broadcast & Media", "Start with [[casting-opportunities]] or [[content-creation]]. Get consent before recording other people or sharing their clips.", "creators", [("Official Twitch", links["twitch"])]),
-        "live-now": ("Club Streams", "The official CSUCI Esports Twitch channel is linked below. Officers can share approved public streams here.", None, [("Watch on Twitch", links["twitch"])]),
-        "report-a-problem": ("Report a Problem", "Use Discord’s built-in Report action on the relevant message when appropriate. Contact a moderator privately or use CSUCI’s official esports contact page. Keep reports, personal information and student records out of public channels.", None, [("Campus contact", links["contact"])]),
-        "officer-hub": ("Officer Handover", "Review the local officer handbook for role assignment, event planning, private moderation and CI Sync procedures.", None, []),
-        "staff-announcements": ("Staff announcements", "📌 Post staff deadlines, schedule changes, and decisions here. Keep meeting discussion and action items in [[staff-meetings]].", None, []),
-        "looking-for-group": ("Looking for Group", "🎮 Post the game, mode, number of players, and time with your time zone.\n🙋 React or reply if you’d like to join.", "channel-intros/looking-for-group", []),
-        "music-requests": ("Music Requests", "🎵 Join [[music-voice]], then type `m!play Daft Punk One More Time` here to request a song with Jockie Music.\n📋 `m!queue` shows what’s next. `m!skip` skips the current track when you have permission.", "channel-intros/music-requests", [("Jockie commands", "https://www.jockiemusic.com/commands")]),
+    game_icons = cfg.get("welcome_game_emojis", {})
+    games = "  ".join(f"{game_icons.get(emoji, fallback)} {GAME_CHAT[key][0]}"
+                      for key, (emoji, fallback) in GAME_MARKS.items())
+    posts = {
+        "welcome": ("Welcome to CSUCI Esports!", f"👋 Wave, react, or send a sticker when someone joins.\n\n🎮 **Pick your games**\nOpen **Channels & Roles** in the server sidebar, then choose every game you play. You can change your picks anytime.\n{games}\n\n💬 Say hi in [[introductions]], chat in [[general]], or find teammates in [[looking-for-group]].", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
+        "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", []),
+        "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
+        "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), [("Discord Guidelines", "https://discord.com/guidelines")]),
+        "resources": ("Resources", "", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
+        "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a private ticket in [[get-help]] or contact us through the campus esports page.", [("Campus contact", links["contact"])]),
+        "socials": ("Club links", "", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
+        "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].", []),
+        "announcements": ("Club Updates", "Club news appears here. Adjust your update preferences in Channels & Roles.", []),
+        "event-announcements": ("Upcoming Events", "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.", [("Campus event calendar", links["events"])]),
+        "lounge-updates": ("Esports Lounge", "Find us in Trinity Hall. Check the university page for usual hours and this channel for holiday hours, closures, and other changes.", [("Location and lounge hours", links["lounge"]), ("About the lounge", links["loungeEquipment"])]),
+        "team-information": ("Competitive Teams", "Find Overwatch, Marvel Rivals, and VALORANT captains in [[esports-servers]]. Once a captain confirms your place on the roster, an officer can grant access to the private team channels here.", [("Get involved", links["teams"])]),
+        "esports-servers": ("Join our team servers", "**OverRivals 2** · Overwatch and Marvel Rivals\n**CSUCI Esports - Valorant** · VALORANT\n\nAsk the captains about tryouts, practices, and joining a roster.", [(label, team_invites[key]) for key, label in TEAM_SERVERS.items() if key in team_invites]),
+        "tryouts": ("Tryouts", "Official tryout windows and sign-up instructions will be posted here when confirmed. Choose Tryout Updates in Channels & Roles if you want reminders.", []),
+        "match-schedules": ("Match Schedules", "Look here for confirmed fixtures. Match announcements should include date, time zone, opponent and a stream link when available.", []),
+        "competitive-updates": ("Competition Updates", "Find confirmed results, fixtures and club team news. See [[team-information]] for roster access.", []),
+        "broadcast-information": ("Broadcast & Media", "Start with [[casting-opportunities]] or [[content-creation]]. Get consent before recording other people or sharing their clips.", [("Official Twitch", links["twitch"])]),
+        "live-now": ("Club Streams", "The official CSUCI Esports Twitch channel is linked below. Officers can share approved public streams here.", [("Watch on Twitch", links["twitch"])]),
+        "report-a-problem": ("Report a Problem", "Use Discord’s built-in Report action on the relevant message when appropriate. Contact a moderator privately or use CSUCI’s official esports contact page. Keep reports, personal information and student records out of public channels.", [("Campus contact", links["contact"])]),
+        "officer-hub": ("Officer Handover", "Review the local officer handbook for role assignment, event planning, private moderation and CI Sync procedures.", []),
+        "staff-announcements": ("Staff announcements", "📌 Post staff deadlines, schedule changes, and decisions here. Keep meeting discussion and action items in [[staff-meetings]].", []),
+        "looking-for-group": ("Looking for Group", "🎮 Post the game, mode, number of players, and time with your time zone.\n🙋 React or reply if you’d like to join.", []),
+        "music-requests": ("Music Requests", "🎵 Join [[music-voice]], then type `m!play Daft Punk One More Time` here to request a song with Jockie Music.\n📋 `m!queue` shows what’s next. `m!skip` skips the current track when you have permission.", [("Jockie commands", "https://www.jockiemusic.com/commands")]),
     }
+    return {key: (title, body, f"channel-intros/{key}", buttons)
+            for key, (title, body, buttons) in posts.items()}
 
 
 def embed(cfg, key, spec):

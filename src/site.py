@@ -3,8 +3,9 @@
 from html import escape as esc
 import shutil
 
+from graphics.source.channel_intros import scene_sheets, scenes
 from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
-from src.resources import channel_intro, resources
+from src.resources import GAME_CHAT, GAME_MARKS, channel_intro, resources
 
 
 def page(title, body, css):
@@ -28,6 +29,8 @@ def logo(src):
 
 def hub(cfg):
     links = cfg["links"]
+    discord_url = links["stagingInvite"] or links["engage"]
+    discord_label = "Join Discord" if links["stagingInvite"] else "Discord via CSUCI"
     cards = [
         ("Club website", links["club"], "ciesports.com", "🌐"),
         ("Register for the club", links["register"], "CI Sync", "🎮"),
@@ -36,8 +39,6 @@ def hub(cfg):
         ("Competitive teams", links["teams"], "", "🏆"),
         ("Contact officers", links["contact"], "", "💬"),
         ("Volunteer with the club", links["contact"], "Casting, design, and events", "⭐"),
-        ("Join Discord", links["stagingInvite"] or links["engage"],
-         "Via the CSUCI Esports page" if not links["stagingInvite"] else "", "🐬"),
     ]
     tiles = "".join(f'<a class="tile" href="{esc(url)}"><span aria-hidden="true">{icon}</span>'
                     f'<strong>{esc(label)}</strong>' +
@@ -45,13 +46,26 @@ def hub(cfg):
                     for label, url, body, icon in cards)
     social = "".join(link(links[k], label, "pill") for k, label in
                      (("instagram", "Instagram"), ("youtube", "YouTube"), ("twitch", "Twitch")))
+    game_tiles = []
+    for key, (title, body) in GAME_CHAT.items():
+        mark, fallback = GAME_MARKS[key]
+        icon = (f'<img src="media/{mark}.png" alt="" width="30" height="30">' if mark
+                else f'<span aria-hidden="true">{fallback}</span>')
+        game_tiles.append(f'<article><img class="game-art" src="media/{key}.webp" loading="lazy" '
+                          f'width="520" height="292" alt=""><div><h3>{icon}{esc(title)}</h3>'
+                          f'<p>{esc(body)}</p></div></article>')
     content = f"""<header class="top wrap">{logo("media/logo.jpg")}<span>CSUCI Esports</span></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap hub-page">
 <section class="hero"><div><h1>CSUCI<br>Esports</h1>
-<div class="nav">{link(links["register"],"Register in CI Sync","button")}</div>
-</div><img src="media/dolphin.png" width="320" height="320" alt=""></section>
+<p>Find teammates, play casually, or compete with CSUCI.</p>
+<div class="nav">{link(discord_url, discord_label, "button")}{link("#games", "Explore games", "pill")}</div>
+</div><img src="media/welcome.webp" width="550" height="310" alt="A grinning dolphin in a varsity jacket surfing onto campus"></section>
+<section id="games" aria-labelledby="games-title"><h2 id="games-title">Pick your games</h2>
+<p class="hub-guide">🎮 In Discord, open <strong>Channels &amp; Roles</strong> and choose the games you play. 👋 Say hi in <strong>#introductions</strong> or find teammates in <strong>#looking-for-group</strong>.</p>
+<div class="hub-games">{''.join(game_tiles)}</div></section>
+<section aria-labelledby="resources-title"><h2 id="resources-title">Club resources</h2>
 <nav class="tiles" aria-label="Club resources">{tiles}</nav>
-<nav aria-label="Social media" class="nav socials">{social}</nav>
+<nav aria-label="Social media" class="nav socials">{social}</nav></section>
 </main><footer class="wrap">{link(links["engage"],"California State University Channel Islands")}</footer>"""
     return page("CSUCI Esports", content, "style.css")
 
@@ -96,12 +110,16 @@ def dashboard(cfg):
     channel_cards = []
     for category in cfg["categories"]:
         thumbnails = []
-        for channel in category["channels"]:
-            title, _, _, _ = channel_intro(channel, published_resources)
-            card = f"../graphics/export/channel-intros/{channel['key']}.png"
+        titles = {channel["key"]: channel_intro(channel, published_resources)[0]
+                  for channel in category["channels"]}
+        if category["key"] == "games":
+            titles.update({key: title for key, (title, _) in GAME_CHAT.items()})
+        for key, title in titles.items():
+            card = f"../graphics/export/channel-intros/{key}.png"
             thumbnails.append(f'<figure>{link(card, title, "download")}'
                               f'<img loading="lazy" src="{card}" width="960" height="480" alt="{esc(title)}"></figure>')
-        channel_cards.append(f'<details><summary>{esc(category["name"])}</summary>'
+        open_category = ' open' if category["key"] == "start-here" else ''
+        channel_cards.append(f'<details{open_category}><summary>{esc(category["name"])}</summary>'
                              '<div class="gallery">' + "".join(thumbnails) + "</div></details>")
     emoji = "".join(f'<figure><img loading="lazy" src="../emojis/dolphin_{emotion}.png" '
                     f'width="128" height="128" alt=""><figcaption>{esc(emotion.title())}</figcaption></figure>'
@@ -160,9 +178,14 @@ def main():
     media = static / "media"
     media.mkdir(parents=True, exist_ok=True)
     for source, target in ((ROOT / LOGO, "logo.jpg"),
-                           (ROOT / "stickers/dolphin_welcome.png", "dolphin.png"),
+                           *((ROOT / "emojis" / f"{mark}.png", f"{mark}.png")
+                             for mark, _ in GAME_MARKS.values() if mark),
                            *[(p, p.name) for p in (ROOT / "assets/fonts").glob("*")]):
         shutil.copyfile(source, media / target)
+    for key, scene, _, _ in scenes(scene_sheets()):
+        if key == "welcome" or key in GAME_CHAT:
+            scene.save(media / f"{key}.webp", "WEBP", quality=88, method=6)
+    (static / ".nojekyll").touch()
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     (static / "style.css").write_text(css.replace("FONT_PATH", "media/"), encoding="utf-8")
     (ROOT / "preview/style.css").write_text(css.replace("FONT_PATH", "../assets/fonts/"), encoding="utf-8")

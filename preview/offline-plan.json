@@ -7041,20 +7041,20 @@
       "upload": "sticker"
     },
     {
-      "label": "Post resource: Welcome to CSUCI Esports",
+      "label": "Post resource: Welcome to CSUCI Esports!",
       "method": "POST",
       "route": "/channels/@channel:welcome/messages",
       "body": {
         "embeds": [
           {
-            "title": "Welcome to CSUCI Esports",
+            "title": "Welcome to CSUCI Esports!",
             "color": 1478399,
-            "description": "👋 Wave, react, or send a sticker when someone joins.\n🎮 Pick your games in **Channels & Roles**.\n💬 Say hi in [[introductions]], chat in [[general]], or find players in [[looking-for-group]].",
+            "description": "👋 Wave, react, or send a sticker when someone joins.\n\n🎮 **Pick your games**\nOpen **Channels & Roles** in the server sidebar, then choose every game you play. You can change your picks anytime.\n<:game_overwatch:@emoji:game_overwatch> Overwatch  <:game_deadlock:@emoji:game_deadlock> Deadlock  <:game_marvel_rivals:@emoji:game_marvel_rivals> Marvel Rivals  <:game_valorant:@emoji:game_valorant> VALORANT  <:game_smash:@emoji:game_smash> Smash  🕹️ Variety Games\n\n💬 Say hi in [[introductions]], chat in [[general]], or find teammates in [[looking-for-group]].",
             "image": {
               "url": "attachment://welcome.png"
             },
             "footer": {
-              "text": "CSUCI resource · welcome · 4cfd6654f7bf64bfd3"
+              "text": "CSUCI resource · welcome · 5f80a648c33a27c51d"
             }
           }
         ],
@@ -7081,18 +7081,18 @@
             ]
           }
         ],
-        "nonce": "4cfd6654f7bf64bfd3",
+        "nonce": "5f80a648c33a27c51d",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
             "filename": "welcome.png",
-            "description": "Welcome to CSUCI Esports"
+            "description": "Welcome to CSUCI Esports!"
           }
         ]
       },
-      "file": "graphics\\export\\welcome.png",
-      "sha256": "4dc59fecf93364877ddd26af288f4e305afe7e8fd25959979884b73dbc3e372e",
+      "file": "graphics\\export\\channel-intros\\welcome.png",
+      "sha256": "f9ead382110d37820d3154257687c036b688398804f30fc7cf55d962fc1c59d0",
       "upload": "message"
     },
     {
@@ -7105,8 +7105,11 @@
             "title": "Introduce yourself",
             "color": 1478399,
             "description": "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].",
+            "image": {
+              "url": "attachment://introductions.png"
+            },
             "footer": {
-              "text": "CSUCI resource · introductions · 105b3fad9b56c51330"
+              "text": "CSUCI resource · introductions · 3d61fb89ba19fe9e7a"
             }
           }
         ],
@@ -7115,9 +7118,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "105b3fad9b56c51330",
-        "enforce_nonce": true
-      }
+        "nonce": "3d61fb89ba19fe9e7a",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "introductions.png",
+            "description": "Introduce yourself"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\introductions.png",
+      "sha256": "b97cd9b30be6b039d82cd702362af30098852d8fb55832195f0e87e5ba89457e",
+      "upload": "message"
     },
     {
       "label": "Post resource: Join the Club",
@@ -7130,10 +7143,10 @@
             "color": 1478399,
             "description": "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.",
             "image": {
-              "url": "attachment://join.png"
+              "url": "attachment://join-the-club.png"
             },
             "footer": {
-              "text": "CSUCI resource · join-the-club · 399343aafec0f6a4c7"
+              "text": "CSUCI resource · join-the-club · 8c7a88adbd23e3de0b"
             }
           }
         ],
@@ -7160,18 +7173,18 @@
             ]
           }
         ],
-        "nonce": "399343aafec0f6a4c7",
+        "nonce": "8c7a88adbd23e3de0b",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "join.png",
+            "filename": "join-the-club.png",
             "description": "Join the Club"
           }
         ]
       },
-      "file": "graphics\\export\\join.png",
-      "sha256": "7327104079aea77589c643b6b94d14b5bb5a85ed2bd80e032213daccbba42ddc",
+      "file": "graphics\\export\\channel-intros\\join-the-club.png",
+      "sha256": "4909abea427e4fe5e6b89aa1e4bc74fc17d88ccb8a2cdd32002f4a587bd4645b",
       "upload": "message"
     },
     {
@@ -7188,7 +7201,7 @@
               "url": "attachment://rules.png"
             },
             "footer": {
-              "text": "CSUCI resource · rules · 0e5c77014fc7682d09"
+              "text": "CSUCI resource · rules · d88c0dbf2a2fef3fba"
             }
           }
         ],
@@ -7209,7 +7222,7 @@
             ]
           }
         ],
-        "nonce": "0e5c77014fc7682d09",
+        "nonce": "d88c0dbf2a2fef3fba",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7219,8 +7232,8 @@
           }
         ]
       },
-      "file": "graphics\\export\\rules.png",
-      "sha256": "f442bdd2ee7f63ce3e309edba46ce9c4fd472d8d82fa360e05d7e1bc8d2d3d90",
+      "file": "graphics\\export\\channel-intros\\rules.png",
+      "sha256": "d3e4965b7c864ec1fe91552d00863e8d25e30649cdcaf853b27bdfd7bd7b3262",
       "upload": "message"
     },
     {
@@ -7236,7 +7249,7 @@
               "url": "attachment://resources.png"
             },
             "footer": {
-              "text": "CSUCI resource · resources · 209647d76947f07f72"
+              "text": "CSUCI resource · resources · f1056996ba61565a58"
             }
           }
         ],
@@ -7275,7 +7288,7 @@
             ]
           }
         ],
-        "nonce": "209647d76947f07f72",
+        "nonce": "f1056996ba61565a58",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7285,8 +7298,8 @@
           }
         ]
       },
-      "file": "graphics\\export\\resources.png",
-      "sha256": "3f2dcc2150a7203697da8f5dccc7fe27a5d6beeee8834d38e094615fa30799b6",
+      "file": "graphics\\export\\channel-intros\\resources.png",
+      "sha256": "826376540facfc809015762076cbe959be3c2402c7d524ccb58c84666b0e0677",
       "upload": "message"
     },
     {
@@ -7318,10 +7331,10 @@
               }
             ],
             "image": {
-              "url": "attachment://officers.png"
+              "url": "attachment://meet-the-crew.png"
             },
             "footer": {
-              "text": "CSUCI resource · meet-the-crew · 8dbcad86ebd975e920"
+              "text": "CSUCI resource · meet-the-crew · ee123ce39533de507e"
             }
           }
         ],
@@ -7342,18 +7355,18 @@
             ]
           }
         ],
-        "nonce": "8dbcad86ebd975e920",
+        "nonce": "ee123ce39533de507e",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "officers.png",
+            "filename": "meet-the-crew.png",
             "description": "Meet Your Officers"
           }
         ]
       },
-      "file": "graphics\\export\\officers.png",
-      "sha256": "1df4ee1385e98b9d85f3010994dcc098ca9a4e5a5e27392ed2fa52b331b2bee9",
+      "file": "graphics\\export\\channel-intros\\meet-the-crew.png",
+      "sha256": "9881430d20949b29928ce566b93db81a860fb443cdcc4bd404e030b18620ee29",
       "upload": "message"
     },
     {
@@ -7369,7 +7382,7 @@
               "url": "attachment://socials.png"
             },
             "footer": {
-              "text": "CSUCI resource · socials · 807fb1c330f329cf7d"
+              "text": "CSUCI resource · socials · e0ddee2e7db8261231"
             }
           }
         ],
@@ -7408,7 +7421,7 @@
             ]
           }
         ],
-        "nonce": "807fb1c330f329cf7d",
+        "nonce": "e0ddee2e7db8261231",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7418,8 +7431,8 @@
           }
         ]
       },
-      "file": "graphics\\export\\socials.png",
-      "sha256": "86f0a7436e7186335c57ede9b1d990d473c6445c5e9b96ff177105335b82830f",
+      "file": "graphics\\export\\channel-intros\\socials.png",
+      "sha256": "4b8c66a8f8a51ae9c85ad5727db13e339e318a7544c0e3967a5858777870a065",
       "upload": "message"
     },
     {
@@ -7432,8 +7445,11 @@
             "title": "FAQ",
             "color": 1478399,
             "description": "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**Where can I join a game?** Use [[looking-for-group]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].",
+            "image": {
+              "url": "attachment://faq.png"
+            },
             "footer": {
-              "text": "CSUCI resource · faq · 925cd18833bf1660ec"
+              "text": "CSUCI resource · faq · a056b67f7da8b559d2"
             }
           }
         ],
@@ -7442,9 +7458,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "925cd18833bf1660ec",
-        "enforce_nonce": true
-      }
+        "nonce": "a056b67f7da8b559d2",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "faq.png",
+            "description": "FAQ"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\faq.png",
+      "sha256": "c2acde60521b8917c5e66f1d21d23e74eaa6a57c693ac85437cf7c40c3e1c698",
+      "upload": "message"
     },
     {
       "label": "Post resource: Club Updates",
@@ -7456,8 +7482,11 @@
             "title": "Club Updates",
             "color": 1478399,
             "description": "Club news appears here. Adjust your update preferences in Channels & Roles.",
+            "image": {
+              "url": "attachment://announcements.png"
+            },
             "footer": {
-              "text": "CSUCI resource · announcements · 96b41df218ddcb5845"
+              "text": "CSUCI resource · announcements · 3e41d04b309e8e8429"
             }
           }
         ],
@@ -7466,9 +7495,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "96b41df218ddcb5845",
-        "enforce_nonce": true
-      }
+        "nonce": "3e41d04b309e8e8429",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "announcements.png",
+            "description": "Club Updates"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\announcements.png",
+      "sha256": "a572f63ffae1098097fa90fae4c99773f7f7240175e9edd6e1f8a1542b5711af",
+      "upload": "message"
     },
     {
       "label": "Post resource: Upcoming Events",
@@ -7481,10 +7520,10 @@
             "color": 1478399,
             "description": "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.",
             "image": {
-              "url": "attachment://events.png"
+              "url": "attachment://event-announcements.png"
             },
             "footer": {
-              "text": "CSUCI resource · event-announcements · f00ad994e63f21f5cf"
+              "text": "CSUCI resource · event-announcements · 0cafadb058ab84d29c"
             }
           }
         ],
@@ -7505,18 +7544,18 @@
             ]
           }
         ],
-        "nonce": "f00ad994e63f21f5cf",
+        "nonce": "0cafadb058ab84d29c",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "events.png",
+            "filename": "event-announcements.png",
             "description": "Upcoming Events"
           }
         ]
       },
-      "file": "graphics\\export\\events.png",
-      "sha256": "c9248b927ce85fae23cd3dc690b1cddbd4936d146ea1243ea9c7e11492d3264b",
+      "file": "graphics\\export\\channel-intros\\event-announcements.png",
+      "sha256": "52d94614777c0a5a09928ef7ea3d9a17647bc0b84a342d499de019a9488a4e04",
       "upload": "message"
     },
     {
@@ -7536,10 +7575,10 @@
               }
             ],
             "image": {
-              "url": "attachment://lounge.png"
+              "url": "attachment://lounge-updates.png"
             },
             "footer": {
-              "text": "CSUCI resource · lounge-updates · a1b2de65df061e942b"
+              "text": "CSUCI resource · lounge-updates · 98af682b0af01a4595"
             }
           }
         ],
@@ -7566,18 +7605,18 @@
             ]
           }
         ],
-        "nonce": "a1b2de65df061e942b",
+        "nonce": "98af682b0af01a4595",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "lounge.png",
+            "filename": "lounge-updates.png",
             "description": "Esports Lounge"
           }
         ]
       },
-      "file": "graphics\\export\\lounge.png",
-      "sha256": "9d1458b71fa924aed3814ecca5502b6471b5194f45fbaf36c0313c3d8ff4be37",
+      "file": "graphics\\export\\channel-intros\\lounge-updates.png",
+      "sha256": "cb3cd33b7c1515b99e5f4e5d45b9e12c661014924b878fa7048891ba0f5f4b4d",
       "upload": "message"
     },
     {
@@ -7591,10 +7630,10 @@
             "color": 1478399,
             "description": "Find Overwatch, Marvel Rivals, and VALORANT captains in [[esports-servers]]. Once a captain confirms your place on the roster, an officer can grant access to the private team channels here.",
             "image": {
-              "url": "attachment://team-games.png"
+              "url": "attachment://team-information.png"
             },
             "footer": {
-              "text": "CSUCI resource · team-information · f0e69bd94166981380"
+              "text": "CSUCI resource · team-information · f6830f7ac12a14fc76"
             }
           }
         ],
@@ -7615,18 +7654,18 @@
             ]
           }
         ],
-        "nonce": "f0e69bd94166981380",
+        "nonce": "f6830f7ac12a14fc76",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "team-games.png",
+            "filename": "team-information.png",
             "description": "Competitive Teams"
           }
         ]
       },
-      "file": "graphics\\export\\team-games.png",
-      "sha256": "37085a85f51f95d1cbab4466c67d5bcc42138a61c4a78add5753f61c92731ba6",
+      "file": "graphics\\export\\channel-intros\\team-information.png",
+      "sha256": "fac7a970838a56c9efb820283d7b0f076f425a621db6684ff7a22f2fb1e0fa6e",
       "upload": "message"
     },
     {
@@ -7640,10 +7679,10 @@
             "color": 1478399,
             "description": "**OverRivals 2** · Overwatch and Marvel Rivals\n**CSUCI Esports - Valorant** · VALORANT\n\nAsk the captains about tryouts, practices, and joining a roster.",
             "image": {
-              "url": "attachment://team-servers.png"
+              "url": "attachment://esports-servers.png"
             },
             "footer": {
-              "text": "CSUCI resource · esports-servers · 6ff265a2034cbef149"
+              "text": "CSUCI resource · esports-servers · 8d86c1572131f1d874"
             }
           }
         ],
@@ -7652,18 +7691,18 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "6ff265a2034cbef149",
+        "nonce": "8d86c1572131f1d874",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "team-servers.png",
+            "filename": "esports-servers.png",
             "description": "Join our team servers"
           }
         ]
       },
-      "file": "graphics\\export\\team-servers.png",
-      "sha256": "0380d8dd5bf1406d50323f7bf77d0a6516ffeddd80918e05596def9098aa9ed1",
+      "file": "graphics\\export\\channel-intros\\esports-servers.png",
+      "sha256": "8725528d467e5f35b419a1404ba77400d821cf397f869659e0f7b9cae578fcd5",
       "upload": "message"
     },
     {
@@ -7680,7 +7719,7 @@
               "url": "attachment://tryouts.png"
             },
             "footer": {
-              "text": "CSUCI resource · tryouts · 30196524ddc0e1111f"
+              "text": "CSUCI resource · tryouts · 15a5edfa2b46892cfb"
             }
           }
         ],
@@ -7689,7 +7728,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "30196524ddc0e1111f",
+        "nonce": "15a5edfa2b46892cfb",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7699,8 +7738,8 @@
           }
         ]
       },
-      "file": "graphics\\export\\tryouts.png",
-      "sha256": "adfa73e6a179ee8475589f0279f3521816c069f2b6a50446d245085b478954a2",
+      "file": "graphics\\export\\channel-intros\\tryouts.png",
+      "sha256": "a8615569fa51e2dde2ad8f219bcf9108a9e8c43aaab43e21834e2d715411197e",
       "upload": "message"
     },
     {
@@ -7713,8 +7752,11 @@
             "title": "Match Schedules",
             "color": 1478399,
             "description": "Look here for confirmed fixtures. Match announcements should include date, time zone, opponent and a stream link when available.",
+            "image": {
+              "url": "attachment://match-schedules.png"
+            },
             "footer": {
-              "text": "CSUCI resource · match-schedules · 11d15b0b5a13a63463"
+              "text": "CSUCI resource · match-schedules · d141b413cac5e12a60"
             }
           }
         ],
@@ -7723,9 +7765,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "11d15b0b5a13a63463",
-        "enforce_nonce": true
-      }
+        "nonce": "d141b413cac5e12a60",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "match-schedules.png",
+            "description": "Match Schedules"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\match-schedules.png",
+      "sha256": "acad6802ad12216a4bf754c9d66377750c55cccfed1d23d64b21c1851b63e97e",
+      "upload": "message"
     },
     {
       "label": "Post resource: Competition Updates",
@@ -7737,8 +7789,11 @@
             "title": "Competition Updates",
             "color": 1478399,
             "description": "Find confirmed results, fixtures and club team news. See [[team-information]] for roster access.",
+            "image": {
+              "url": "attachment://competitive-updates.png"
+            },
             "footer": {
-              "text": "CSUCI resource · competitive-updates · f12c7b1e65a0c812ac"
+              "text": "CSUCI resource · competitive-updates · 892ea3f2b7ea92336d"
             }
           }
         ],
@@ -7747,9 +7802,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "f12c7b1e65a0c812ac",
-        "enforce_nonce": true
-      }
+        "nonce": "892ea3f2b7ea92336d",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "competitive-updates.png",
+            "description": "Competition Updates"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\competitive-updates.png",
+      "sha256": "321208407cdf655837aadcf06002f7d45e7f3d3276faa7d977c0b8a6a51e4729",
+      "upload": "message"
     },
     {
       "label": "Post resource: Broadcast & Media",
@@ -7762,10 +7827,10 @@
             "color": 1478399,
             "description": "Start with [[casting-opportunities]] or [[content-creation]]. Get consent before recording other people or sharing their clips.",
             "image": {
-              "url": "attachment://creators.png"
+              "url": "attachment://broadcast-information.png"
             },
             "footer": {
-              "text": "CSUCI resource · broadcast-information · 6d6e31e838e6e7b976"
+              "text": "CSUCI resource · broadcast-information · 4db47dd9eadbaf8959"
             }
           }
         ],
@@ -7786,18 +7851,18 @@
             ]
           }
         ],
-        "nonce": "6d6e31e838e6e7b976",
+        "nonce": "4db47dd9eadbaf8959",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "creators.png",
+            "filename": "broadcast-information.png",
             "description": "Broadcast & Media"
           }
         ]
       },
-      "file": "graphics\\export\\creators.png",
-      "sha256": "4a71cb8afa4758cc9c6b899b9fc91c74172a7521f5669e2130211cfea24a793c",
+      "file": "graphics\\export\\channel-intros\\broadcast-information.png",
+      "sha256": "d9a1c468abf919e64d613dff74bfbc3fe80cc5003232c8ec77a7cae84d8cdee0",
       "upload": "message"
     },
     {
@@ -7810,8 +7875,11 @@
             "title": "Club Streams",
             "color": 1478399,
             "description": "The official CSUCI Esports Twitch channel is linked below. Officers can share approved public streams here.",
+            "image": {
+              "url": "attachment://live-now.png"
+            },
             "footer": {
-              "text": "CSUCI resource · live-now · a75cb844f6b19a0cfe"
+              "text": "CSUCI resource · live-now · 35a231fa4432544213"
             }
           }
         ],
@@ -7832,9 +7900,19 @@
             ]
           }
         ],
-        "nonce": "a75cb844f6b19a0cfe",
-        "enforce_nonce": true
-      }
+        "nonce": "35a231fa4432544213",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "live-now.png",
+            "description": "Club Streams"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\live-now.png",
+      "sha256": "9707acbceef914990cbbe0af9d9da3e75a1360f3a41aa6552eeffdf84062f297",
+      "upload": "message"
     },
     {
       "label": "Post resource: Report a Problem",
@@ -7846,8 +7924,11 @@
             "title": "Report a Problem",
             "color": 1478399,
             "description": "Use Discord’s built-in Report action on the relevant message when appropriate. Contact a moderator privately or use CSUCI’s official esports contact page. Keep reports, personal information and student records out of public channels.",
+            "image": {
+              "url": "attachment://report-a-problem.png"
+            },
             "footer": {
-              "text": "CSUCI resource · report-a-problem · 5a03df8f98d48cbb97"
+              "text": "CSUCI resource · report-a-problem · 72f248d82d37b70f25"
             }
           }
         ],
@@ -7868,9 +7949,19 @@
             ]
           }
         ],
-        "nonce": "5a03df8f98d48cbb97",
-        "enforce_nonce": true
-      }
+        "nonce": "72f248d82d37b70f25",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "report-a-problem.png",
+            "description": "Report a Problem"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\report-a-problem.png",
+      "sha256": "57327577b946b2923f31ccd6b435c018bb1a2692f2591b0401249d93e829bc49",
+      "upload": "message"
     },
     {
       "label": "Post resource: Officer Handover",
@@ -7882,8 +7973,11 @@
             "title": "Officer Handover",
             "color": 1478399,
             "description": "Review the local officer handbook for role assignment, event planning, private moderation and CI Sync procedures.",
+            "image": {
+              "url": "attachment://officer-hub.png"
+            },
             "footer": {
-              "text": "CSUCI resource · officer-hub · 1b6628b4d3f3731e1f"
+              "text": "CSUCI resource · officer-hub · 52990406f305033c69"
             }
           }
         ],
@@ -7892,9 +7986,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "1b6628b4d3f3731e1f",
-        "enforce_nonce": true
-      }
+        "nonce": "52990406f305033c69",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "officer-hub.png",
+            "description": "Officer Handover"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\officer-hub.png",
+      "sha256": "1e97cc12d318a57f82eabc75606984c8ef55d80e62bbb79b2e302c5e2866a0cd",
+      "upload": "message"
     },
     {
       "label": "Post resource: Staff announcements",
@@ -7906,8 +8010,11 @@
             "title": "Staff announcements",
             "color": 1478399,
             "description": "📌 Post staff deadlines, schedule changes, and decisions here. Keep meeting discussion and action items in [[staff-meetings]].",
+            "image": {
+              "url": "attachment://staff-announcements.png"
+            },
             "footer": {
-              "text": "CSUCI resource · staff-announcements · dc12a487601dde3709"
+              "text": "CSUCI resource · staff-announcements · f59dde0ac888d0f57e"
             }
           }
         ],
@@ -7916,9 +8023,19 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "dc12a487601dde3709",
-        "enforce_nonce": true
-      }
+        "nonce": "f59dde0ac888d0f57e",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "staff-announcements.png",
+            "description": "Staff announcements"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\staff-announcements.png",
+      "sha256": "83aea6256b84fb21f4f56fd3e06d5e6ffd04818c7551aa700a10632eaaac1de1",
+      "upload": "message"
     },
     {
       "label": "Post resource: Looking for Group",
@@ -7934,7 +8051,7 @@
               "url": "attachment://looking-for-group.png"
             },
             "footer": {
-              "text": "CSUCI resource · looking-for-group · 338df0be557660c208"
+              "text": "CSUCI resource · looking-for-group · b2f6fb96de5c38bb53"
             }
           }
         ],
@@ -7943,7 +8060,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "338df0be557660c208",
+        "nonce": "b2f6fb96de5c38bb53",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7954,7 +8071,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\looking-for-group.png",
-      "sha256": "5f28bfa33080238754a36832a1a5231a559346abd0c2e4e557809caafa55b5cd",
+      "sha256": "0be7ce0cfe798a549f656d5a990d8fc01c7ffa7a739b7e7a7ea6166f62d4f78d",
       "upload": "message"
     },
     {
@@ -7971,7 +8088,7 @@
               "url": "attachment://music-requests.png"
             },
             "footer": {
-              "text": "CSUCI resource · music-requests · b4aff606c7d1242f2c"
+              "text": "CSUCI resource · music-requests · ee40fe87c131a305f0"
             }
           }
         ],
@@ -7992,7 +8109,7 @@
             ]
           }
         ],
-        "nonce": "b4aff606c7d1242f2c",
+        "nonce": "ee40fe87c131a305f0",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8003,7 +8120,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\music-requests.png",
-      "sha256": "5e596a5d107e67715608588cbbb577173efd3ef9c3e7e0696167aaa3433063e4",
+      "sha256": "d2e7e38b8885e1f0f7a5f6cd4d5e9812a604c0e44ce13ef20ea61ec49773a2e8",
       "upload": "message"
     },
     {
@@ -8604,5 +8721,5 @@
       }
     }
   ],
-  "approval": "ac5ac19e43cc847e13e6a3818b21ee54ca7bff8ed1dd521df87bf05abd3cf755"
+  "approval": "918eb5f74b1f175224923aaf900b4bf88c370f36100c9d02e486c2056e108fde"
 }

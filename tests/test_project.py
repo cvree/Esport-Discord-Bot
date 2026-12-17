@@ -257,7 +257,11 @@ class FakeDiscord:
             s[route.split("/")[-1]].append(row)
             return row
         if "/messages" in route:
-            key = p["embeds"][0]["footer"]["text"].split(" · ")[1]
+            marker, key, _ = p["embeds"][0]["footer"]["text"].split(" · ")
+            if marker == "CSUCI guide art":
+                guide = next(thread for thread in s["forums"][key] if thread["id"] == route.split("/")[-1])
+                guide["starter_embeds"] = p["embeds"]
+                return guide
             row = self.make({"embeds": p["embeds"], "components": p["components"]})
             s["messages"][key] = [row]
             return row
@@ -331,7 +335,7 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.assertEqual(len(plan["actions"]), 4)
         self.assertEqual(set(plan["actions"][0]["body"]), {"colors"})
         expected = next(a for a in plan["actions"] if a["label"] == "Update resource: Join our team servers")
-        self.assertEqual(expected["body"]["embeds"][0]["image"]["url"], "attachment://team-servers.png")
+        self.assertEqual(expected["body"]["embeds"][0]["image"]["url"], "attachment://esports-servers.png")
         original_request = server.request
         deferred = []
 
@@ -380,11 +384,14 @@ class BuilderIntegrationTests(unittest.TestCase):
     def test_channel_intros_reuse_existing_messages_and_skip_special_channels(self):
         server = FakeDiscord(self.state)
         self.run_once(server)
+        games = next(channel for channel in self.state["channels"] if channel["name"] == "Games")
+        self.state["channels"].append({"id": "100000000000000998", "name": "overwatch", "type": 0,
+                                       "parent_id": games["id"]})
         planner = Planner(self.cfg, self.state)
         plan = planner.build_channel_intros()
         self.assertTrue(plan["actions"])
-        self.assertTrue(any("channel-intros" in action.get("file", "") for action in plan["actions"]))
-        self.assertFalse(any("team-servers.png" in action.get("file", "") for action in plan["actions"]))
+        self.assertTrue(all("channel-intros" in action["file"] for action in plan["actions"]))
+        self.assertTrue(any(Path(action["file"]).name == "overwatch.png" for action in plan["actions"]))
         excluded = {planner.channels[key] for key in ("staff-meetings", "game-forum", "get-help", "outdated-club-info")}
         self.assertTrue(all(action["route"].split("/")[2] not in excluded for action in plan["actions"]))
         with patch("src.builder.log"), patch("builtins.print"):
@@ -396,7 +403,18 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.assertTrue(guides[0]["route"].endswith("/threads"))
         self.assertEqual(guides[0]["body"]["message"]["embeds"][0]["image"]["url"],
                          "attachment://staff-meetings.png")
-        self.state["forums"]["staff-meetings"].append({"owner_id": BUILDER, "name": guides[0]["body"]["name"]})
+        thread_id = "100000000000000997"
+        thread = {"id": thread_id, "owner_id": BUILDER, "name": guides[0]["body"]["name"],
+                  "starter_embeds": [], "thread_metadata": {"archived": True}}
+        self.state["forums"]["staff-meetings"].append(thread)
+        self.assertEqual(Planner(self.cfg, self.state).build_channel_intros()["archived_guides"], ["staff-meetings"])
+        thread["thread_metadata"]["archived"] = False
+        planner = Planner(self.cfg, self.state)
+        refreshed = planner.build_channel_intros()
+        self.assertEqual(len(refreshed["actions"]), 1)
+        self.assertEqual(refreshed["actions"][0]["route"], f"/channels/{thread_id}/messages/{thread_id}")
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(refreshed, planner, server)
         self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
 
     def test_community_update_swaps_channel_names_with_original_join_id(self):
