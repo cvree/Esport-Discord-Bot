@@ -32,7 +32,7 @@ def resources(cfg):
     links = cfg["links"]
     team_invites = cfg.get("team_invites", {})
     return {
-        "welcome": ("Welcome to CSUCI Esports", "Start in [[introductions]]. Tell us what you play and when you’re usually on.\n\nOpen **Channels & Roles** at the top of the channel list to pick your games, roles, and updates. You can change them anytime.\n\nReady to play? Post in [[looking-for-group]] or check out [[esports-servers]].", "welcome", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
+        "welcome": ("Welcome to CSUCI Esports", "👋 Wave, react, or send a sticker when someone joins.\n🎮 Pick your games in **Channels & Roles**.\n💬 Say hi in [[introductions]], chat in [[general]], or find players in [[looking-for-group]].", "welcome", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
         "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", None, []),
         "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", "join", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
         "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), "rules", [("Discord Guidelines", "https://discord.com/guidelines")]),
@@ -53,6 +53,8 @@ def resources(cfg):
         "report-a-problem": ("Report a Problem", "Use Discord’s built-in Report action on the relevant message when appropriate. Contact a moderator privately or use CSUCI’s official esports contact page. Keep reports, personal information and student records out of public channels.", None, [("Campus contact", links["contact"])]),
         "officer-hub": ("Officer Handover", "Review the local officer handbook for role assignment, event planning, private moderation and CI Sync procedures.", None, []),
         "staff-announcements": ("Staff announcements", "📌 Post staff deadlines, schedule changes, and decisions here. Keep meeting discussion and action items in [[staff-meetings]].", None, []),
+        "looking-for-group": ("Looking for Group", "🎮 Post the game, mode, number of players, and time with your time zone.\n🙋 React or reply if you’d like to join.", "channel-intros/looking-for-group", []),
+        "music-requests": ("Music Requests", "🎵 Join [[music-voice]], then type `m!play Daft Punk One More Time` here to request a song with Jockie Music.\n📋 `m!queue` shows what’s next. `m!skip` skips the current track when you have permission.", "channel-intros/music-requests", [("Jockie commands", "https://www.jockiemusic.com/commands")]),
     }
 
 

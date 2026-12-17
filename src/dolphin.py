@@ -23,8 +23,8 @@ from src.tickets import TicketDesk
 
 GUILD_OBJECT = discord.Object(id=int(GUILD))
 NO_MENTIONS = discord.AllowedMentions.none()
-COMMANDS = ("help", "lfg", "duo", "events", "lounge", "join", "officers", "teams", "tryouts",
-            "socials", "suggest", "kudos", "clip", "randomgame", "coinflip", "trivia", "dolphin", "meta")
+COMMANDS = ("help", "events", "lounge", "join", "officers", "teams", "tryouts",
+            "socials", "suggest", "clip", "randomgame", "coinflip", "trivia", "dolphin", "meta")
 
 
 def public_clip(raw):
@@ -306,7 +306,6 @@ def register(bot):
     tree = bot.tree
     game_roles = {game["name"]: game["role"] for game in cfg["games"]}
     names = list(game_roles)
-    pace_choices = [app_commands.Choice(name=n, value=n) for n in ("Casual", "Competitive")]
 
     async def suggest_game(interaction: discord.Interaction, current: str):
         if interaction.guild_id != int(GUILD):
@@ -406,17 +405,6 @@ def register(bot):
                                          allowed_mentions=NO_MENTIONS)
         await interaction.followup.send(f"Posted in {post.thread.mention}.", ephemeral=True)
 
-    @command("kudos", "Thank a server member in bot-commands.")
-    async def kudos(interaction: discord.Interaction, member: discord.Member, thanks: str):
-        if member.id == interaction.user.id or member.bot:
-            raise ValueError("Choose another community member.")
-        thanks = cleaned(thanks, 220, required=True)
-        rate(interaction, "kudos", 900)
-        await interaction.response.defer(ephemeral=True, thinking=True)
-        channel = await bot.mapped_channel("bot-commands")
-        await channel.send(embed=format_embed("Kudos", f"<@{interaction.user.id}> thanked <@{member.id}>.\n{thanks}"))
-        await interaction.followup.send("Kudos shared without sending a ping.", ephemeral=True)
-
     @command("clip", "Share your Twitch or YouTube clip with consent.")
     async def clip(interaction: discord.Interaction, link: str, permission_to_share: bool):
         if not permission_to_share:
@@ -468,59 +456,6 @@ def register(bot):
         else:
             content = f"Find other players in <#{bot.channel_ids['looking-for-group']}>."
         await reply(interaction, selected or "Game resources", content, art=game_roles.get(selected))
-
-    async def publish(interaction, game, mode, pace, rank, count, time, description, notify):
-        game = next((name for name in names if name.casefold() == game.strip().casefold()), None)
-        if game is None:
-            raise ValueError("Choose a game from the list.")
-        delay = bot.store.cooldown((f"lfg:{interaction.user.id}", bot.settings["lfg_cooldown_seconds"]))
-        if delay:
-            raise ValueError(f"Try again in {delay} seconds.")
-        group = bot.store.create(interaction.user.id, game, mode, pace, rank, count, time, description)
-        await interaction.response.defer(ephemeral=True, thinking=True)
-        try:
-            channel = await bot.mapped_channel("looking-for-group")
-            ping = None
-            if notify and bot.settings["allow_game_notifications"] and game != "Other Games":
-                rid = bot.role_ids[game_roles[game]]
-                role = interaction.guild.get_role(rid)
-                if (role and isinstance(interaction.user, discord.Member)
-                        and role in interaction.user.roles and channel.permissions_for(interaction.guild.me).mention_everyone):
-                    cooldown = bot.store.cooldown(
-                        (f"ping:game:{rid}", bot.settings["ping_per_game_seconds"]),
-                        (f"ping:member:{interaction.user.id}", bot.settings["ping_per_member_seconds"]))
-                    if not cooldown:
-                        ping = role
-            file = ROOT / "graphics/export" / f"{game_roles[game]}.png"
-            artwork = file.is_file() and channel.permissions_for(interaction.guild.me).attach_files
-            attachments = {"file": discord.File(file, description=f"{game} game card")} if artwork else {}
-            post = await channel.send(content=ping.mention if ping else None,
-                                      allowed_mentions=discord.AllowedMentions(roles=[ping]) if ping else NO_MENTIONS,
-                                      embed=group_embed(bot.store.get(group), f"attachment://{file.name}" if artwork else None),
-                                      view=LobbyView(bot, group), **attachments)
-        except (discord.HTTPException, ValueError):
-            bot.store.discard(group)
-            raise
-        bot.store.bind(group, post.id)
-        note = " The opt-in game role was notified." if ping else (" No role was notified." if notify else "")
-        await interaction.followup.send(f"[Lobby posted]({post.jump_url}).{note}", ephemeral=True)
-
-    @command("lfg", "Post a lobby other members can join or leave.")
-    @app_commands.autocomplete(game=suggest_game)
-    @app_commands.choices(pace=pace_choices)
-    @app_commands.describe(time="Enter now or YYYY-MM-DDTHH:MM-08:00 with the applicable UTC offset")
-    async def lfg(interaction: discord.Interaction, game: str, mode: str, pace: str,
-                  count: app_commands.Range[int, 1, 9], time: str = "now", rank: str = "",
-                  description: str = "", notify: bool = False):
-        await publish(interaction, game, mode, pace, rank, count, time, description, notify)
-
-    @command("duo", "Find one partner for a game.")
-    @app_commands.autocomplete(game=suggest_game)
-    @app_commands.choices(pace=pace_choices)
-    async def duo(interaction: discord.Interaction, game: str, mode: str = "Duo",
-                  pace: str = "Casual", time: str = "now", rank: str = "", description: str = ""):
-        await publish(interaction, game, mode, pace, rank, 1, time, description, False)
-
 
 def main():
     parser = argparse.ArgumentParser()

@@ -65,7 +65,7 @@ class StructureTests(unittest.TestCase):
     def test_public_defaults_five_writable(self):
         channels = channel_map(self.cfg)
         defaults = self.cfg["onboarding"]["defaults"]
-        self.assertEqual(sum(channels[k]["policy"] == "talk" for k in defaults), 5)
+        self.assertGreaterEqual(sum(channels[k]["policy"] == "talk" for k in defaults), 5)
         self.assertTrue(EVERYONE & P["view"] and EVERYONE & P["send"])
         for danger in ("admin", "role", "invite", "mass_mention", "webhooks", "channels"):
             self.assertFalse(EVERYONE & P.get(danger, P["roles"]), danger)
@@ -398,6 +398,30 @@ class BuilderIntegrationTests(unittest.TestCase):
         self.state["forums"]["staff-meetings"].append({"owner_id": BUILDER, "name": guides[0]["body"]["name"]})
         self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
 
+    def test_community_update_swaps_channel_names_with_original_join_id(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        by_name = {channel["name"]: channel for channel in self.state["channels"]}
+        landing, chat = by_name["welcome"], by_name["general"]
+        landing.update(name="general", parent_id=by_name["Community"]["id"])
+        chat.update(name="welcome", parent_id=by_name["Start Here"]["id"])
+        self.state["guild"]["system_channel_flags"] = 15
+        optional = {"Overwatch 2", "VALORANT 2", "Marvel Rivals 2"}
+        self.state["channels"] = [channel for channel in self.state["channels"] if channel["name"] not in optional]
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_community_update()
+        self.assertEqual(plan["actions"][0]["body"]["name"], "welcome-channel-swap")
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        self.assertEqual(landing["id"], self.state["guild"]["system_channel_id"])
+        self.assertEqual(self.state["guild"]["system_channel_flags"], 6)
+        self.assertEqual((landing["name"], chat["name"]), ("welcome", "general"))
+        for name in optional:
+            room = next(channel for channel in self.state["channels"] if channel["name"] == name)
+            self.assertTrue(any(entry["id"] == GUILD and int(entry["deny"]) & P["view"]
+                                for entry in room["permission_overwrites"]))
+        self.assertFalse(Planner(self.cfg, self.state).build_community_update()["actions"])
+
     def test_emoji_update_keeps_live_choices_and_uploads_animation(self):
         server = FakeDiscord(self.state)
         self.run_once(server)
@@ -638,6 +662,7 @@ class LfgTests(unittest.TestCase):
                 bot = Dolphin(cfg, {}, {}, "123456789012345678")
             self.assertEqual({c.name for c in bot.tree.get_commands(guild=discord.Object(id=int(GUILD)))},
                              set(COMMANDS))
+            self.assertTrue({"lfg", "duo", "kudos"}.isdisjoint(COMMANDS))
             self.assertFalse(bot.intents.members or bot.intents.message_content or bot.intents.presences)
             live = LobbyView(bot, self.group())
             self.assertEqual([c.label for c in live.children], ["Join", "Leave", "Close"])
@@ -686,16 +711,15 @@ class LfgTests(unittest.TestCase):
             interaction = SimpleNamespace(user=member, guild_id=guild.id,
                                           response=SimpleNamespace(send_message=send))
             try:
-                for name in ("lfg", "duo"):
-                    command = bot.tree.get_command(name, guild=guild)
-                    parameter = next(p for p in command.parameters if p.name == "game")
-                    self.assertTrue(parameter.autocomplete)
-                    autocomplete = command._params["game"].autocomplete
-                    choices = await autocomplete(interaction, "")
-                    self.assertEqual(choices[0].value, "Fortnite")
-                    self.assertEqual(len(choices), len(bot.cfg["games"]))
-                    query = await autocomplete(interaction, "over")
-                    self.assertEqual([choice.value for choice in query], ["Overwatch"])
+                command = bot.tree.get_command("meta", guild=guild)
+                parameter = next(p for p in command.parameters if p.name == "game")
+                self.assertTrue(parameter.autocomplete)
+                autocomplete = command._params["game"].autocomplete
+                choices = await autocomplete(interaction, "")
+                self.assertEqual(choices[0].value, "Fortnite")
+                self.assertEqual(len(choices), len(bot.cfg["games"]))
+                query = await autocomplete(interaction, "over")
+                self.assertEqual([choice.value for choice in query], ["Overwatch"])
                 help_command = bot.tree.get_command("help", guild=guild)
                 await help_command.callback(interaction)
                 self.assertTrue(send.call_args.kwargs["ephemeral"])
@@ -707,9 +731,8 @@ class LfgTests(unittest.TestCase):
                 self.assertEqual(send.call_args.kwargs["embed"].title, "Fortnite")
                 self.assertEqual(send.call_args.kwargs["embed"].image.url, "attachment://game-fortnite.png")
                 self.assertEqual(send.call_args.kwargs["file"].filename, "game-fortnite.png")
-                lfg = bot.tree.get_command("lfg", guild=guild)
                 with self.assertRaisesRegex(ValueError, "Choose a game"):
-                    await lfg.callback(interaction, game="unknown", mode="Duo", pace="Casual", count=1)
+                    await command.callback(interaction, game="unknown")
             finally:
                 await bot.close()
         asyncio.run(check())

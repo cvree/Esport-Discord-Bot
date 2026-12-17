@@ -344,8 +344,8 @@
           "key": "welcome",
           "name": "welcome",
           "type": 0,
-          "policy": "read",
-          "topic": "Rules, introductions, and game roles."
+          "policy": "talk",
+          "topic": "Wave, react or send a sticker when someone joins. Find the rules, game roles, and introductions here."
         },
         {
           "key": "join-the-club",
@@ -450,7 +450,7 @@
           "name": "looking-for-group",
           "type": 0,
           "policy": "talk",
-          "topic": "Post the game, mode, players needed, and time zone."
+          "topic": "Post a game, mode, players needed, and time. React 🙋 or reply to join."
         },
         {
           "key": "gaming-clips",
@@ -588,7 +588,14 @@
         },
         {
           "key": "overwatch-practice",
-          "name": "Overwatch Practice",
+          "name": "Overwatch 1",
+          "previous_name": "Overwatch Practice",
+          "type": 2,
+          "policy": "overwatch-team"
+        },
+        {
+          "key": "overwatch-practice-2",
+          "name": "Overwatch 2",
           "type": 2,
           "policy": "overwatch-team"
         }
@@ -615,7 +622,14 @@
         },
         {
           "key": "valorant-practice",
-          "name": "VALORANT Practice",
+          "name": "VALORANT 1",
+          "previous_name": "VALORANT Practice",
+          "type": 2,
+          "policy": "valorant-team"
+        },
+        {
+          "key": "valorant-practice-2",
+          "name": "VALORANT 2",
           "type": 2,
           "policy": "valorant-team"
         }
@@ -642,7 +656,14 @@
         },
         {
           "key": "marvel-rivals-practice",
-          "name": "Marvel Rivals Practice",
+          "name": "Marvel Rivals 1",
+          "previous_name": "Marvel Rivals Practice",
+          "type": 2,
+          "policy": "marvel-rivals-team"
+        },
+        {
+          "key": "marvel-rivals-practice-2",
+          "name": "Marvel Rivals 2",
           "type": 2,
           "policy": "marvel-rivals-team"
         }
@@ -729,7 +750,7 @@
           "name": "music-requests",
           "type": 0,
           "policy": "talk",
-          "topic": "Queue music here for the Music voice channel."
+          "topic": "Join 🎵 Music, then type m!play followed by a song name here. Use m!queue to see what’s next."
         }
       ]
     },

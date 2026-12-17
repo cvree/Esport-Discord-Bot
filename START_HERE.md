@@ -32,7 +32,7 @@ The default run preserves the uploaded icon. If its slot is empty and the owner 
 5. The setup file opens the **DOLPHIN Bot** page. Under **Token**, click **Reset Token**, confirm, and click **Copy**. Paste into the setup window at **Paste DOLPHIN bot token (hidden)**, then press **Enter**. Windows Credential Manager stores the token. The launcher starts DOLPHIN and registers the commands.
 6. When the window says DOLPHIN is online, try **/help** in **#bot-commands**. Keep the window open while the bot is running. Use **RUN_DOLPHIN.bat** the next time you want to start it.
 
-Members pick games in **Channels & Roles**. DOLPHIN shows those games in private **/help** replies and lists them first in **/lfg** and **/duo**. Members can use **/randomgame** with **my_games** set to **True** to draw from their picks. Run the sync command again after updating the command options.
+Members pick games in **Channels & Roles**. DOLPHIN shows those games in private **/help** replies and lists them first in **/meta**. Members can use **/randomgame** with **my_games** set to **True** to draw from their picks. To find players, post directly in **#looking-for-group** and react or reply to join.
 
 Users can still use plain-text LFG, forums, native Events, polls, Discord reporting, CI Sync, and permanent voice rooms when DOLPHIN is offline.
 

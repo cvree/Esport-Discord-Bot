@@ -1,5 +1,11 @@
 # Changelog
 
+## Welcome, team voice rooms, and music
+
+- Swap the existing welcome and general channels with their histories. Enable waves, reactions, and sticker replies in the welcome chat.
+- Pair the private Overwatch, VALORANT, and Marvel Rivals voice rooms and show Jockie Music request commands next to the Music room link.
+- Remove `/lfg`, `/duo`, and `/kudos` from DOLPHIN. Players can post directly in `#looking-for-group`.
+
 ## Channel introductions
 
 - Add 72 illustrated channel cards and a browsable preview grouped by category.

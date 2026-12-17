@@ -1471,72 +1471,12 @@
           {
             "id": "1582189447003246694",
             "type": 0,
-            "allow": "0",
-            "deny": "563327910545472"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:esports-lounge-director",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:event-coordinator",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:officer",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:social-media-marketing-lead",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "274877909056",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "274877909056",
+            "allow": "562949953421312",
             "deny": "0"
           }
         ],
         "parent_id": "@category:start-here",
-        "topic": "Rules, introductions, and game roles.",
+        "topic": "Wave, react or send a sticker when someone joins. Find the rules, game roles, and introductions here.",
         "nsfw": false,
         "type": 0
       },
@@ -2261,7 +2201,7 @@
           }
         ],
         "parent_id": "@category:community",
-        "topic": "Post the game, mode, players needed, and time zone.",
+        "topic": "Post a game, mode, players needed, and time. React 🙋 or reply to join.",
         "nsfw": false,
         "type": 0
       },
@@ -3004,11 +2944,11 @@
       "capture": "@channel:overwatch-practice-plans"
     },
     {
-      "label": "Create voice Overwatch Practice",
+      "label": "Create voice Overwatch 1",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "Overwatch Practice",
+        "name": "Overwatch 1",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -3063,6 +3003,67 @@
         "type": 2
       },
       "capture": "@channel:overwatch-practice"
+    },
+    {
+      "label": "Create voice Overwatch 2",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Overwatch 2",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:overwatch-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:overwatch-team",
+        "type": 2
+      },
+      "capture": "@channel:overwatch-practice-2"
     },
     {
       "label": "Create category VALORANT Team",
@@ -3251,11 +3252,11 @@
       "capture": "@channel:valorant-practice-plans"
     },
     {
-      "label": "Create voice VALORANT Practice",
+      "label": "Create voice VALORANT 1",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "VALORANT Practice",
+        "name": "VALORANT 1",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -3310,6 +3311,67 @@
         "type": 2
       },
       "capture": "@channel:valorant-practice"
+    },
+    {
+      "label": "Create voice VALORANT 2",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "VALORANT 2",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:valorant-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:valorant-team",
+        "type": 2
+      },
+      "capture": "@channel:valorant-practice-2"
     },
     {
       "label": "Create category Marvel Rivals Team",
@@ -3498,11 +3560,11 @@
       "capture": "@channel:marvel-rivals-practice-plans"
     },
     {
-      "label": "Create voice Marvel Rivals Practice",
+      "label": "Create voice Marvel Rivals 1",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "Marvel Rivals Practice",
+        "name": "Marvel Rivals 1",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -3557,6 +3619,67 @@
         "type": 2
       },
       "capture": "@channel:marvel-rivals-practice"
+    },
+    {
+      "label": "Create voice Marvel Rivals 2",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "Marvel Rivals 2",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:marvel-rivals-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:marvel-rivals-team",
+        "type": 2
+      },
+      "capture": "@channel:marvel-rivals-practice-2"
     },
     {
       "label": "Create category Broadcast and Media",
@@ -3892,7 +4015,7 @@
           }
         ],
         "parent_id": "@category:play-together",
-        "topic": "Queue music here for the Music voice channel.",
+        "topic": "Join 🎵 Music, then type m!play followed by a song name here. Use m!queue to see what’s next.",
         "nsfw": false,
         "type": 0
       },
@@ -5798,6 +5921,8 @@
         "explicit_content_filter": 2,
         "default_message_notifications": 1,
         "rules_channel_id": "@channel:rules",
+        "system_channel_id": "@channel:welcome",
+        "system_channel_flags": 0,
         "public_updates_channel_id": "@channel:officer-hub",
         "safety_alerts_channel_id": "@channel:moderation-alerts",
         "description": "CSUCI Esports Club Discord for games, competitive teams, campus events, and the Esports Lounge."
@@ -6554,6 +6679,10 @@
           "position": 0
         },
         {
+          "id": "@channel:overwatch-practice-2",
+          "position": 1
+        },
+        {
           "id": "@channel:valorant-team-chat",
           "position": 0
         },
@@ -6566,6 +6695,10 @@
           "position": 0
         },
         {
+          "id": "@channel:valorant-practice-2",
+          "position": 1
+        },
+        {
           "id": "@channel:marvel-rivals-team-chat",
           "position": 0
         },
@@ -6576,6 +6709,10 @@
         {
           "id": "@channel:marvel-rivals-practice",
           "position": 0
+        },
+        {
+          "id": "@channel:marvel-rivals-practice-2",
+          "position": 1
         },
         {
           "id": "@channel:broadcast-information",
@@ -6912,12 +7049,12 @@
           {
             "title": "Welcome to CSUCI Esports",
             "color": 1478399,
-            "description": "Start in [[introductions]]. Tell us what you play and when you’re usually on.\n\nOpen **Channels & Roles** at the top of the channel list to pick your games, roles, and updates. You can change them anytime.\n\nReady to play? Post in [[looking-for-group]] or check out [[esports-servers]].",
+            "description": "👋 Wave, react, or send a sticker when someone joins.\n🎮 Pick your games in **Channels & Roles**.\n💬 Say hi in [[introductions]], chat in [[general]], or find players in [[looking-for-group]].",
             "image": {
               "url": "attachment://welcome.png"
             },
             "footer": {
-              "text": "CSUCI resource · welcome · 352d689206b5af2705"
+              "text": "CSUCI resource · welcome · 4cfd6654f7bf64bfd3"
             }
           }
         ],
@@ -6944,7 +7081,7 @@
             ]
           }
         ],
-        "nonce": "352d689206b5af2705",
+        "nonce": "4cfd6654f7bf64bfd3",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7784,6 +7921,92 @@
       }
     },
     {
+      "label": "Post resource: Looking for Group",
+      "method": "POST",
+      "route": "/channels/@channel:looking-for-group/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Looking for Group",
+            "color": 1478399,
+            "description": "🎮 Post the game, mode, number of players, and time with your time zone.\n🙋 React or reply if you’d like to join.",
+            "image": {
+              "url": "attachment://looking-for-group.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · looking-for-group · 338df0be557660c208"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "338df0be557660c208",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "looking-for-group.png",
+            "description": "Looking for Group"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\looking-for-group.png",
+      "sha256": "5f28bfa33080238754a36832a1a5231a559346abd0c2e4e557809caafa55b5cd",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Music Requests",
+      "method": "POST",
+      "route": "/channels/@channel:music-requests/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Music Requests",
+            "color": 1478399,
+            "description": "🎵 Join [[music-voice]], then type `m!play Daft Punk One More Time` here to request a song with Jockie Music.\n📋 `m!queue` shows what’s next. `m!skip` skips the current track when you have permission.",
+            "image": {
+              "url": "attachment://music-requests.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · music-requests · b4aff606c7d1242f2c"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Jockie commands",
+                "url": "https://www.jockiemusic.com/commands"
+              }
+            ]
+          }
+        ],
+        "nonce": "b4aff606c7d1242f2c",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "music-requests.png",
+            "description": "Music Requests"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\music-requests.png",
+      "sha256": "5e596a5d107e67715608588cbbb577173efd3ef9c3e7e0696167aaa3433063e4",
+      "upload": "message"
+    },
+    {
       "label": "Set the native Onboarding questions and defaults",
       "method": "PUT",
       "route": "/guilds/1582189447003246694/onboarding",
@@ -8381,5 +8604,5 @@
       }
     }
   ],
-  "approval": "3b7a5e91b2a66f1de286344297f3b3f35c381ab7233a584f5b42a6fc0215d05d"
+  "approval": "ac5ac19e43cc847e13e6a3818b21ee54ca7bff8ed1dd521df87bf05abd3cf755"
 }

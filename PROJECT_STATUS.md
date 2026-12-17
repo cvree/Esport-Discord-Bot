@@ -1,5 +1,7 @@
 # CSUCI Esports 2027 status
 
+The 23 approved welcome and voice changes are live. Discord sends join notices to the new `#welcome` and allows sticker replies. `#general` is in Community. Overwatch, VALORANT, and Marvel Rivals each have two private voice rooms. DOLPHIN synced its command list and removed `/lfg`, `/duo`, and `/kudos`. The Music room and request instructions are live. Jockie Music still needs the server owner’s Discord authorization.
+
 The team banners, staff channels, 20 role colors, and Channels & Roles icons are live. **Play casually** points to **#looking-for-group**. DOLPHIN restarted with game art. Discord left the President role’s gold color in place because that role is above Builder.
 
 The local preview contains 72 illustrated channel introductions. Discord verified all 58 approved updates, including the illustrated guides in `#suggestions` and `#staff-meetings`. Discord no longer lists `#game-forum`. Its card is available in the preview, and DOLPHIN restarted with `#looking-for-group` as the fallback.
@@ -13,8 +15,8 @@ The 31 approved changes are live on staging. Instagram is the first social link,
 | Item | Status |
 | --- | --- |
 | Builder | The simulated build, rerun and interrupted-build recovery passed. Discord confirmed all 31 writes in the approved update and reported zero remaining changes. |
-| Local tests | 45 passed. See [the test report](preview/test-results.json). |
-| Artwork | 72 channel introductions, 25 club cards, 15 game and team graphics, 37 emoji files, five stickers and a recruitment poster. See [channel introductions](preview/index.html#channel-intros). |
+| Local tests | 46 passed. See [the test report](preview/test-results.json). |
+| Artwork | 75 channel introductions, 25 club cards, 15 game and team graphics, 37 emoji files, five stickers and a recruitment poster. See [channel introductions](preview/index.html#channel-intros). |
 | Website | Local link hub built. ciesports.com returned HTTP 200. |
 | Discord staging | Verified 54 project roles, 70 channels in 17 categories, six onboarding questions, and four AutoMod rules. The private Tabletop channel and Esports Staff role are live. Discord confirmed that the original icon was preserved. |
 | Member list | President, Officer, Members, and Bots are set to display separately. New members get Members from the existing identity question. The owner still needs to drag Members directly above Bots in Server Settings. |

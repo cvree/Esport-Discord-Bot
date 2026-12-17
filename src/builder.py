@@ -26,6 +26,10 @@ EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
+COMMUNITY_LIVE = ROOT / ".local" / "community-plan.json"
+JOCKIE_MUSIC = "411916947773587456"
+WELCOME_SWAP = "welcome-channel-swap"
+SUPPRESS_JOIN_NOTICES = (1 << 0) | (1 << 3)
 PRESENTATION_RESOURCES = ("esports-servers", "team-information", "staff-announcements")
 PRESENTATION_PROMPTS = {"What games are you interested in?", "More games",
                         "What brings you to CSUCI Esports?", "What updates would you like?"}
@@ -118,6 +122,18 @@ def choose(rows, name, test=lambda row: True):
     if len(matches) > 1 or (matches and not test(matches[0])):
         raise ValueError(f"Resolve the existing duplicate, managed role or incompatible object named {name!r}.")
     return matches[0] if matches else None
+
+
+def jockie_member_overwrite(key, kind):
+    if key == "music-voice":
+        allow, deny = bits("view", "connect", "speak"), 0
+    elif key == "music-requests":
+        allow, deny = bits("view", "send", "history", "embed", "attach", "react"), 0
+    elif kind == 2:
+        allow, deny = 0, P["connect"]
+    else:
+        return None
+    return {"id": JOCKIE_MUSIC, "type": 1, "allow": str(allow), "deny": str(deny)}
 
 
 def find_channel(rows, spec):
@@ -219,6 +235,30 @@ def forum_guide_name(spec):
     return f"Start here · {spec['name'].replace('-', ' ').title()}"
 
 
+def welcome_pair(guild, channels):
+    landing = next((channel for channel in channels if channel["id"] == guild.get("system_channel_id")), None)
+    if not landing or landing["type"] != 0 or landing["name"] not in ("general", "welcome"):
+        raise ValueError("The server’s join channel must be the existing #general or #welcome to swap them safely.")
+    chat = [channel for channel in channels if channel["type"] == 0 and channel["id"] != landing["id"]
+            and channel["name"] in ("general", "welcome", WELCOME_SWAP)]
+    if len(chat) != 1:
+        raise ValueError("Find the two existing welcome and general channels before swapping them.")
+    return landing, chat[0]
+
+
+def inspect_community(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    roles = rest.request("GET", BASE + "/roles")
+    landing, chat = welcome_pair(guild, channels)
+    keys = ("music-requests", "looking-for-group", "music-voice",
+            *(spec["key"] for spec in channel_map(cfg).values() if spec["type"] == 2 and "practice" in spec["key"]))
+    messages = inspect_messages(rest, cfg, channels, keys)
+    messages["welcome"] = inspect_channel_messages(rest, landing, ("general", "welcome"))
+    messages["general"] = inspect_channel_messages(rest, chat, ("general", "welcome"))
+    return {"guild": guild, "roles": roles, "channels": channels, "messages": messages}
+
+
 def inspect(rest, cfg):
     guild = inspect_guild(rest, cfg)
     roles = rest.request("GET", BASE + "/roles")
@@ -262,23 +302,25 @@ def inspect_messages(rest, cfg, channels, keys):
         ch = find_channel(channels, spec)
         if not ch:
             continue
-        markers = []
-        before = ""
-        for _ in range(20):
-            batch = rest.request("GET", f"/channels/{ch['id']}/messages?limit=100" + before)
-            markers.extend({"id": m["id"], "embeds": m.get("embeds", []),
-                            "components": m.get("components", [])}
-                           for m in batch if m["author"]["id"] == BUILDER and any(
-                               e.get("footer", {}).get("text", "").startswith(f"CSUCI resource · {key} · ")
-                               for e in m.get("embeds", [])))
-            if len(batch) < 100:
-                break
-            before = f"&before={batch[-1]['id']}"
-        else:
-            if not markers:
-                raise ValueError(f"Review #{key} manually: no managed message found in 2,000 messages.")
-        messages[key] = markers
+        messages[key] = inspect_channel_messages(rest, ch, (key,))
     return messages
+
+
+def inspect_channel_messages(rest, channel, keys):
+    prefixes = tuple(f"CSUCI resource · {key} · " for key in keys)
+    markers = []
+    before = ""
+    for _ in range(20):
+        batch = rest.request("GET", f"/channels/{channel['id']}/messages?limit=100" + before)
+        markers.extend({"id": m["id"], "embeds": m.get("embeds", []), "components": m.get("components", [])}
+                       for m in batch if m["author"]["id"] == BUILDER and any(
+                           e.get("footer", {}).get("text", "").startswith(prefixes) for e in m.get("embeds", [])))
+        if len(batch) < 100:
+            return markers
+        before = f"&before={batch[-1]['id']}"
+    if not markers:
+        raise ValueError(f"Review #{channel['name']} manually: no managed message found in 2,000 messages.")
+    return markers
 
 
 class Planner:
@@ -350,6 +392,9 @@ class Planner:
         if kind == 2 and key in ("general-hangout", "gaming-lounge", "watch-party"):
             desired["permission_overwrites"] = [{"id": GUILD, "type": 0,
                                                   "allow": str(P["activities"]), "deny": "0"}]
+        jockie = jockie_member_overwrite(key, kind)
+        if jockie and any((row.get("tags") or {}).get("bot_id") == JOCKIE_MUSIC for row in self.s["roles"]):
+            desired["permission_overwrites"].append(jockie)
         if kind != 4:
             desired["parent_id"] = parent
         if kind in (0, 5, 15):
@@ -391,6 +436,8 @@ class Planner:
         body = {"features": sorted(features), "verification_level": max(guild.get("verification_level", 0), 2),
                 "explicit_content_filter": 2, "default_message_notifications": 1,
                 "rules_channel_id": self.channels["rules"],
+                "system_channel_id": self.channels["welcome"],
+                "system_channel_flags": guild.get("system_channel_flags", 0) & ~SUPPRESS_JOIN_NOTICES,
                 "public_updates_channel_id": self.channels["officer-hub"],
                 "safety_alerts_channel_id": self.channels["moderation-alerts"],
                 "description": self.cfg["description"]}
@@ -714,6 +761,71 @@ class Planner:
                 "skipped_channels": sorted(set(posts) - set(applicable))}
         return dict(info, approval=digest(info))
 
+    def build_community_update(self):
+        rows = self.s["channels"]
+        guild = self.s["guild"]
+        specs = channel_map(self.cfg)
+        for spec in self.cfg["roles"]:
+            if row := choose(self.s["roles"], spec["name"]):
+                self.roles[spec["key"]] = row["id"]
+        landing, chat = welcome_pair(guild, rows)
+        categories = {cat["key"]: cat for cat in self.cfg["categories"]}
+        team_keys = ("overwatch-team", "valorant-team", "marvel-rivals-team")
+        for key in ("start-here", "community", "play-together", *team_keys):
+            category = find_channel(rows, dict(categories[key], type=4))
+            if not category:
+                raise ValueError(f"Find the existing {categories[key]['name']} category before applying the update.")
+            self.categories[key] = category["id"]
+        if landing["name"] == "general" and chat["name"] == "welcome":
+            self.add("Prepare the original welcome channel for the swap", "PATCH", f"/channels/{chat['id']}",
+                     {"name": WELCOME_SWAP})
+        for key, source, parent in (("welcome", landing, "start-here"), ("general", chat, "community")):
+            self.channels[key] = source["id"]
+            desired = {"name": key, "parent_id": self.categories[parent], "topic": specs[key]["topic"],
+                       "permission_overwrites": overwrites("talk", self.roles, 0)}
+            changes = patch_fields(source, desired)
+            if key == "welcome":
+                siblings = [(row["position"], int(row["id"])) for row in rows
+                            if row.get("parent_id") == self.categories[parent]
+                            and row["id"] not in (landing["id"], chat["id"]) and row["type"] == 0]
+                if siblings and ("parent_id" in changes or (source["position"], int(source["id"])) > min(siblings)):
+                    changes["position"] = max(0, min(siblings)[0] - 1)
+            if changes:
+                self.add(f"Set #{key} in {categories[parent]['name']}", "PATCH", f"/channels/{source['id']}", changes)
+        flags = guild.get("system_channel_flags", 0)
+        if flags & SUPPRESS_JOIN_NOTICES:
+            self.add("Turn on join notices and their sticker reply button", "PATCH", BASE,
+                     {"system_channel_flags": flags & ~SUPPRESS_JOIN_NOTICES})
+        for key in ("introductions", "looking-for-group", "music-requests"):
+            channel = find_channel(rows, specs[key])
+            if not channel:
+                raise ValueError(f"Find the existing #{key} before applying the update.")
+            self.channels[key] = channel["id"]
+            if key != "introductions" and channel.get("topic") != specs[key]["topic"]:
+                self.add(f"Update the #{key} topic", "PATCH", f"/channels/{channel['id']}", {"topic": specs[key]["topic"]})
+        voice = ([(spec["key"], key) for key in team_keys for spec in categories[key]["channels"] if spec["type"] == 2]
+                 + [("music-voice", "play-together")])
+        for key, category in voice:
+            self.channel(specs[key], self.categories[category])
+        jockie = any((role.get("tags") or {}).get("bot_id") == JOCKIE_MUSIC for role in self.s["roles"])
+        if jockie:
+            planned = set(self.channels[key] for key, _ in voice)
+            for row in rows:
+                if row["id"] in planned or not (row["type"] == 2 or row["id"] == self.channels["music-requests"]):
+                    continue
+                key = "music-requests" if row["id"] == self.channels["music-requests"] else "other-voice"
+                access = jockie_member_overwrite(key, row["type"])
+                if access not in row.get("permission_overwrites", []):
+                    self.add(f"Set Jockie Music access in {row['name']}", "PUT",
+                             f"/channels/{row['id']}/permissions/{JOCKIE_MUSIC}",
+                             {field: value for field, value in access.items() if field != "id"})
+        posts = channel_intro_posts(self.cfg)
+        self.messages(["welcome", "general", "looking-for-group", "music-requests", *(key for key, _ in voice)], templates=posts)
+        info = {"mode": "connected-community-update", "guild_id": GUILD, "icon_hash": guild.get("icon"),
+                "actions": self.actions, "music_bot_installed": jockie,
+                "activation": "DOLPHIN will restart and remove /lfg, /duo, and /kudos from this server."}
+        return dict(info, approval=digest(info))
+
     def build(self, *, live, icon=False):
         self.roles_plan()
         self.plan_emojis()
@@ -875,11 +987,13 @@ def main():
                        help="Only update the game graphics, selected role colors, and staff channels.")
     scope.add_argument("--channel-intros-only", action="store_true",
                        help="Add or update introductions in existing text and voice chat channels.")
+    scope.add_argument("--community-only", action="store_true",
+                       help="Update the welcome swap, paired team voice rooms, and music setup.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
     cfg = load_config()
-    scoped = args.emojis_only or args.support_only or args.presentation_only or args.channel_intros_only
+    scoped = args.emojis_only or args.support_only or args.presentation_only or args.channel_intros_only or args.community_only
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -909,8 +1023,12 @@ def main():
         live_file, read_snapshot = PRESENTATION_LIVE, inspect_presentation
     elif args.channel_intros_only:
         live_file, read_snapshot = CHANNEL_INTROS_LIVE, inspect_channel_intros
+    elif args.community_only:
+        live_file, read_snapshot = COMMUNITY_LIVE, inspect_community
 
     def make_plan(planner):
+        if args.community_only:
+            return planner.build_community_update()
         if args.channel_intros_only:
             return planner.build_channel_intros()
         if args.presentation_only:
@@ -926,9 +1044,17 @@ def main():
             verify(reader, cfg, prior_icon, enforce_icon=(args.mode == "apply" and not args.set_icon_if_empty))
             return
         snapshot = read_snapshot(reader, cfg)
-        remaining = make_plan(Planner(cfg, snapshot))["actions"]
+        verified_planner = Planner(cfg, snapshot)
+        remaining = make_plan(verified_planner)["actions"]
         if remaining != list(deferred_colors) or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
             raise ValueError("Discord verification found remaining changes or a changed server icon.")
+        if args.community_only and args.mode == "apply":
+            verification_file = ROOT / ".local/verification.json"
+            if verification_file.is_file():
+                previous = read_json(verification_file)
+                if previous.get("verified"):
+                    previous["channels"].update(verified_planner.channels)
+                    save_json(verification_file, previous)
         if deferred_colors:
             print(f"Discord verified all applied changes. {len(deferred_colors)} role color update(s) remain.")
         else:
@@ -963,6 +1089,8 @@ def main():
         print(action["label"])
     if plan.get("activation"):
         print(plan["activation"])
+    if args.community_only:
+        print("Jockie Music is installed." if plan["music_bot_installed"] else "Jockie Music still needs Discord authorization.")
     for role in plan.get("blocked_role_colors", []):
         print(f"Role color needs the server owner: {role}")
     print(f"{len(plan['actions'])} proposed writes. Full preview: {live_file}")
