@@ -40,6 +40,7 @@ def place(image, path, center, size):
 
 def game_card(game, accent):
     key = game["role"].removeprefix("game-")
+    key = {"super-smash-bros": "smash", "other-games": "variety-games"}.get(key, key)
     if source := game_screenshot(key):
         return screenshot_card(source, key, game["name"], "CSUCI Esports")
     image, draw = backdrop(accent)

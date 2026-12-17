@@ -30,7 +30,7 @@ GAME_BADGES = {key: name for key, (name, _) in GAME_MARKS.items() if name}
 GAME_COLORS = {
     "overwatch": ("#F19A3B", "#FFF2CB"), "valorant": ("#F5526E", "#FFD4D6"),
     "marvel-rivals": ("#6E59DB", "#FFE26E"), "deadlock": ("#94674A", "#FFE3A9"),
-    "smash": ("#E7684E", "#FFE29D"),
+    "smash": ("#E7684E", "#FFE29D"), "variety-games": ("#F3C4BD", "#FFE7E1"),
 }
 # Paths share a sixteen-unit grid and render as crisp line art at poster size.
 MARKS = {
@@ -113,11 +113,11 @@ def catalog():
 
 def game_screenshot(key):
     asset = ROOT / "graphics/source/game-screenshots" / f"{key}.webp"
-    return asset if key in GAME_BADGES and asset.is_file() else None
+    return asset if key in GAME_COLORS and asset.is_file() else None
 
 
 def screenshot_card(source, key, title, category):
-    accent, _ = GAME_COLORS[key]
+    accent, label = GAME_COLORS[key]
     base = "#161B32"
     image = Image.new("RGB", SIZE, base)
     draw = ImageDraw.Draw(image)
@@ -126,11 +126,14 @@ def screenshot_card(source, key, title, category):
     with Image.open(source) as supplied:
         photo = ImageOps.contain(supplied.convert("RGB"), (604, 339), method=Image.Resampling.LANCZOS)
     image.paste(photo, (620 - photo.width // 2, 230 - photo.height // 2))
-    draw.text((37, 72), category.upper(), font=typeface("DMSans", 20, 830), fill=accent)
+    draw.text((37, 72), category.upper(), font=typeface("DMSans", 20, 830), fill=label)
     draw.rounded_rectangle((37, 125, 143, 231), radius=29, fill="#FAFAFF")
-    with Image.open(ROOT / "emojis" / f"{GAME_BADGES[key]}.png") as supplied_mark:
-        logo = ImageOps.contain(supplied_mark.convert("RGBA"), (83, 83), method=Image.Resampling.LANCZOS)
-    image.paste(logo, (90 - logo.width // 2, 178 - logo.height // 2), logo)
+    if key in GAME_BADGES:
+        with Image.open(ROOT / "emojis" / f"{GAME_BADGES[key]}.png") as supplied_mark:
+            logo = ImageOps.contain(supplied_mark.convert("RGBA"), (83, 83), method=Image.Resampling.LANCZOS)
+        image.paste(logo, (90 - logo.width // 2, 178 - logo.height // 2), logo)
+    else:
+        draw_mark(draw, "controller", 58, 146, base)
     font, lines, line_height = split_title(title, 260, 135)
     for index, line in enumerate(lines):
         draw.text((36, 246 + index * line_height), line, font=font, fill="#FFF8EE")

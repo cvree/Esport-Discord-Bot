@@ -1,6 +1,6 @@
 # CSUCI Esports 2027 status
 
-The gallery has 81 distinct cards with CSUCI’s dolphin, supplied game logos, and the supplied Overwatch, Deadlock, and Marvel Rivals screenshots. The `#welcome` post uses game emojis and explains where to pick game roles. The public link hub build includes the same game images and onboarding guide. Publishing to `ciesports.com` requires access to the existing ChatGPT Sites project.
+The gallery has 81 distinct cards with CSUCI’s dolphin, supplied game logos, and the supplied Overwatch, Deadlock, Marvel Rivals, Smash, and Variety Games artwork. The `#welcome` post uses game emojis and explains where to pick game roles. The public link hub build includes the same game images and onboarding guide. Publishing to `ciesports.com` requires access to the existing ChatGPT Sites project.
 
 The 23 approved welcome and voice changes are live. Discord sends join notices to the new `#welcome` and allows sticker replies. `#general` is in Community. Overwatch, VALORANT, and Marvel Rivals each have two private voice rooms. DOLPHIN synced its command list and removed `/lfg`, `/duo`, and `/kudos`. The Music room and request instructions are live. Jockie Music still needs the server owner’s Discord authorization.
 

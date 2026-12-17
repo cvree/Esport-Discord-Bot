@@ -3,7 +3,7 @@
 ## Channel artwork refresh
 
 - Give 81 channel cards distinct layouts with the club dolphin, channel pictograms, and supplied game marks.
-- Use the supplied Overwatch, Deadlock, and Marvel Rivals screenshots in the game cards and link hub.
+- Use the supplied Overwatch, Deadlock, Marvel Rivals, Smash, and Variety Games artwork in the game cards and link hub.
 - Add the six public game chats to the illustrated gallery and update existing forum guides in place.
 - Show game badges in Discord’s welcome message and add an illustrated game guide to the public link hub.
 

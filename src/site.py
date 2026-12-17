@@ -3,6 +3,8 @@
 from html import escape as esc
 import shutil
 
+from PIL import Image
+
 from graphics.source.channel_intros import catalog, game_screenshot, illustration
 from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
 from src.resources import GAME_CHAT, GAME_MARKS, channel_intro, resources
@@ -52,10 +54,13 @@ def hub(cfg):
         icon = (f'<img src="media/{mark}.png" alt="" width="30" height="30">' if mark
                 else f'<span aria-hidden="true">{fallback}</span>')
         screenshot = game_screenshot(key)
-        art_class, dimensions = ("game-art game-screenshot", 'width="1600" height="900"') if screenshot else (
-            "game-art", 'width="560" height="480"')
+        art_class = "game-art game-screenshot" if screenshot else "game-art"
+        width, height = (560, 480)
+        if screenshot:
+            with Image.open(screenshot) as source:
+                width, height = source.size
         game_tiles.append(f'<article><img class="{art_class}" src="media/{key}.webp" loading="lazy" '
-                          f'{dimensions} alt=""><div><h3>{icon}{esc(title)}</h3>'
+                          f'width="{width}" height="{height}" alt=""><div><h3>{icon}{esc(title)}</h3>'
                           f'<p>{esc(body)}</p></div></article>')
     content = f"""<header class="top wrap">{logo("media/logo.jpg")}<span>CSUCI Esports</span></header>
 <main id="main" class="wrap hub-page">
