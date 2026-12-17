@@ -7054,7 +7054,7 @@
               "url": "attachment://welcome.png"
             },
             "footer": {
-              "text": "CSUCI resource · welcome · 5f80a648c33a27c51d"
+              "text": "CSUCI resource · welcome · 1c32b234df399e83a9"
             }
           }
         ],
@@ -7081,7 +7081,7 @@
             ]
           }
         ],
-        "nonce": "5f80a648c33a27c51d",
+        "nonce": "1c32b234df399e83a9",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7092,7 +7092,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\welcome.png",
-      "sha256": "f9ead382110d37820d3154257687c036b688398804f30fc7cf55d962fc1c59d0",
+      "sha256": "d0a27e2312f6efad5e9912aa4dd706f2512ae56bf77176fd7a926bb1db4ca0f3",
       "upload": "message"
     },
     {
@@ -7109,7 +7109,7 @@
               "url": "attachment://introductions.png"
             },
             "footer": {
-              "text": "CSUCI resource · introductions · 3d61fb89ba19fe9e7a"
+              "text": "CSUCI resource · introductions · fbf71831a6f0bc81d8"
             }
           }
         ],
@@ -7118,7 +7118,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "3d61fb89ba19fe9e7a",
+        "nonce": "fbf71831a6f0bc81d8",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7129,7 +7129,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\introductions.png",
-      "sha256": "b97cd9b30be6b039d82cd702362af30098852d8fb55832195f0e87e5ba89457e",
+      "sha256": "6f2543611fa746a95e4725866b36cc0613208d50b65c8d91543278a76d8e237e",
       "upload": "message"
     },
     {
@@ -7146,7 +7146,7 @@
               "url": "attachment://join-the-club.png"
             },
             "footer": {
-              "text": "CSUCI resource · join-the-club · 8c7a88adbd23e3de0b"
+              "text": "CSUCI resource · join-the-club · 6a89df6d5bb5c53454"
             }
           }
         ],
@@ -7173,7 +7173,7 @@
             ]
           }
         ],
-        "nonce": "8c7a88adbd23e3de0b",
+        "nonce": "6a89df6d5bb5c53454",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7184,7 +7184,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\join-the-club.png",
-      "sha256": "4909abea427e4fe5e6b89aa1e4bc74fc17d88ccb8a2cdd32002f4a587bd4645b",
+      "sha256": "21dca209f013fa6bbff2e4b7a04ad9ffbe2fd830b541c1225647929dcf56c07c",
       "upload": "message"
     },
     {
@@ -7201,7 +7201,7 @@
               "url": "attachment://rules.png"
             },
             "footer": {
-              "text": "CSUCI resource · rules · d88c0dbf2a2fef3fba"
+              "text": "CSUCI resource · rules · f013806c57769643a3"
             }
           }
         ],
@@ -7222,7 +7222,7 @@
             ]
           }
         ],
-        "nonce": "d88c0dbf2a2fef3fba",
+        "nonce": "f013806c57769643a3",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7233,7 +7233,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\rules.png",
-      "sha256": "d3e4965b7c864ec1fe91552d00863e8d25e30649cdcaf853b27bdfd7bd7b3262",
+      "sha256": "d6009a3c79b4f733996c83c4a1ba379466e1bc96874bf3355fde656e99e054ae",
       "upload": "message"
     },
     {
@@ -7249,7 +7249,7 @@
               "url": "attachment://resources.png"
             },
             "footer": {
-              "text": "CSUCI resource · resources · f1056996ba61565a58"
+              "text": "CSUCI resource · resources · c28e2eb92888ef42c5"
             }
           }
         ],
@@ -7288,7 +7288,7 @@
             ]
           }
         ],
-        "nonce": "f1056996ba61565a58",
+        "nonce": "c28e2eb92888ef42c5",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7299,7 +7299,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\resources.png",
-      "sha256": "826376540facfc809015762076cbe959be3c2402c7d524ccb58c84666b0e0677",
+      "sha256": "7f1a593a53a49ff9008ef394749525f68c7605c77bde597b5907161b1ec6c88d",
       "upload": "message"
     },
     {
@@ -7334,7 +7334,7 @@
               "url": "attachment://meet-the-crew.png"
             },
             "footer": {
-              "text": "CSUCI resource · meet-the-crew · ee123ce39533de507e"
+              "text": "CSUCI resource · meet-the-crew · f3b009714891035289"
             }
           }
         ],
@@ -7355,7 +7355,7 @@
             ]
           }
         ],
-        "nonce": "ee123ce39533de507e",
+        "nonce": "f3b009714891035289",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7366,7 +7366,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\meet-the-crew.png",
-      "sha256": "9881430d20949b29928ce566b93db81a860fb443cdcc4bd404e030b18620ee29",
+      "sha256": "43c6ee02c1202b5ad01999d94926efedf50ab7a51076eb7f33602ff9cd1c6c05",
       "upload": "message"
     },
     {
@@ -7382,7 +7382,7 @@
               "url": "attachment://socials.png"
             },
             "footer": {
-              "text": "CSUCI resource · socials · e0ddee2e7db8261231"
+              "text": "CSUCI resource · socials · bb73c3f13a694a7636"
             }
           }
         ],
@@ -7421,7 +7421,7 @@
             ]
           }
         ],
-        "nonce": "e0ddee2e7db8261231",
+        "nonce": "bb73c3f13a694a7636",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7432,7 +7432,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\socials.png",
-      "sha256": "4b8c66a8f8a51ae9c85ad5727db13e339e318a7544c0e3967a5858777870a065",
+      "sha256": "397d00ecc6ea33372085c9b83d65e874efc0e38477ef24f293c1165c19b53982",
       "upload": "message"
     },
     {
@@ -7449,7 +7449,7 @@
               "url": "attachment://faq.png"
             },
             "footer": {
-              "text": "CSUCI resource · faq · a056b67f7da8b559d2"
+              "text": "CSUCI resource · faq · 21de473b6b4315e0ab"
             }
           }
         ],
@@ -7458,7 +7458,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "a056b67f7da8b559d2",
+        "nonce": "21de473b6b4315e0ab",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7469,7 +7469,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\faq.png",
-      "sha256": "c2acde60521b8917c5e66f1d21d23e74eaa6a57c693ac85437cf7c40c3e1c698",
+      "sha256": "e8378b36e6b1a3d06a0124d80036568087722b31776eaad43ac27e5f83d85c10",
       "upload": "message"
     },
     {
@@ -7486,7 +7486,7 @@
               "url": "attachment://announcements.png"
             },
             "footer": {
-              "text": "CSUCI resource · announcements · 3e41d04b309e8e8429"
+              "text": "CSUCI resource · announcements · 3123199c1dee829d60"
             }
           }
         ],
@@ -7495,7 +7495,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "3e41d04b309e8e8429",
+        "nonce": "3123199c1dee829d60",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7506,7 +7506,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\announcements.png",
-      "sha256": "a572f63ffae1098097fa90fae4c99773f7f7240175e9edd6e1f8a1542b5711af",
+      "sha256": "1b9ba77fd387e8c252ce91d521736564bac23794b480866086a0ec88a9788701",
       "upload": "message"
     },
     {
@@ -7523,7 +7523,7 @@
               "url": "attachment://event-announcements.png"
             },
             "footer": {
-              "text": "CSUCI resource · event-announcements · 0cafadb058ab84d29c"
+              "text": "CSUCI resource · event-announcements · af89591776c1bf465f"
             }
           }
         ],
@@ -7544,7 +7544,7 @@
             ]
           }
         ],
-        "nonce": "0cafadb058ab84d29c",
+        "nonce": "af89591776c1bf465f",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7555,7 +7555,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\event-announcements.png",
-      "sha256": "52d94614777c0a5a09928ef7ea3d9a17647bc0b84a342d499de019a9488a4e04",
+      "sha256": "71e094789a07eb5c314c6c090063bd2815f69fb3bf3754f6ce91ba3e8416c84a",
       "upload": "message"
     },
     {
@@ -7578,7 +7578,7 @@
               "url": "attachment://lounge-updates.png"
             },
             "footer": {
-              "text": "CSUCI resource · lounge-updates · 98af682b0af01a4595"
+              "text": "CSUCI resource · lounge-updates · fc6595d294a637a533"
             }
           }
         ],
@@ -7605,7 +7605,7 @@
             ]
           }
         ],
-        "nonce": "98af682b0af01a4595",
+        "nonce": "fc6595d294a637a533",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7616,7 +7616,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\lounge-updates.png",
-      "sha256": "cb3cd33b7c1515b99e5f4e5d45b9e12c661014924b878fa7048891ba0f5f4b4d",
+      "sha256": "9bf298971f38006ea649b0165e34b809ddc6e73be193b3ba031591837c1f3c8c",
       "upload": "message"
     },
     {
@@ -7633,7 +7633,7 @@
               "url": "attachment://team-information.png"
             },
             "footer": {
-              "text": "CSUCI resource · team-information · f6830f7ac12a14fc76"
+              "text": "CSUCI resource · team-information · 54f149cc8453bfe1d8"
             }
           }
         ],
@@ -7654,7 +7654,7 @@
             ]
           }
         ],
-        "nonce": "f6830f7ac12a14fc76",
+        "nonce": "54f149cc8453bfe1d8",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7665,7 +7665,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\team-information.png",
-      "sha256": "fac7a970838a56c9efb820283d7b0f076f425a621db6684ff7a22f2fb1e0fa6e",
+      "sha256": "73ae27b6855ab0c80ea062b7463d399d4bfbb21091e6cbc9e6e73a50579e3ac8",
       "upload": "message"
     },
     {
@@ -7682,7 +7682,7 @@
               "url": "attachment://esports-servers.png"
             },
             "footer": {
-              "text": "CSUCI resource · esports-servers · 8d86c1572131f1d874"
+              "text": "CSUCI resource · esports-servers · 8d129e344e7f8940a0"
             }
           }
         ],
@@ -7691,7 +7691,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "8d86c1572131f1d874",
+        "nonce": "8d129e344e7f8940a0",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7702,7 +7702,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\esports-servers.png",
-      "sha256": "8725528d467e5f35b419a1404ba77400d821cf397f869659e0f7b9cae578fcd5",
+      "sha256": "79c1b2b125e7b3891dc699713a109223cd8e2106da6aa68514112f5b6e1b3691",
       "upload": "message"
     },
     {
@@ -7719,7 +7719,7 @@
               "url": "attachment://tryouts.png"
             },
             "footer": {
-              "text": "CSUCI resource · tryouts · 15a5edfa2b46892cfb"
+              "text": "CSUCI resource · tryouts · 0afa3f5792431dfefe"
             }
           }
         ],
@@ -7728,7 +7728,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "15a5edfa2b46892cfb",
+        "nonce": "0afa3f5792431dfefe",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7739,7 +7739,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\tryouts.png",
-      "sha256": "a8615569fa51e2dde2ad8f219bcf9108a9e8c43aaab43e21834e2d715411197e",
+      "sha256": "143be57532cf45529759dc70b54aa70657a427f0b5a949be7e454d51e448212a",
       "upload": "message"
     },
     {
@@ -7756,7 +7756,7 @@
               "url": "attachment://match-schedules.png"
             },
             "footer": {
-              "text": "CSUCI resource · match-schedules · d141b413cac5e12a60"
+              "text": "CSUCI resource · match-schedules · e139d1463e79796f99"
             }
           }
         ],
@@ -7765,7 +7765,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "d141b413cac5e12a60",
+        "nonce": "e139d1463e79796f99",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7776,7 +7776,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\match-schedules.png",
-      "sha256": "acad6802ad12216a4bf754c9d66377750c55cccfed1d23d64b21c1851b63e97e",
+      "sha256": "46095314e5ed0247f29263867a1987dde8585d4ac3da64a023bd9d805c790496",
       "upload": "message"
     },
     {
@@ -7793,7 +7793,7 @@
               "url": "attachment://competitive-updates.png"
             },
             "footer": {
-              "text": "CSUCI resource · competitive-updates · 892ea3f2b7ea92336d"
+              "text": "CSUCI resource · competitive-updates · 3fc88d32b7376fbcaf"
             }
           }
         ],
@@ -7802,7 +7802,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "892ea3f2b7ea92336d",
+        "nonce": "3fc88d32b7376fbcaf",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7813,7 +7813,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\competitive-updates.png",
-      "sha256": "321208407cdf655837aadcf06002f7d45e7f3d3276faa7d977c0b8a6a51e4729",
+      "sha256": "8b6f54837da080324b34c47597b88c71ab46970afc38030baf20f38d35c3392d",
       "upload": "message"
     },
     {
@@ -7830,7 +7830,7 @@
               "url": "attachment://broadcast-information.png"
             },
             "footer": {
-              "text": "CSUCI resource · broadcast-information · 4db47dd9eadbaf8959"
+              "text": "CSUCI resource · broadcast-information · dd29b0682a1e02d03c"
             }
           }
         ],
@@ -7851,7 +7851,7 @@
             ]
           }
         ],
-        "nonce": "4db47dd9eadbaf8959",
+        "nonce": "dd29b0682a1e02d03c",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7862,7 +7862,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\broadcast-information.png",
-      "sha256": "d9a1c468abf919e64d613dff74bfbc3fe80cc5003232c8ec77a7cae84d8cdee0",
+      "sha256": "57e7427a49ef8418cba3975135bba3f187036db4ee3812a0668ef1492e78d9fb",
       "upload": "message"
     },
     {
@@ -7879,7 +7879,7 @@
               "url": "attachment://live-now.png"
             },
             "footer": {
-              "text": "CSUCI resource · live-now · 35a231fa4432544213"
+              "text": "CSUCI resource · live-now · ae108eebba69590414"
             }
           }
         ],
@@ -7900,7 +7900,7 @@
             ]
           }
         ],
-        "nonce": "35a231fa4432544213",
+        "nonce": "ae108eebba69590414",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7911,7 +7911,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\live-now.png",
-      "sha256": "9707acbceef914990cbbe0af9d9da3e75a1360f3a41aa6552eeffdf84062f297",
+      "sha256": "ff44ec171e0becd4e461edafb1647802d30fece20f9a0025966330967d6a7666",
       "upload": "message"
     },
     {
@@ -7928,7 +7928,7 @@
               "url": "attachment://report-a-problem.png"
             },
             "footer": {
-              "text": "CSUCI resource · report-a-problem · 72f248d82d37b70f25"
+              "text": "CSUCI resource · report-a-problem · 6864f7554d7e0dc50c"
             }
           }
         ],
@@ -7949,7 +7949,7 @@
             ]
           }
         ],
-        "nonce": "72f248d82d37b70f25",
+        "nonce": "6864f7554d7e0dc50c",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7960,7 +7960,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\report-a-problem.png",
-      "sha256": "57327577b946b2923f31ccd6b435c018bb1a2692f2591b0401249d93e829bc49",
+      "sha256": "c09bad6d5c27a05cc99ad694cb05d4cf39e75ae31ca34d3c8e4cc5a86e5655f4",
       "upload": "message"
     },
     {
@@ -7977,7 +7977,7 @@
               "url": "attachment://officer-hub.png"
             },
             "footer": {
-              "text": "CSUCI resource · officer-hub · 52990406f305033c69"
+              "text": "CSUCI resource · officer-hub · 2ecc9f6c526022a302"
             }
           }
         ],
@@ -7986,7 +7986,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "52990406f305033c69",
+        "nonce": "2ecc9f6c526022a302",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7997,7 +7997,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\officer-hub.png",
-      "sha256": "1e97cc12d318a57f82eabc75606984c8ef55d80e62bbb79b2e302c5e2866a0cd",
+      "sha256": "797f56eee35143a19e962b6909fa693ff2990d6290a0c4ca18ae49db983459a5",
       "upload": "message"
     },
     {
@@ -8014,7 +8014,7 @@
               "url": "attachment://staff-announcements.png"
             },
             "footer": {
-              "text": "CSUCI resource · staff-announcements · f59dde0ac888d0f57e"
+              "text": "CSUCI resource · staff-announcements · f8cff6dff89f57bbb3"
             }
           }
         ],
@@ -8023,7 +8023,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "f59dde0ac888d0f57e",
+        "nonce": "f8cff6dff89f57bbb3",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8034,7 +8034,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\staff-announcements.png",
-      "sha256": "83aea6256b84fb21f4f56fd3e06d5e6ffd04818c7551aa700a10632eaaac1de1",
+      "sha256": "07de5133a7c14a826b7a45f4f72c2989b59be476a22bb5ee0ed46479654bb982",
       "upload": "message"
     },
     {
@@ -8051,7 +8051,7 @@
               "url": "attachment://looking-for-group.png"
             },
             "footer": {
-              "text": "CSUCI resource · looking-for-group · b2f6fb96de5c38bb53"
+              "text": "CSUCI resource · looking-for-group · a87b710b384aa63543"
             }
           }
         ],
@@ -8060,7 +8060,7 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "b2f6fb96de5c38bb53",
+        "nonce": "a87b710b384aa63543",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8071,7 +8071,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\looking-for-group.png",
-      "sha256": "0be7ce0cfe798a549f656d5a990d8fc01c7ffa7a739b7e7a7ea6166f62d4f78d",
+      "sha256": "6f11f379ea12837fb4eea55c29d17f009564385e78febd41b6cf22b5f1feb464",
       "upload": "message"
     },
     {
@@ -8088,7 +8088,7 @@
               "url": "attachment://music-requests.png"
             },
             "footer": {
-              "text": "CSUCI resource · music-requests · ee40fe87c131a305f0"
+              "text": "CSUCI resource · music-requests · e010b756bcaa3e2d8d"
             }
           }
         ],
@@ -8109,7 +8109,7 @@
             ]
           }
         ],
-        "nonce": "ee40fe87c131a305f0",
+        "nonce": "e010b756bcaa3e2d8d",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8120,7 +8120,7 @@
         ]
       },
       "file": "graphics\\export\\channel-intros\\music-requests.png",
-      "sha256": "d2e7e38b8885e1f0f7a5f6cd4d5e9812a604c0e44ce13ef20ea61ec49773a2e8",
+      "sha256": "3926ae0ed0f9ad84b8fb3eac59e67a5254689a0c376e4ed2067e64a128b4178f",
       "upload": "message"
     },
     {
@@ -8721,5 +8721,5 @@
       }
     }
   ],
-  "approval": "918eb5f74b1f175224923aaf900b4bf88c370f36100c9d02e486c2056e108fde"
+  "approval": "a4db2e6bd9474da88e36fc0fa55a0e6ea8f981da7a2cd5d2175dc4cbd94d361c"
 }

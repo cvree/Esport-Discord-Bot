@@ -59,7 +59,8 @@ footer{padding:2rem 0;color:#163348}
 .hub-guide{max-width:66ch}
 .hub-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.45rem}
 .hub-games article{background:white;border:1px solid #c6e0f1;border-radius:1.25rem;overflow:hidden}
-.hub-games .game-art{aspect-ratio:1.91;object-fit:cover;width:100%}
+.hub-games .game-art{aspect-ratio:1.48;object-fit:cover;width:100%}
+.hub-games .game-screenshot{background:#161b32;object-fit:contain}
 .hub-games article div{padding:.85rem 1rem 1rem}
 .hub-games h3{display:flex;align-items:center;gap:.55rem;margin:0;font-size:1.38rem}
 .hub-games h3 img{object-fit:contain}

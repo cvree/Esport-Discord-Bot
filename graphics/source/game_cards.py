@@ -2,6 +2,7 @@
 
 from PIL import Image, ImageDraw, ImageOps
 
+from graphics.source.channel_intros import game_screenshot, screenshot_card
 from graphics.source.render import AQUA, INK, PAPER, star, typeface
 from src.model import ROOT, load_config
 
@@ -38,6 +39,9 @@ def place(image, path, center, size):
 
 
 def game_card(game, accent):
+    key = game["role"].removeprefix("game-")
+    if source := game_screenshot(key):
+        return screenshot_card(source, key, game["name"], "CSUCI Esports")
     image, draw = backdrop(accent)
     draw.text((78, 122), "CSUCI ESPORTS", font=typeface("DMSans", 26, 700), fill=accent)
     title = game["name"]

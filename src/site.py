@@ -3,7 +3,7 @@
 from html import escape as esc
 import shutil
 
-from graphics.source.channel_intros import scene_sheets, scenes
+from graphics.source.channel_intros import catalog, game_screenshot, illustration
 from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
 from src.resources import GAME_CHAT, GAME_MARKS, channel_intro, resources
 
@@ -51,15 +51,18 @@ def hub(cfg):
         mark, fallback = GAME_MARKS[key]
         icon = (f'<img src="media/{mark}.png" alt="" width="30" height="30">' if mark
                 else f'<span aria-hidden="true">{fallback}</span>')
-        game_tiles.append(f'<article><img class="game-art" src="media/{key}.webp" loading="lazy" '
-                          f'width="520" height="292" alt=""><div><h3>{icon}{esc(title)}</h3>'
+        screenshot = game_screenshot(key)
+        art_class, dimensions = ("game-art game-screenshot", 'width="1600" height="900"') if screenshot else (
+            "game-art", 'width="560" height="480"')
+        game_tiles.append(f'<article><img class="{art_class}" src="media/{key}.webp" loading="lazy" '
+                          f'{dimensions} alt=""><div><h3>{icon}{esc(title)}</h3>'
                           f'<p>{esc(body)}</p></div></article>')
     content = f"""<header class="top wrap">{logo("media/logo.jpg")}<span>CSUCI Esports</span></header>
 <main id="main" class="wrap hub-page">
 <section class="hero"><div><h1>CSUCI<br>Esports</h1>
 <p>Find teammates, play casually, or compete with CSUCI.</p>
 <div class="nav">{link(discord_url, discord_label, "button")}{link("#games", "Explore games", "pill")}</div>
-</div><img src="media/welcome.webp" width="550" height="310" alt="A grinning dolphin in a varsity jacket surfing onto campus"></section>
+</div><img src="media/welcome.webp" width="560" height="480" alt="The smiling CSUCI Esports dolphin mascot"></section>
 <section id="games" aria-labelledby="games-title"><h2 id="games-title">Pick your games</h2>
 <p class="hub-guide">🎮 In Discord, open <strong>Channels &amp; Roles</strong> and choose the games you play. 👋 Say hi in <strong>#introductions</strong> or find teammates in <strong>#looking-for-group</strong>.</p>
 <div class="hub-games">{''.join(game_tiles)}</div></section>
@@ -182,9 +185,13 @@ def main():
                              for mark, _ in GAME_MARKS.values() if mark),
                            *[(p, p.name) for p in (ROOT / "assets/fonts").glob("*")]):
         shutil.copyfile(source, media / target)
-    for key, scene, _, _ in scenes(scene_sheets()):
+    for key, _, _, emotion, mark, game, palette, variant in catalog():
         if key == "welcome" or key in GAME_CHAT:
-            scene.save(media / f"{key}.webp", "WEBP", quality=88, method=6)
+            if image := game_screenshot(key):
+                shutil.copyfile(image, media / f"{key}.webp")
+                continue
+            illustration(key, emotion, mark, game, palette, variant).save(
+                media / f"{key}.webp", "WEBP", quality=91, method=6)
     (static / ".nojekyll").touch()
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     (static / "style.css").write_text(css.replace("FONT_PATH", "media/"), encoding="utf-8")
