@@ -17,7 +17,8 @@ from PIL import Image
 import discord
 
 from src import instagram
-from src.builder import (BASE, INVITE_PATTERN, STREAMCORD, STREAMCORD_POSTING, Planner, empty_snapshot, execute, inspect,
+from src.builder import (BASE, INVITE_PATTERN, JOCKIE_MUSIC, STREAMCORD, STREAMCORD_POSTING, Planner, empty_snapshot, execute, inspect,
+                         jockie_installed,
                          load_team_invites, load_team_rosters)
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
 from src.dolphin import COMMANDS, Dolphin, LobbyView, TriviaView, group_embed, lobby_image, public_clip
@@ -421,6 +422,25 @@ class BuilderIntegrationTests(unittest.TestCase):
             self.assertTrue(any(entry["id"] == GUILD and int(entry["deny"]) & P["view"]
                                 for entry in room["permission_overwrites"]))
         self.assertFalse(Planner(self.cfg, self.state).build_community_update()["actions"])
+
+    def test_music_access_works_with_a_bot_installed_without_a_role(self):
+        member_data = {"user": {"id": JOCKIE_MUSIC, "bot": True}, "roles": []}
+        rest = Mock()
+        rest.request.return_value = member_data
+        self.assertTrue(jockie_installed(rest))
+        rest.request.assert_called_once_with("GET", BASE + f"/members/{JOCKIE_MUSIC}")
+        rest.request.side_effect = APIError("GET", BASE, 404, 10007)
+        self.assertFalse(jockie_installed(rest))
+
+        self.run_once(FakeDiscord(self.state))
+        self.state["music_bot_installed"] = True
+        planner = Planner(self.cfg, self.state)
+        actions = planner.build_community_update()["actions"]
+        room = {key: planner.channels[key] for key in ("music-voice", "valorant-practice")}
+        for key, channel_id in room.items():
+            action = next(a for a in actions if a["route"] == f"/channels/{channel_id}")
+            permissions = next(p for p in action["body"]["permission_overwrites"] if p["id"] == JOCKIE_MUSIC)
+            self.assertTrue(int(permissions["allow" if key == "music-voice" else "deny"]) & P["connect"])
 
     def test_emoji_update_keeps_live_choices_and_uploads_animation(self):
         server = FakeDiscord(self.state)

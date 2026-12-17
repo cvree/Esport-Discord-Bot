@@ -15,7 +15,7 @@ The 31 approved changes are live on staging. Instagram is the first social link,
 | Item | Status |
 | --- | --- |
 | Builder | The simulated build, rerun and interrupted-build recovery passed. Discord confirmed all 31 writes in the approved update and reported zero remaining changes. |
-| Local tests | 46 passed. See [the test report](preview/test-results.json). |
+| Local tests | 47 passed. See [the test report](preview/test-results.json). |
 | Artwork | 75 channel introductions, 25 club cards, 15 game and team graphics, 37 emoji files, five stickers and a recruitment poster. See [channel introductions](preview/index.html#channel-intros). |
 | Website | Local link hub built. ciesports.com returned HTTP 200. |
 | Discord staging | Verified 54 project roles, 70 channels in 17 categories, six onboarding questions, and four AutoMod rules. The private Tabletop channel and Esports Staff role are live. Discord confirmed that the original icon was preserved. |

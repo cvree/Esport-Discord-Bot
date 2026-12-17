@@ -256,7 +256,18 @@ def inspect_community(rest, cfg):
     messages = inspect_messages(rest, cfg, channels, keys)
     messages["welcome"] = inspect_channel_messages(rest, landing, ("general", "welcome"))
     messages["general"] = inspect_channel_messages(rest, chat, ("general", "welcome"))
-    return {"guild": guild, "roles": roles, "channels": channels, "messages": messages}
+    return {"guild": guild, "roles": roles, "channels": channels, "messages": messages,
+            "music_bot_installed": jockie_installed(rest)}
+
+
+def jockie_installed(rest):
+    try:
+        member = rest.request("GET", BASE + f"/members/{JOCKIE_MUSIC}")
+    except APIError as error:
+        if error.status == 404 and error.code == 10007:
+            return False
+        raise
+    return member["user"]["id"] == JOCKIE_MUSIC and member["user"].get("bot", False)
 
 
 def inspect(rest, cfg):
@@ -282,7 +293,7 @@ def inspect(rest, cfg):
             "widget": rest.request("GET", BASE + "/widget"),
             "invites": len(rest.request("GET", BASE + "/invites")), "messages": {},
             "rules": rest.request("GET", BASE + "/auto-moderation/rules"),
-            "onboarding": {}}
+            "onboarding": {}, "music_bot_installed": jockie_installed(rest)}
     if view["invites"]:
         raise ValueError("Revoke staging server invites in Discord before building; invite links stay out of backups.")
     try:
@@ -393,7 +404,7 @@ class Planner:
             desired["permission_overwrites"] = [{"id": GUILD, "type": 0,
                                                   "allow": str(P["activities"]), "deny": "0"}]
         jockie = jockie_member_overwrite(key, kind)
-        if jockie and any((row.get("tags") or {}).get("bot_id") == JOCKIE_MUSIC for row in self.s["roles"]):
+        if jockie and self.s.get("music_bot_installed"):
             desired["permission_overwrites"].append(jockie)
         if kind != 4:
             desired["parent_id"] = parent
@@ -807,7 +818,7 @@ class Planner:
                  + [("music-voice", "play-together")])
         for key, category in voice:
             self.channel(specs[key], self.categories[category])
-        jockie = any((role.get("tags") or {}).get("bot_id") == JOCKIE_MUSIC for role in self.s["roles"])
+        jockie = self.s.get("music_bot_installed", False)
         if jockie:
             planned = set(self.channels[key] for key, _ in voice)
             for row in rows:
