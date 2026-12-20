@@ -21,6 +21,7 @@ from src.model import BUILDER, GUILD, ROOT, SNOWFLAKE, load_config, officer_fiel
 from src.resources import SOCIAL_LINKS
 from src.role_picker import PICKER_KEY, RolePicker
 from src.tickets import TicketDesk
+from src.volunteers import VolunteerPrompts
 
 GUILD_OBJECT = discord.Object(id=int(GUILD))
 NO_MENTIONS = discord.AllowedMentions.none()
@@ -91,7 +92,7 @@ class TriviaView(discord.ui.View):
 class Dolphin(discord.Client):
     def __init__(self, settings, ids, roles, expected_id, sync=False):
         voice = settings["enable_temporary_voice"]
-        super().__init__(intents=discord.Intents(guilds=True, voice_states=voice, guild_reactions=True),
+        super().__init__(intents=discord.Intents(guilds=True, voice_states=voice, guild_reactions=True, dm_messages=True),
                          allowed_mentions=NO_MENTIONS)
         self.tree = TargetCommands(self)
         self.cfg = load_config()
@@ -102,6 +103,7 @@ class Dolphin(discord.Client):
         self.store = ClubStore(ROOT / ".local/community.sqlite3")
         self.voice_lock = asyncio.Lock()
         self.tickets = TicketDesk(self)
+        self.volunteers = VolunteerPrompts(self)
         self.role_picker = RolePicker(self)
         register(self)
 
@@ -114,6 +116,8 @@ class Dolphin(discord.Client):
             raise RuntimeError("The DOLPHIN command catalog failed validation.")
         self.add_view(self.tickets.open_button)
         self.add_view(self.tickets.close_button)
+        if self.volunteers.enabled:
+            self.add_view(self.volunteers)
         if self.sync:
             await self.tree.sync(guild=GUILD_OBJECT)
             print("DOLPHIN commands are ready in CSUCI Esport 2027.", flush=True)
@@ -133,6 +137,14 @@ class Dolphin(discord.Client):
                 print(f"DOLPHIN role picker is ready with {len(self.role_picker.messages)} panels.", flush=True)
         except (discord.DiscordException, ValueError, KeyError) as error:
             logging.getLogger("dolphin").warning("Role picker could not start (%s)", type(error).__name__)
+
+    async def on_message(self, message):
+        try:
+            await self.volunteers.receive(message)
+        except discord.NotFound:
+            return
+        except (discord.DiscordException, KeyError, ValueError, sqlite3.Error) as error:
+            logging.getLogger("dolphin").warning("Club help reply failed (%s).", type(error).__name__)
 
     async def on_raw_reaction_add(self, payload):
         await self.role_picker.react(payload, adding=True)

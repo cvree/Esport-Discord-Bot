@@ -14,11 +14,13 @@ from urllib.parse import quote
 
 from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, ARCHIVE_STAFF, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
-                       ROOT, SNOWFLAKE, TICKET_BOT, PRIVATE, bits, channel_map, digest, emoji_assets, load_config, overwrites,
+                       ROOT, SNOWFLAKE, TICKET_BOT, PRIVATE, VOLUNTEER_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
+from src.media_library import LIBRARY, MARKER as MEDIA_MARKER, load_library
 from src.resources import COMMUNITY_POSTS, GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, art_path, channel_intro_posts, resource_embeds, resources
 from src.role_picker import PICKER_KEY, PICKER_ROLE, panel_options
 from src.rest import APIError, Rest
+from src.volunteers import ALERTS, INTERESTS
 
 BASE = f"/guilds/{GUILD}"
 BLUEPRINT = ROOT / "preview" / "offline-plan.json"
@@ -26,6 +28,7 @@ LIVE = ROOT / ".local" / "live-plan.json"
 EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
+MEDIA_VOLUNTEERS_LIVE = ROOT / ".local" / "media-volunteers-plan.json"
 COPY_LIVE = ROOT / ".local" / "channel-copy-plan.json"
 POLISH_LIVE = ROOT / ".local" / "visual-polish-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
@@ -238,6 +241,39 @@ def intro_channels(cfg, rows):
         text_channels = [row for row in rows if row.get("parent_id") == games["id"] and row["type"] == 0]
         matched.update({row["name"]: row for row in text_channels if row["name"] in GAME_CHAT})
     return matched
+
+
+def inspect_media_volunteers(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    media = find_channel(channels, channel_map(cfg)["media-assets"])
+    if media is None:
+        raise ValueError("Find the existing #media-assets channel before importing files.")
+    posts = {}
+    before = ""
+    for _ in range(20):
+        batch = rest.request("GET", f"/channels/{media['id']}/messages?limit=100" + before)
+        for message in batch:
+            if message["author"]["id"] != BUILDER:
+                continue
+            for card in message.get("embeds", []):
+                if card.get("footer", {}).get("text", "").startswith(MEDIA_MARKER):
+                    title = card["title"]
+                    if title in posts:
+                        raise ValueError("Review the duplicate media library captions.")
+                    posts[title] = {"id": message["id"], "description": card.get("description"),
+                                    "group": card["footer"]["text"].removeprefix(MEDIA_MARKER),
+                                    "attachments": [(a["filename"], a["size"]) for a in message["attachments"]]}
+        if len(batch) < 100:
+            break
+        before = f"&before={batch[-1]['id']}"
+    else:
+        raise ValueError("Review older media library posts before adding more attachments.")
+    member = rest.request("GET", BASE + f"/members/{cfg['dolphin_id']}")
+    if member["user"]["id"] != cfg["dolphin_id"] or not member["user"].get("bot"):
+        raise ValueError("Use the existing DOLPHIN bot for the volunteer picker.")
+    return {"guild": guild, "channels": channels, "media_posts": posts, "member_roles": member["roles"],
+            "roles": rest.request("GET", BASE + "/roles")}
 
 
 def inspect_channel_copy(rest, cfg):
@@ -530,6 +566,9 @@ class Planner:
         if spec["policy"] == "ticket" and (dolphin := self.cfg.get("dolphin_id")):
             desired["permission_overwrites"].append({"id": dolphin, "type": 1,
                                                        "allow": str(TICKET_BOT), "deny": "0"})
+        if key == ALERTS and (dolphin := self.cfg.get("dolphin_id")):
+            desired["permission_overwrites"].append({"id": dolphin, "type": 1,
+                                                       "allow": str(VOLUNTEER_BOT), "deny": "0"})
         if key == PICKER_KEY and (dolphin := self.cfg.get("dolphin_id")):
             desired["permission_overwrites"].append({"id": dolphin, "type": 1,
                                                        "allow": str(PICKER_BOT), "deny": "0"})
@@ -895,6 +934,84 @@ class Planner:
                     body["attachments"] = [{"id": 0, "filename": file.name, "description": title}]
                 self.add(f"Post resource: {title}", "POST", route, body,
                          file=str(file.relative_to(ROOT)) if file else None, upload="message")
+
+    def build_media_volunteers(self):
+        specs = channel_map(self.cfg)
+        rows = self.s["channels"]
+        roles = self.s["roles"]
+        role_specs = {spec["key"]: spec for spec in self.cfg["roles"]}
+        for key, spec in role_specs.items():
+            if found := choose(roles, spec["name"]):
+                self.roles[key] = found["id"]
+
+        service = self.roles.get("role-picker-service")
+        eligible = {key for _, _, section in panel_options(self.cfg) for _, key, _, _, _ in section}
+        current = [self.roles[key] for key in sorted(eligible) if key in self.roles]
+        if (service not in self.s["member_roles"] or not picker_scope_is_safe(roles, service, current)
+                or eligible - self.roles.keys() - INTERESTS.keys()):
+            raise ValueError("Verify the existing DOLPHIN role-picker service and its role boundary.")
+        interest_ids = {self.roles[key] for key in INTERESTS if key in self.roles}
+        if any(ow["id"] in interest_ids and int(ow["allow"])
+               for channel in rows for ow in channel.get("permission_overwrites", [])):
+            raise ValueError("Volunteer interest roles must not grant channel access or permissions.")
+        for key in INTERESTS:
+            if key not in self.roles:
+                label = role_specs[key]["name"]
+                self.add(f"Create interest role {label}", "POST", BASE + "/roles",
+                         {"name": label, "permissions": "0", "hoist": False, "mentionable": False},
+                         capture=f"@role:{key}")
+
+        media = choose(rows, "Media Making", lambda row: row["type"] == 4)
+        staff = choose(rows, "Officers and Staff", lambda row: row["type"] == 4)
+        matched = intro_channels(self.cfg, rows)
+        if (not media or not staff or any(matched.get(key, {}).get("parent_id") != media["id"]
+                                         for key in ("media-assets", "media-team"))
+                or PICKER_KEY not in matched):
+            raise ValueError("Verify the Media Making, Officers and Staff, and role-picker channels.")
+        self.channels.update({key: row["id"] for key, row in matched.items()
+                              if key in ("media-assets", "media-team", "media-finished", ALERTS, PICKER_KEY)})
+        asset_channel = matched["media-assets"]
+        accessible = {self.roles[key] for key in PRIVATE["media"]}
+        grants = asset_channel["permission_overwrites"]
+        if (not any(ow["id"] == GUILD and int(ow["deny"]) & P["view"] for ow in grants)
+                or any(int(ow["allow"]) & P["view"] and (ow["type"] != 0 or ow["id"] not in accessible)
+                       for ow in grants)):
+            raise ValueError("Confirm that #media-assets is private to the configured media roles.")
+
+        chat = matched["media-team"]
+        if chat["name"] != specs["media-team"]["name"]:
+            self.add("Rename #media-team to #media-chat", "PATCH", f"/channels/{chat['id']}",
+                     {"name": specs["media-team"]["name"]})
+        for key, parent in (("media-finished", media), (ALERTS, staff)):
+            previous = choose(rows, specs[key]["name"])
+            if previous and (previous["type"] != 0 or previous.get("parent_id") != parent["id"]):
+                raise ValueError(f"Review the location and type of #{key}.")
+            self.channel(specs[key], parent["id"])
+
+        library = self.cfg["media_library"]
+        for item in library:
+            title, caption, group = (item["title"], item["caption"], item["group"])
+            filename = item["file"]
+            prior = self.s["media_posts"].get(title)
+            if prior:
+                if (prior["description"], prior["group"], prior["attachments"]) != (
+                        caption, group, [(filename, item["size"])]):
+                    raise ValueError(f"Review the existing media library item {title}.")
+                continue
+            self.add(f"Upload {title} to #media-assets", "POST", f"/channels/{asset_channel['id']}/messages",
+                     {"embeds": [{"title": title, "description": caption, "color": 0x168EFF,
+                                  "footer": {"text": MEDIA_MARKER + group}}],
+                      "attachments": [{"id": 0, "filename": filename, "description": title}],
+                      "allowed_mentions": ALLOWED_MENTIONS, "nonce": digest(item)[:18], "enforce_nonce": True},
+                     file=str((LIBRARY / filename).relative_to(ROOT)), upload="message")
+
+        info = {"mode": "connected-media-volunteers", "guild_id": GUILD, "icon_hash": self.s["guild"].get("icon"),
+                "actions": self.actions, "media_item_hashes": {item["file"]: item["sha256"] for item in library},
+                "activation": "Restart DOLPHIN to post the volunteer panel with Officer interest and Suggestion DM buttons.",
+                "runtime_sha256": {file: hashlib.sha256((ROOT / file).read_bytes()).hexdigest()
+                                   for file in ("src/dolphin.py", "src/role_picker.py", "src/volunteers.py",
+                                                "src/lfg.py", "src/model.py", "config/server.json")}}
+        return dict(info, approval=digest(info))
 
     def build_channel_copy(self):
         rows = self.s["channels"]
@@ -1400,6 +1517,8 @@ def main():
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--media-volunteers", action="store_true",
+                       help="Review media uploads, Media Making changes, and the volunteer picker.")
     scope.add_argument("--channel-copy", action="store_true",
                        help="Refresh public channel copy and team links and add #art in Community.")
     scope.add_argument("--visual-polish", action="store_true",
@@ -1423,7 +1542,8 @@ def main():
     args = parser.parse_args()
     cfg = load_config()
     scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
-                  args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish, args.channel_copy))
+                  args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish, args.channel_copy,
+                  args.media_volunteers))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1436,18 +1556,22 @@ def main():
         cfg["team_rosters"] = load_team_rosters()
     elif args.channel_copy or args.visual_polish:
         cfg["team_invites"] = load_team_invites()
+    if args.media_volunteers:
+        cfg["media_library"] = load_library()
     dolphin_setup = ROOT / ".local/dolphin.json"
-    if (not scoped or args.support_only or args.role_picker_only or args.visual_polish) and dolphin_setup.exists():
+    if (not scoped or args.support_only or args.role_picker_only or args.visual_polish or args.media_volunteers) and dolphin_setup.exists():
         dolphin = read_json(dolphin_setup)["application_id"]
         if dolphin == BUILDER or not SNOWFLAKE.fullmatch(dolphin):
             raise ValueError("Check the saved DOLPHIN application ID before applying channel permissions.")
         cfg["dolphin_id"] = dolphin
-    if (args.support_only or args.role_picker_only or args.visual_polish) and "dolphin_id" not in cfg:
+    if (args.support_only or args.role_picker_only or args.visual_polish or args.media_volunteers) and "dolphin_id" not in cfg:
         raise ValueError("Connect DOLPHIN before deploying its channel.")
     token = load_token("builder")
     reader = Rest(token)
     live_file, read_snapshot = LIVE, inspect
-    if args.channel_copy:
+    if args.media_volunteers:
+        live_file, read_snapshot = MEDIA_VOLUNTEERS_LIVE, inspect_media_volunteers
+    elif args.channel_copy:
         live_file, read_snapshot = COPY_LIVE, inspect_channel_copy
     elif args.visual_polish:
         live_file, read_snapshot = POLISH_LIVE, inspect_visual_polish
@@ -1467,6 +1591,8 @@ def main():
         live_file, read_snapshot = MODERATION_LIVE, inspect_moderation
 
     def make_plan(planner):
+        if args.media_volunteers:
+            return planner.build_media_volunteers()
         if args.channel_copy:
             return planner.build_channel_copy()
         if args.visual_polish:
@@ -1496,7 +1622,7 @@ def main():
         remaining = make_plan(verified_planner)["actions"]
         if remaining != list(deferred_colors) or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
             raise ValueError("Discord verification found remaining changes or a changed server icon.")
-        if (args.community_only or args.role_picker_only) and args.mode == "apply":
+        if (args.community_only or args.role_picker_only or args.media_volunteers) and args.mode == "apply":
             verification_file = ROOT / ".local/verification.json"
             if verification_file.is_file():
                 previous = read_json(verification_file)
@@ -1505,6 +1631,8 @@ def main():
                     if args.role_picker_only:
                         previous["channels"].pop("looking-for-group", None)
                         previous["roles"].pop("looking-for-group", None)
+                        previous["roles"].update(verified_planner.roles)
+                    if args.media_volunteers:
                         previous["roles"].update(verified_planner.roles)
                     save_json(verification_file, previous)
         if deferred_colors:

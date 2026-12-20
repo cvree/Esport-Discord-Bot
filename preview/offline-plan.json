@@ -940,6 +940,108 @@
       "capture": "@role:content-creator-opportunities"
     },
     {
+      "label": "Create role Volunteer · Artist",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Volunteer · Artist",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:help-artist"
+    },
+    {
+      "label": "Create role Volunteer · Editor",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Volunteer · Editor",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:help-editor"
+    },
+    {
+      "label": "Create role Volunteer · Content Creator",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Volunteer · Content Creator",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:help-content"
+    },
+    {
+      "label": "Create role Volunteer · Event Coordination",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Volunteer · Event Coordination",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:help-events"
+    },
+    {
+      "label": "Create role Volunteer · Broadcast & Casting",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Volunteer · Broadcast & Casting",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:help-broadcast"
+    },
+    {
+      "label": "Create role Volunteer · Outreach",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/roles",
+      "body": {
+        "name": "Volunteer · Outreach",
+        "permissions": "0",
+        "hoist": false,
+        "mentionable": false,
+        "colors": {
+          "primary_color": 0,
+          "secondary_color": null,
+          "tertiary_color": null
+        }
+      },
+      "capture": "@role:help-outreach"
+    },
+    {
       "label": "Upload emoji big_grin",
       "method": "POST",
       "route": "/guilds/1582189447003246694/emojis",
@@ -4744,6 +4846,63 @@
       "capture": "@channel:competitive-planning"
     },
     {
+      "label": "Create text club-help-alerts",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "club-help-alerts",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:officers-and-staff",
+        "topic": "Officer applications and suggestions submitted privately to DOLPHIN.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:club-help-alerts"
+    },
+    {
       "label": "Create text moderation-alerts",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -5554,11 +5713,173 @@
       "capture": "@channel:marketing-planning"
     },
     {
-      "label": "Create text media-team",
+      "label": "Create text media-assets",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "media-team",
+        "name": "media-assets",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:broadcast-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:content-manager",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:graphic-designer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:media-making",
+        "topic": "Brand files, reusable artwork, and archived club designs.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:media-assets"
+    },
+    {
+      "label": "Create text media-finished",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "media-finished",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:broadcast-team",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:content-manager",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:graphic-designer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:social-media-marketing-lead",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:media-making",
+        "topic": "Share finished graphics, videos, and other approved media.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:media-finished"
+    },
+    {
+      "label": "Create text media-chat",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "media-chat",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -7049,8 +7370,12 @@
           "position": 4
         },
         {
-          "id": "@channel:moderation-alerts",
+          "id": "@channel:club-help-alerts",
           "position": 5
+        },
+        {
+          "id": "@channel:moderation-alerts",
+          "position": 6
         },
         {
           "id": "@channel:staff-vc",
@@ -7085,8 +7410,16 @@
           "position": 3
         },
         {
-          "id": "@channel:media-team",
+          "id": "@channel:media-assets",
           "position": 4
+        },
+        {
+          "id": "@channel:media-finished",
+          "position": 5
+        },
+        {
+          "id": "@channel:media-team",
+          "position": 6
         },
         {
           "id": "@channel:lounge-information",
@@ -9174,5 +9507,5 @@
       }
     }
   ],
-  "approval": "8260756e320f39531f50a46f5153f7e7579a8b4cb04342dc193e84ec8dec7c0a"
+  "approval": "481c350c2b85febbb692df8690c911b3f61d088fb22d89ad27d7ac376c7fac54"
 }

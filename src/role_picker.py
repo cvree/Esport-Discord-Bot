@@ -6,11 +6,12 @@ import logging
 import discord
 
 from src.model import GUILD
+from src.volunteers import INTERESTS
 
 
 PICKER_KEY = "pick-your-roles"
 PICKER_ROLE = "DOLPHIN Role Picker"
-OPT_IN_KINDS = {"game", "notification"}
+OPT_IN_KINDS = {"game", "notification", "volunteer"}
 PANEL_MARKER = "CSUCI opt-in roles · "
 SECTIONS = (
     ("What games are you interested in?", "🎮 Pick your games", 0x168EFF),
@@ -19,7 +20,7 @@ SECTIONS = (
 )
 
 
-def panel_options(cfg):
+def panel_options(cfg, *, include_volunteers=True):
     roles = {role["key"]: role["name"] for role in cfg["roles"] if role["kind"] in OPT_IN_KINDS}
     prompts = {prompt["title"]: prompt["options"] for prompt in cfg["onboarding"]["prompts"]}
     sections = []
@@ -31,6 +32,9 @@ def panel_options(cfg):
         if len(options) > 20 or len({icon for _, _, _, icon, _ in options}) != len(options):
             raise ValueError(f"Give every option in {title} its own reaction.")
         sections.append((title, color, options))
+    if include_volunteers and INTERESTS.keys() <= roles.keys():
+        options = [(label, key, roles[key], icon, None) for key, (label, icon) in INTERESTS.items()]
+        sections.append(("Would you like to help the club?", 0x9E4176, options))
     return sections
 
 
@@ -62,7 +66,10 @@ class RolePicker:
                         raise ValueError("Review duplicate DOLPHIN role panels.")
                     existing[marker] = post
             messages = {}
-            for index, (title, color, options) in enumerate(panel_options(self.bot.cfg), start=1):
+            volunteer_view = getattr(self.bot, "volunteers", None)
+            enabled = volunteer_view is not None and volunteer_view.enabled
+            panels = panel_options(self.bot.cfg, include_volunteers=enabled)
+            for index, (title, color, options) in enumerate(panels, start=1):
                 marker = PANEL_MARKER + str(index)
                 rows, choices = [], {}
                 for label, key, name, fallback, custom in options:
@@ -70,14 +77,21 @@ class RolePicker:
                     choices[emoji_key(emoji)] = (emoji, key, name)
                     rows.append(f"{emoji}  **{label}**")
                 description = "\n".join(rows) + "\n\nTap the matching emoji below. Tap it again to remove the role."
+                volunteer_panel = enabled and index > len(SECTIONS)
+                if volunteer_panel:
+                    description += ("\n\nThese roles show what you’d like to help with. Interested in being an officer "
+                                    "or have feedback? Use a button to get a private DM prompt.")
+                    if join := self.bot.channel_ids.get("join-the-club"):
+                        description += f"\n\nReady to join? See <#{join}>."
+                card_view = {"view": volunteer_view} if volunteer_panel else {}
                 embed = discord.Embed(title=title, description=description, color=color)
                 embed.set_footer(text=marker)
                 post = existing.get(marker)
                 if post is None:
-                    post = await channel.send(embed=embed)
+                    post = await channel.send(embed=embed, **card_view)
                 elif (post.embeds[0].title, post.embeds[0].description, post.embeds[0].color) != (
-                        title, description, embed.color):
-                    post = await post.edit(embed=embed)
+                        title, description, embed.color) or (volunteer_panel and not post.components):
+                    post = await post.edit(embed=embed, **card_view)
                 seeded = {emoji_key(reaction.emoji) for reaction in post.reactions if reaction.me}
                 for icon, (emoji, _, _) in choices.items():
                     if icon not in seeded:

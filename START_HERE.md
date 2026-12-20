@@ -44,6 +44,10 @@ Run `src\python.bat -m src.builder preview --visual-polish` for the staged card,
 
 Run `src\python.bat -m src.builder preview --channel-copy` to review concise descriptions, links to the two team Discords, and **#art** above **#self-promo**. Keep the existing approved invite URLs in `.local/team-invites.json`. The live dry run shows labels and fingerprints. After the owner approves the digest, use `src\python.bat -m src.builder apply --channel-copy --approval APPROVAL_CODE` and `src\python.bat -m src.builder verify --channel-copy`. The offline build uses the internal team-server directory link. [Discord link buttons](https://docs.discord.com/developers/components/reference#button) · [Channel positions](https://docs.discord.com/developers/resources/guild#modify-guild-channel-positions)
 
+## Review the media library and volunteer picker
+
+The `--media-volunteers` scope uses the existing private **#media-assets** channel and the reviewed, ignored `.local/media-library/manifest.json`. Run `src\python.bat -m src.builder preview --media-volunteers` to review the actual staging roles, channels, and file hashes. After approval, use the same scope with `apply --approval APPROVAL_CODE` and `verify`, then restart the existing DOLPHIN launcher to publish the volunteer panel. [Volunteer workflow and media channels](documentation/integrations.md#volunteer-interests-and-officer-replies)
+
 ## Files to operate
 
 - [Server configuration](config/server.json) controls server, channels, roles, onboarding, rules, officer names and official links.

@@ -1,6 +1,7 @@
 """Minimal Discord v10 REST transport for the staging builder."""
 
 import json
+import mimetypes
 import re
 import os
 from threading import Lock
@@ -9,7 +10,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import uuid
 
-from src.model import API, EMOJI_TYPES
+from src.model import API
 
 
 class APIError(RuntimeError):
@@ -45,13 +46,13 @@ def multipart(body, asset, attachment_id="0"):
     boundary = uuid.uuid4().hex
     content = json.dumps(body, ensure_ascii=False).encode()
     name = asset.name
-    subtype = EMOJI_TYPES[asset.suffix]
+    content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
     payload = (
         f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\n'
         f'Content-Type: application/json\r\n\r\n'.encode()
         + content + b"\r\n"
         + (f'--{boundary}\r\nContent-Disposition: form-data; name="files[{attachment_id}]"; '
-           f'filename="{name}"\r\nContent-Type: image/{subtype}\r\n\r\n').encode()
+           f'filename="{name}"\r\nContent-Type: {content_type}\r\n\r\n').encode()
         + asset.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
     )
     return f"multipart/form-data; boundary={boundary}", payload

@@ -48,6 +48,7 @@ PUBLISHERS = EXEC | {"officer", "moderator", "event-coordinator",
 TICKET_STAFF = EXEC | {"officer", "moderator", "esports-staff"}
 ARCHIVE_STAFF = TICKET_STAFF | {"esports-lounge-director"}
 TICKET_BOT = bits("view", "send", "history", "threads_private", "threads_send", "threads_manage")
+VOLUNTEER_BOT = bits("view", "send", "history", "embed")
 PICKER_BOT = bits("view", "send", "history", "embed", "react")
 ESPORTS_STAFF = TICKET_STAFF | {"esports-lounge-director", "team-captain"}
 PRIVATE = {
@@ -58,6 +59,7 @@ PRIVATE = {
                       "graphic-designer", "broadcast-team"},
     "competitive": EXEC | {"officer", "team-captain"},
     "moderation": EXEC | {"moderator"},
+    "club-help-alerts": EXEC | {"officer"},
     "archive": ARCHIVE_STAFF,
     "archive-extra": ARCHIVE_STAFF,
     "collaboration": EXEC | {"officer", "event-coordinator"},
@@ -69,7 +71,7 @@ PRIVATE = {
 for _team in ("overwatch-team", "valorant-team", "marvel-rivals-team"):
     PRIVATE[_team] = EXEC | {"moderator", _team}
 
-SELF = {"identity", "game", "notification", "pronoun"}
+SELF = {"identity", "game", "notification", "pronoun", "volunteer"}
 ALLOWED_MENTIONS = {"parse": [], "replied_user": False}
 SNOWFLAKE = re.compile(r"\d{17,20}")
 

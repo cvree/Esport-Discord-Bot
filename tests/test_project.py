@@ -353,7 +353,7 @@ class BuilderIntegrationTests(unittest.TestCase):
         server = FakeDiscord(self.state)
         self.run_once(server)
         channels = {channel["name"]: channel for channel in self.state["channels"]}
-        media, archived = channels["media-team"], channels["outdated-club-info"]
+        media, archived = channels["media-chat"], channels["outdated-club-info"]
         media["parent_id"] = channels["Broadcast and Media"]["id"]
         archived["parent_id"] = channels["Officers and Staff"]["id"]
         onboarding = self.state["onboarding"]
@@ -808,7 +808,7 @@ class LfgTests(unittest.TestCase):
                              set(COMMANDS))
             self.assertTrue({"lfg", "duo", "kudos"}.isdisjoint(COMMANDS))
             self.assertFalse(bot.intents.members or bot.intents.message_content or bot.intents.presences)
-            self.assertTrue(bot.intents.guild_reactions)
+            self.assertTrue(bot.intents.guild_reactions and bot.intents.dm_messages)
             trivia = TriviaView(1, cfg["trivia"][0])
             self.assertEqual(len(trivia.children[0].options), 3)
             await bot.close()
@@ -961,10 +961,10 @@ class TicketTests(unittest.IsolatedAsyncioTestCase):
 
 
 class RolePickerTests(unittest.IsolatedAsyncioTestCase):
-    def test_options_cover_only_games_and_notifications_and_scope_excludes_protected_roles(self):
+    def test_options_cover_game_alert_and_volunteer_interests_without_protected_roles(self):
         cfg = load_config()
         choices = [entry for _, _, options in panel_options(cfg) for entry in options]
-        expected = {r["key"] for r in cfg["roles"] if r["kind"] in ("game", "notification")}
+        expected = {r["key"] for r in cfg["roles"] if r["kind"] in ("game", "notification", "volunteer")}
         self.assertEqual({key for _, key, _, _, _ in choices}, expected)
         game = {"id": "1", "position": 1, "permissions": "0"}
         service = {"id": "2", "position": 2, "permissions": str(P["roles"])}

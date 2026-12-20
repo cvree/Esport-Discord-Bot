@@ -55,6 +55,10 @@ class ClubStore:
                 CREATE TABLE IF NOT EXISTS voice_rooms (
                     channel INTEGER PRIMARY KEY
                 );
+                CREATE TABLE IF NOT EXISTS volunteer_prompts (
+                    member INTEGER PRIMARY KEY, prompt INTEGER NOT NULL UNIQUE,
+                    kind TEXT NOT NULL, expires INTEGER NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS rsvp_events (
                     message INTEGER PRIMARY KEY, title TEXT NOT NULL, starts INTEGER NOT NULL
                 );

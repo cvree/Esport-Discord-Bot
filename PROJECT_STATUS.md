@@ -1,5 +1,7 @@
 # CSUCI Esports 2027 status
 
+Discord verified all 48 approved media and volunteer changes on staging. The private library has 39 captioned uploads and **#media-finished** and **#media-chat** are live. DOLPHIN restarted and posted the volunteer panel with six seeded reactions plus the Officer interest and Suggestion buttons. Replies go to private **#club-help-alerts**. A live member DM and reply are pending. `TEST_PROJECT.bat` passed 58 tests. See [the refreshed local preview](preview/index.html#channel-intros).
+
 Discord verified all 15 approved channel-copy changes on staging. Public game intros are shorter, Resources and Meet the Crew link to both team Discords, and **#art** is directly above **#self-promo**. `TEST_PROJECT.bat` passed 56 tests and [the local preview](preview/index.html#channel-intros) is refreshed.
 
 Discord verified all 15 approved visual-polish writes on staging. The 13 edited posts resolve to Discord CDN image embeds, including four GIFs. **Staff Vc** is under **Officers and Staff** and denies view and connect to @everyone. DOLPHIN is online and `/rsvp` is registered in staging. The original guild icon was preserved. A member-client check and an end-to-end RSVP DM are still pending. `TEST_PROJECT.bat` passed all 55 tests. See [the local preview](preview/index.html#channel-intros).

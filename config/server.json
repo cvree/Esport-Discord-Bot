@@ -332,6 +332,42 @@
       "name": "Content Creator Opportunities",
       "kind": "notification",
       "color": 0
+    },
+    {
+      "key": "help-artist",
+      "name": "Volunteer · Artist",
+      "kind": "volunteer",
+      "color": 0
+    },
+    {
+      "key": "help-editor",
+      "name": "Volunteer · Editor",
+      "kind": "volunteer",
+      "color": 0
+    },
+    {
+      "key": "help-content",
+      "name": "Volunteer · Content Creator",
+      "kind": "volunteer",
+      "color": 0
+    },
+    {
+      "key": "help-events",
+      "name": "Volunteer · Event Coordination",
+      "kind": "volunteer",
+      "color": 0
+    },
+    {
+      "key": "help-broadcast",
+      "name": "Volunteer · Broadcast & Casting",
+      "kind": "volunteer",
+      "color": 0
+    },
+    {
+      "key": "help-outreach",
+      "name": "Volunteer · Outreach",
+      "kind": "volunteer",
+      "color": 0
     }
   ],
   "categories": [
@@ -857,6 +893,13 @@
           "topic": "Captains’ coordination for official teams."
         },
         {
+          "key": "club-help-alerts",
+          "name": "club-help-alerts",
+          "type": 0,
+          "policy": "club-help-alerts",
+          "topic": "Officer applications and suggestions submitted privately to DOLPHIN."
+        },
+        {
           "key": "moderation-alerts",
           "name": "moderation-alerts",
           "type": 0,
@@ -934,8 +977,23 @@
           "topic": "Plan club promotion."
         },
         {
+          "key": "media-assets",
+          "name": "media-assets",
+          "type": 0,
+          "policy": "media",
+          "topic": "Brand files, reusable artwork, and archived club designs."
+        },
+        {
+          "key": "media-finished",
+          "name": "media-finished",
+          "type": 0,
+          "policy": "media",
+          "topic": "Share finished graphics, videos, and other approved media."
+        },
+        {
           "key": "media-team",
-          "name": "media-team",
+          "name": "media-chat",
+          "previous_name": "media-team",
           "type": 0,
           "policy": "media",
           "topic": "Private media and broadcast coordination."
