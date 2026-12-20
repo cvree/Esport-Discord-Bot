@@ -772,13 +772,6 @@
           "type": 0,
           "policy": "talk",
           "topic": "Post a gaming trivia question or play with DOLPHIN."
-        },
-        {
-          "key": "community-polls",
-          "name": "community-polls",
-          "type": 0,
-          "policy": "talk",
-          "topic": "Discuss and vote in Discord polls."
         }
       ]
     },
@@ -808,13 +801,6 @@
       "name": "Officers and Staff",
       "policy": "officer",
       "channels": [
-        {
-          "key": "officer-hub",
-          "name": "officer-hub",
-          "type": 0,
-          "policy": "officer",
-          "topic": "Officer reference messages and handover."
-        },
         {
           "key": "staff-announcements",
           "name": "staff-announcements",
@@ -857,32 +843,11 @@
           "topic": "Captains’ coordination for official teams."
         },
         {
-          "key": "membership-administration",
-          "name": "membership-administration",
-          "type": 0,
-          "policy": "executive",
-          "topic": "Discuss workflows. Student records stay in CI Sync."
-        },
-        {
           "key": "moderation-alerts",
           "name": "moderation-alerts",
           "type": 0,
           "policy": "moderation",
           "topic": "Private AutoMod alerts."
-        },
-        {
-          "key": "moderation-logs",
-          "name": "moderation-logs",
-          "type": 0,
-          "policy": "moderation",
-          "topic": "Minimal operational moderation records."
-        },
-        {
-          "key": "bot-management",
-          "name": "bot-management",
-          "type": 0,
-          "policy": "executive",
-          "topic": "Deployment notes and bot permissions."
         }
       ]
     },
@@ -965,7 +930,7 @@
     },
     {
       "key": "archive",
-      "name": "Archive",
+      "name": "Archive/Extra",
       "policy": "archive",
       "channels": [
         {
@@ -982,8 +947,44 @@
           "type": 0,
           "policy": "archive",
           "topic": "Read-only archive of former club information."
+        },
+        {
+          "key": "community-polls",
+          "name": "community-polls",
+          "type": 0,
+          "policy": "archive-extra",
+          "topic": "Discuss and vote in Discord polls."
+        },
+        {
+          "key": "officer-hub",
+          "name": "officer-hub",
+          "type": 0,
+          "policy": "officer",
+          "topic": "Officer reference messages and handover."
+        },
+        {
+          "key": "membership-administration",
+          "name": "membership-administration",
+          "type": 0,
+          "policy": "executive",
+          "topic": "Discuss workflows. Student records stay in CI Sync."
+        },
+        {
+          "key": "moderation-logs",
+          "name": "moderation-logs",
+          "type": 0,
+          "policy": "moderation",
+          "topic": "Minimal operational moderation records."
+        },
+        {
+          "key": "bot-management",
+          "name": "bot-management",
+          "type": 0,
+          "policy": "executive",
+          "topic": "Deployment notes and bot permissions."
         }
-      ]
+      ],
+      "previous_name": "Archive"
     }
   ],
   "games": [
@@ -1553,13 +1554,14 @@
     ]
   },
   "rules": [
-    "Treat others with respect. Harassment, threats, slurs and discriminatory behavior are prohibited.",
+    "Treat others with respect. Harassment of players or members in the lounge, at club meetings, or on Discord is prohibited. Threats, slurs, and discriminatory behavior are also prohibited.",
     "Keep school and personal information private. Never share student IDs, login credentials or anyone else’s information.",
-    "Keep content appropriate for a campus community. Do not post sexual content, gore or graphic violence.",
-    "No spam, scam links, cheating services or unsolicited advertising. Use designated promotion channels.",
+    "Keep content appropriate for a campus community. Do not post NSFW content, gore, or graphic violence.",
+    "No spam, scam links, or cheating services. Giveaways and promotions require prior approval from club officers. Contact an officer to promote a campus club event or plan a collaboration.",
     "Respect consent when recording, streaming or sharing someone else’s clips or messages.",
     "Contact moderators privately for help. Use CSUCI’s official channels for university or student conduct matters.",
-    "Follow Discord’s Community Guidelines and applicable CSUCI policies."
+    "Follow Discord’s Community Guidelines and applicable CSUCI policies.",
+    "Rule violations may result in a warning, kick, or immediate server ban, depending on severity."
   ],
   "links": {
     "register": "https://csuci.campuslabs.com/engage/organization/csuci-esports",
@@ -1574,7 +1576,9 @@
     "twitch": "https://www.twitch.tv/csuci_esports",
     "legacyDiscord": "https://discord.gg/EJbdJmSChr",
     "club": "https://www.ciesports.com/",
-    "stagingInvite": null
+    "stagingInvite": null,
+    "studentCodeOfConduct": "https://www.csuci.edu/student-life/studentsupport/student-conduct/student-code-of-conduct.html",
+    "clubPolicies": "https://www.csuci.edu/student-life/asi/clubs-organizations/club-organization-forms.html"
   },
   "lounge_equipment": {
     "summary": "Gaming PCs and a console gaming station.",
@@ -1646,5 +1650,75 @@
         "Lance Grange"
       ]
     ]
-  }
+  },
+  "lab_rules": [
+    {
+      "title": "Objective Statement",
+      "intro": "The CSUCI Esports Lab operates in accordance with California State University, Channel Islands conduct policies. All participants must follow the [CSUCI Student Code of Conduct]({studentCodeOfConduct}).",
+      "items": [
+        "Follow directions and instructions from **Esports Lab staff** with respect.",
+        "All users must **read, understand, and sign** an agreement form each academic year.",
+        "Violations may result in removal or disciplinary action.",
+        "**Epilepsy and photosensitivity warning:** The lab contains colored LED lighting effects that may be triggering for individuals with photosensitivity."
+      ]
+    },
+    {
+      "title": "General Conduct",
+      "items": [
+        "Gaming content may include **ESRB-rated M (Mature 17+)** titles.",
+        "Participants under **18** must have a **parent, guardian, or chaperone** co-sign the agreement.",
+        "The Lab uses a **three-strike system**. The third strike results in permanent removal. Staff may bypass this system for severe infractions.",
+        "Language must remain **PG-13**.",
+        "Hate speech or aggressive language, even without profanity, is prohibited."
+      ]
+    },
+    {
+      "title": "Equipment & Technology",
+      "items": [
+        "You may bring your own peripherals. The Lab is not responsible for technical issues.",
+        "Personal computers and devices require prior Lab Staff approval before connecting to the network.",
+        "Do not change computer settings or install or remove software outside the game launcher. Send requests to Lab Staff.",
+        "Users are responsible for configuring their gaming account privacy settings.",
+        "Report security concerns such as phishing attempts or suspicious pop-ups to Lab Staff.",
+        "**VPNs are strictly prohibited.**"
+      ]
+    },
+    {
+      "title": "Lab Environment",
+      "items": [
+        "No food or open drinks at or near the computers. Eating and drinking are permitted at the side tables.",
+        "Keep drinks in sealed containers on the floor near the desk. Open cups and fountain drinks are prohibited.",
+        "Do not misuse, unplug, or tamper with lab equipment, including computers, consoles, lighting, and networking.",
+        "Improper use or damage is prohibited. Users are liable for replacement costs. Failure to pay may affect student status.",
+        "Only Lab Staff may move or fix gaming stations.",
+        "Do not climb or sit on desks or structural supports.",
+        "Smoking and vaping are prohibited under CSUCI policies."
+      ]
+    },
+    {
+      "title": "Access & Usage",
+      "items": [
+        "Events, team practices, and station reservations may require you to relocate. Lab Staff will provide one hour of notice if you need to change stations.",
+        "Walk-in gaming stations are first come, first served.",
+        "Only active, currently enrolled CSUCI students with a CSUCI login may use the Lab.",
+        "Unauthorized guests are prohibited. Do not let in friends, family, or others. Violations may result in loss of access."
+      ]
+    },
+    {
+      "title": "Code of Conduct",
+      "items": [
+        "Cheating or any actions that lead to a game account ban will result in a Lab ban.",
+        "Gambling of any kind is prohibited and will result in a Lab ban.",
+        "Photos and video without sound may be taken for marketing purposes. By using the Lab, you agree to the **CSUCI Visual Image Release Form**.",
+        "Log out of all applications before leaving the Lab.",
+        "Keep the Lab door closed unless Lab Staff are present.",
+        "Two-factor authentication is strongly recommended for all gaming accounts."
+      ]
+    },
+    {
+      "title": "Club Policies & Guidelines",
+      "intro": "See [CSUCI Student Organization Forms and Policies]({clubPolicies}) for more information.",
+      "items": []
+    }
+  ]
 }

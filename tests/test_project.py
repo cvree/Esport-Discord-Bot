@@ -17,7 +17,8 @@ from PIL import Image
 import discord
 
 from src import instagram
-from src.builder import (BASE, INVITE_PATTERN, JOCKIE_MUSIC, STREAMCORD, STREAMCORD_POSTING, Planner, empty_snapshot, execute, inspect,
+from src.builder import (BASE, GIVEAWAY_PATTERNS, INVITE_PATTERN, JOCKIE_MUSIC, STREAMCORD, STREAMCORD_POSTING, Planner,
+                         archive_overwrites, empty_snapshot, execute, inspect,
                          jockie_installed,
                          load_team_invites, load_team_rosters, picker_scope_is_safe)
 from src.credentials import BUILDER_ID, TARGET, TOKEN_PATTERN
@@ -25,7 +26,7 @@ from src.dolphin import COMMANDS, Dolphin, TriviaView, public_clip
 from src.lfg import ClubStore, cleaned, start_time
 from src.model import (BUILDER, EVERYONE, GUILD, LOGO, P, PRIVATE, ROOT, SELF, TICKET_BOT, channel_map,
                        load_config, overwrites, read_json, save_json)
-from src.resources import ROSTER_TEAMS, embed, resources
+from src.resources import ROSTER_TEAMS, embed, resource_embeds, resources
 from src.rest import APIError, Rest
 from src.role_picker import RolePicker, panel_options
 from src.setup_dolphin import check_install, install_url
@@ -35,6 +36,39 @@ from src.tickets import INTRO, TicketDesk, ticket_name
 class StructureTests(unittest.TestCase):
     def setUp(self):
         self.cfg = load_config()
+
+    def test_rules_embed_has_server_and_lab_policies_within_discord_limits(self):
+        cards = resource_embeds(self.cfg, 'rules', resources(self.cfg)['rules'])
+        self.assertEqual([card['title'] for card in cards], ['Server Rules', 'CSUCI Esports Lab Rules'])
+        self.assertIn('NSFW', cards[0]['description'])
+        self.assertIn('prior approval', cards[0]['description'])
+        fields = cards[1]['fields']
+        self.assertEqual(len(fields), 7)
+        self.assertTrue(all(0 < len(field['value']) <= 1024 for field in fields))
+        self.assertLessEqual(sum(len(card['title']) + len(card.get('description', '')) for card in cards)
+                             + sum(len(field['name']) + len(field['value']) for field in fields), 5900)
+        self.assertNotRegex(json.dumps(cards), r'(?i)\b(?:Chris|Connor)\b')
+
+    def test_giveaway_filter_keeps_ordinary_club_conversation_available(self):
+        scamy = ['Free Discord Nitro! https://example.invalid/claim',
+                 'Enter our giveaway https://example.invalid/entry',
+                 "You've won! https://example.invalid/prize", 'Free Robux — DM me']
+        ordinary = ['Free pizza for the campus event.', 'Please ask an officer before running a giveaway.',
+                    'I bought a Steam gift card for a friend.']
+        for message in scamy + ordinary:
+            self.assertEqual(any(re.search(pattern, message) for pattern in GIVEAWAY_PATTERNS), message in scamy)
+
+    def test_archive_blocks_public_and_individual_view_grants(self):
+        public = {'id': GUILD, 'type': 0, 'allow': str(P['polls']), 'deny': '0'}
+        individual = {'id': '900', 'type': 1, 'allow': str(P['view']), 'deny': '0'}
+        staff = '800'
+        desired = {row['id']: row for row in archive_overwrites([public, individual], {staff}, grant_staff=True)}
+        self.assertEqual(int(desired[GUILD]['allow']), P['polls'])
+        self.assertTrue(int(desired[GUILD]['deny']) & P['view'])
+        self.assertTrue(int(desired[staff]['allow']) & P['view'])
+        self.assertNotIn('900', desired)
+        restricted = archive_overwrites([desired[GUILD]], {staff})
+        self.assertNotIn(staff, {row['id'] for row in restricted})
 
     def test_configuration_parses_design(self):
         self.assertEqual(len(self.cfg["games"]), 13)
@@ -119,7 +153,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual({key for key, roles in PRIVATE.items() if "tabletop-games-club" in roles},
                          {"tabletop-collaboration"})
         self.assertEqual({key for key, roles in PRIVATE.items() if "esports-staff" in roles},
-                         {"esports-staff", "staff-announcements"})
+                         {"esports-staff", "staff-announcements", "archive", "archive-extra"})
 
     def test_offline_plan_constrains_target_and_icon(self):
         plan = Planner(self.cfg, empty_snapshot()).build(live=False)
@@ -310,7 +344,7 @@ class BuilderIntegrationTests(unittest.TestCase):
         with patch("src.builder.log"), patch("builtins.print"):
             execute(plan, planner, server)
         self.assertEqual(media["parent_id"], channels["Media Making"]["id"])
-        self.assertEqual(archived["parent_id"], channels["Archive"]["id"])
+        self.assertEqual(archived["parent_id"], channels["Archive/Extra"]["id"])
         self.assertEqual(self.state["onboarding"]["prompts"], original)
         self.assertEqual(Planner(self.cfg, self.state).build_support_update()["actions"], [])
         ticket = channels["get-help"]["permission_overwrites"]

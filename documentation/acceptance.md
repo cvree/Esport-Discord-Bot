@@ -1,7 +1,7 @@
 # Staging acceptance and launch gate
 
 1. Run the API verification as documented in START_HERE. Match the guild ID 1582189447003246694 and confirm the blue dolphin icon before adding officers. Review any unmanaged starter categories and channels shown in the plan. Move useful content manually and decide whether to archive unused channels. Existing channels are left in the staging server by default.
-2. In **Server Settings**, click **Access** under **People**, just below **Invites**. Open **Server Rules**, add the seven rules from `config/server.json` one per box, and save. Check that new members are required to accept the rules. In **Safety Setup**, keep mention raids and spam protections on, route safety alerts to **#moderation-alerts**, and enable any available scam-link and raid protections. Under moderation settings enable **Require 2FA for moderator actions** using the server owner account after eligible staff have enrolled. [Current Rules Screening location](https://skalablog.com/p/discord-onboarding-setup-roles-guide/) [Discord Raid tools](https://support.discord.com/hc/en-us/articles/10989121220631-How-to-Protect-Your-Server-from-Raids-101)
+2. In **Server Settings**, open **Server Rules** and copy the Discord rules from `config/server.json` into the join-screen rules, one per box. The **#rules** post also contains the campus Esports Lab policies. Test whether new members must accept the rules. [Discord Rules Screening](https://support.discord.com/hc/en-us/articles/1500000466882-Rules-Screening-FAQ)
 3. In **Server Settings > Onboarding > Server Guide**, open **Welcome Sign** and paste the text below. Under **New Member To Do’s**, put **Introduce yourself** first and choose **#introductions** as its channel. Point the lounge task to **#lounge-info**. If **#socials** is in **Resources**, remove it there so it can appear in the channel list. Preview as a new member and save. Check **More games** in **Channels & Roles** after joining. [Discord Server Guide](https://support.discord.com/hc/en-us/articles/13497665141655-Server-Guide-FAQ)
 
    > Hey [@username], welcome to CSUCI Esports! Pick your games and roles in Channels & Roles, then say hi in #introductions. Tell us what you play and when you’re usually on.
@@ -41,6 +41,12 @@ Use `--channel-intros-only` for a separate live dry run. The builder edits its e
 ## Start Here role picker
 
 Preview `--role-picker-only` before applying the channel, role, and onboarding changes. Restart DOLPHIN to publish and seed the three reaction panels. As a regular member, tap a game reaction and an event reaction, check your profile for both roles, and tap both reactions again to remove the roles. **Channels & Roles** is available while DOLPHIN is offline. [Discord reaction events](https://docs.discord.com/developers/events/gateway-events#message-reaction-add) · [Discord role hierarchy](https://docs.discord.com/developers/topics/permissions#permission-hierarchy)
+
+## Moderation and Archive/Extra
+
+Preview `--moderation-only` to update **#rules**, the **Moderator** role, the giveaway scam filter, and **Archive/Extra**. Use **View Server As Role** to check Archive/Extra and its direct channel links from an ordinary member’s perspective. Check that Moderator can use **Ban** for lower-ranked members. [Discord role hierarchy](https://docs.discord.com/developers/topics/permissions#permission-hierarchy) · [Discord View Server as Role](https://support.discord.com/hc/en-us/articles/360055709773-View-Server-as-a-Role-FAQ)
+
+Use **#event-announcements** for officer-approved promotions. The custom AutoMod rule blocks common gift and giveaway pitches and posts alerts in **#moderation-alerts**. Audit **Server Settings → Integrations → Bots and Apps**, plus **Webhooks**. Server-installed app messages are exempt from AutoMod, so limit app installation and webhook management to trusted accounts. [Discord AutoMod](https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ) · [Discord app permissions](https://support.discord.com/hc/en-us/articles/21334461140375-Using-Apps-on-Discord)
 
 ## After public launch approval
 

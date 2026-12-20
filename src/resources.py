@@ -53,7 +53,10 @@ def resources(cfg):
         "pick-your-roles": ("Pick your roles", "🎮 **Games** — React to the games you play.\n📣 **Events and alerts** — Pick the updates you want.\n\nTap a reaction below its list to add the role. Tap it again to remove the role. You can make the same choices in **Channels & Roles**.", []),
         "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", []),
         "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
-        "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)), [("Discord Guidelines", "https://discord.com/guidelines")]),
+        "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)),
+                  [("Discord Guidelines", "https://discord.com/guidelines"),
+                   ("CSUCI Student Code of Conduct", links["studentCodeOfConduct"]),
+                   ("CSUCI Club Policies", links["clubPolicies"])]),
         "resources": ("Resources", "", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
         "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a private ticket in [[get-help]] or contact us through the campus esports page.", [("Campus contact", links["contact"])]),
         "socials": ("Club links", "", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
@@ -98,3 +101,15 @@ def embed(cfg, key, spec):
                 lines.extend(["", "**Substitutes**", *players["substitutes"]])
             output["fields"].append({"name": label, "value": "\n".join(lines)})
     return output
+
+
+def resource_embeds(cfg, key, spec):
+    cards = [embed(cfg, key, spec)]
+    if key == "rules":
+        fields = []
+        for section in cfg["lab_rules"]:
+            parts = [section.get("intro", "").format_map(cfg["links"]),
+                     *(f"• {item}" for item in section["items"])]
+            fields.append({"name": section["title"], "value": "\n".join(filter(None, parts)), "inline": False})
+        cards.append({"title": "CSUCI Esports Lab Rules", "color": 0x14806F, "fields": fields})
+    return cards

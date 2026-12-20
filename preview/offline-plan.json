@@ -146,7 +146,7 @@
       "route": "/guilds/1582189447003246694/roles",
       "body": {
         "name": "Moderator",
-        "permissions": "1116691505280",
+        "permissions": "1116691505284",
         "hoist": false,
         "mentionable": false,
         "colors": {
@@ -4135,27 +4135,6 @@
       "capture": "@channel:trivia"
     },
     {
-      "label": "Create text community-polls",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "community-polls",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "562949953421312",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:community-activities",
-        "topic": "Discuss and vote in Discord polls.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:community-polls"
-    },
-    {
       "label": "Create category Support",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -4381,75 +4360,6 @@
         "type": 4
       },
       "capture": "@category:officers-and-staff"
-    },
-    {
-      "label": "Create text officer-hub",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "officer-hub",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:esports-lounge-director",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:officer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:officers-and-staff",
-        "topic": "Officer reference messages and handover.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:officer-hub"
     },
     {
       "label": "Create text staff-announcements",
@@ -4734,57 +4644,6 @@
       "capture": "@channel:competitive-planning"
     },
     {
-      "label": "Create text membership-administration",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "membership-administration",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:officers-and-staff",
-        "topic": "Discuss workflows. Student records stay in CI Sync.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:membership-administration"
-    },
-    {
       "label": "Create text moderation-alerts",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -4840,114 +4699,6 @@
         "type": 0
       },
       "capture": "@channel:moderation-alerts"
-    },
-    {
-      "label": "Create text moderation-logs",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "moderation-logs",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:officers-and-staff",
-        "topic": "Minimal operational moderation records.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:moderation-logs"
-    },
-    {
-      "label": "Create text bot-management",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "bot-management",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:officers-and-staff",
-        "topic": "Deployment notes and bot permissions.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:bot-management"
     },
     {
       "label": "Create category Club Collaboration",
@@ -5784,11 +5535,11 @@
       "capture": "@channel:media-team"
     },
     {
-      "label": "Create category Archive",
+      "label": "Create category Archive/Extra",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "Archive",
+        "name": "Archive/Extra",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -5798,6 +5549,18 @@
           },
           {
             "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
             "type": 0,
             "allow": "66560",
             "deny": "0"
@@ -5858,6 +5621,18 @@
           },
           {
             "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
             "type": 0,
             "allow": "66560",
             "deny": "0"
@@ -5926,6 +5701,18 @@
             "deny": "0"
           },
           {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
             "id": "@role:moderator",
             "type": 0,
             "allow": "66560",
@@ -5968,6 +5755,309 @@
         "type": 0
       },
       "capture": "@channel:outdated-club-info"
+    },
+    {
+      "label": "Create text community-polls",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "community-polls",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "66560",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:archive",
+        "topic": "Discuss and vote in Discord polls.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:community-polls"
+    },
+    {
+      "label": "Create text officer-hub",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "officer-hub",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-lounge-director",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:archive",
+        "topic": "Officer reference messages and handover.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:officer-hub"
+    },
+    {
+      "label": "Create text membership-administration",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "membership-administration",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:archive",
+        "topic": "Discuss workflows. Student records stay in CI Sync.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:membership-administration"
+    },
+    {
+      "label": "Create text moderation-logs",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "moderation-logs",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:archive",
+        "topic": "Minimal operational moderation records.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:moderation-logs"
+    },
+    {
+      "label": "Create text bot-management",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "bot-management",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:archive",
+        "topic": "Deployment notes and bot permissions.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:bot-management"
     },
     {
       "label": "Configure Community, alert routing and safety settings",
@@ -6827,10 +6917,6 @@
           "position": 1
         },
         {
-          "id": "@channel:community-polls",
-          "position": 2
-        },
-        {
           "id": "@channel:get-help",
           "position": 0
         },
@@ -6839,44 +6925,28 @@
           "position": 1
         },
         {
-          "id": "@channel:officer-hub",
+          "id": "@channel:staff-announcements",
           "position": 0
         },
         {
-          "id": "@channel:staff-announcements",
+          "id": "@channel:staff-meetings",
           "position": 1
         },
         {
-          "id": "@channel:staff-meetings",
+          "id": "@channel:officer-chat",
           "position": 2
         },
         {
-          "id": "@channel:officer-chat",
+          "id": "@channel:event-planning",
           "position": 3
         },
         {
-          "id": "@channel:event-planning",
+          "id": "@channel:competitive-planning",
           "position": 4
         },
         {
-          "id": "@channel:competitive-planning",
-          "position": 5
-        },
-        {
-          "id": "@channel:membership-administration",
-          "position": 6
-        },
-        {
           "id": "@channel:moderation-alerts",
-          "position": 7
-        },
-        {
-          "id": "@channel:moderation-logs",
-          "position": 8
-        },
-        {
-          "id": "@channel:bot-management",
-          "position": 9
+          "position": 5
         },
         {
           "id": "@channel:club-collaborating",
@@ -6917,6 +6987,26 @@
         {
           "id": "@channel:outdated-club-info",
           "position": 1
+        },
+        {
+          "id": "@channel:community-polls",
+          "position": 2
+        },
+        {
+          "id": "@channel:officer-hub",
+          "position": 3
+        },
+        {
+          "id": "@channel:membership-administration",
+          "position": 4
+        },
+        {
+          "id": "@channel:moderation-logs",
+          "position": 5
+        },
+        {
+          "id": "@channel:bot-management",
+          "position": 6
         }
       ]
     },
@@ -7033,6 +7123,44 @@
         "exempt_roles": [],
         "exempt_channels": [],
         "trigger_type": 5
+      }
+    },
+    {
+      "label": "Create CSUCI · Giveaway and reward scams",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/auto-moderation/rules",
+      "body": {
+        "name": "CSUCI · Giveaway and reward scams",
+        "enabled": true,
+        "event_type": 1,
+        "trigger_metadata": {
+          "regex_patterns": [
+            "(?is)\\b(?:free|claim(?:\\s+your)?)\\s+(?:discord\\s+)?(?:nitro|robux|v[\\s-]*bucks|steam\\s+(?:wallet|gift\\s*cards?)|gift\\s*cards?)\\b.{0,120}(?:https?://|www\\.)\\S+",
+            "(?is)\\bfree\\s+(?:discord\\s+)?(?:nitro|robux|v[\\s-]*bucks|steam\\s+(?:wallet|gift\\s*cards?)|gift\\s*cards?)\\b.{0,80}\\b(?:dm\\s+me|claim\\s+now)\\b",
+            "(?is)\\b(?:claim|redeem|verify|enter)\\b.{0,70}\\bgiveaways?\\b.{0,100}(?:https?://|www\\.)\\S+",
+            "(?is)\\bgiveaways?\\b.{0,70}\\b(?:claim|redeem|verify|enter)\\b.{0,100}(?:https?://|www\\.)\\S+",
+            "(?is)\\b(?:you(?:'ve|\\s+have)?\\s+won|you(?:'re|\\s+are)\\s+(?:a|the)\\s+winner)\\b.{0,100}(?:https?://|www\\.)\\S+"
+          ]
+        },
+        "actions": [
+          {
+            "type": 1,
+            "metadata": {
+              "custom_message": "Ask a club officer before posting a giveaway or promotion."
+            }
+          },
+          {
+            "type": 2,
+            "metadata": {
+              "channel_id": "@channel:moderation-alerts"
+            }
+          }
+        ],
+        "exempt_roles": [],
+        "exempt_channels": [
+          "@channel:event-announcements"
+        ],
+        "trigger_type": 1
       }
     },
     {
@@ -7293,13 +7421,54 @@
           {
             "title": "Server Rules",
             "color": 1478399,
-            "description": "1. Treat others with respect. Harassment, threats, slurs and discriminatory behavior are prohibited.\n2. Keep school and personal information private. Never share student IDs, login credentials or anyone else’s information.\n3. Keep content appropriate for a campus community. Do not post sexual content, gore or graphic violence.\n4. No spam, scam links, cheating services or unsolicited advertising. Use designated promotion channels.\n5. Respect consent when recording, streaming or sharing someone else’s clips or messages.\n6. Contact moderators privately for help. Use CSUCI’s official channels for university or student conduct matters.\n7. Follow Discord’s Community Guidelines and applicable CSUCI policies.",
+            "description": "1. Treat others with respect. Harassment of players or members in the lounge, at club meetings, or on Discord is prohibited. Threats, slurs, and discriminatory behavior are also prohibited.\n2. Keep school and personal information private. Never share student IDs, login credentials or anyone else’s information.\n3. Keep content appropriate for a campus community. Do not post NSFW content, gore, or graphic violence.\n4. No spam, scam links, or cheating services. Giveaways and promotions require prior approval from club officers. Contact an officer to promote a campus club event or plan a collaboration.\n5. Respect consent when recording, streaming or sharing someone else’s clips or messages.\n6. Contact moderators privately for help. Use CSUCI’s official channels for university or student conduct matters.\n7. Follow Discord’s Community Guidelines and applicable CSUCI policies.\n8. Rule violations may result in a warning, kick, or immediate server ban, depending on severity.",
             "image": {
               "url": "attachment://rules.png"
             },
             "footer": {
-              "text": "CSUCI resource · rules · f013806c57769643a3"
+              "text": "CSUCI resource · rules · c6ba662e1ae500b417"
             }
+          },
+          {
+            "title": "CSUCI Esports Lab Rules",
+            "color": 1343599,
+            "fields": [
+              {
+                "name": "Objective Statement",
+                "value": "The CSUCI Esports Lab operates in accordance with California State University, Channel Islands conduct policies. All participants must follow the [CSUCI Student Code of Conduct](https://www.csuci.edu/student-life/studentsupport/student-conduct/student-code-of-conduct.html).\n• Follow directions and instructions from **Esports Lab staff** with respect.\n• All users must **read, understand, and sign** an agreement form each academic year.\n• Violations may result in removal or disciplinary action.\n• **Epilepsy and photosensitivity warning:** The lab contains colored LED lighting effects that may be triggering for individuals with photosensitivity.",
+                "inline": false
+              },
+              {
+                "name": "General Conduct",
+                "value": "• Gaming content may include **ESRB-rated M (Mature 17+)** titles.\n• Participants under **18** must have a **parent, guardian, or chaperone** co-sign the agreement.\n• The Lab uses a **three-strike system**. The third strike results in permanent removal. Staff may bypass this system for severe infractions.\n• Language must remain **PG-13**.\n• Hate speech or aggressive language, even without profanity, is prohibited.",
+                "inline": false
+              },
+              {
+                "name": "Equipment & Technology",
+                "value": "• You may bring your own peripherals. The Lab is not responsible for technical issues.\n• Personal computers and devices require prior Lab Staff approval before connecting to the network.\n• Do not change computer settings or install or remove software outside the game launcher. Send requests to Lab Staff.\n• Users are responsible for configuring their gaming account privacy settings.\n• Report security concerns such as phishing attempts or suspicious pop-ups to Lab Staff.\n• **VPNs are strictly prohibited.**",
+                "inline": false
+              },
+              {
+                "name": "Lab Environment",
+                "value": "• No food or open drinks at or near the computers. Eating and drinking are permitted at the side tables.\n• Keep drinks in sealed containers on the floor near the desk. Open cups and fountain drinks are prohibited.\n• Do not misuse, unplug, or tamper with lab equipment, including computers, consoles, lighting, and networking.\n• Improper use or damage is prohibited. Users are liable for replacement costs. Failure to pay may affect student status.\n• Only Lab Staff may move or fix gaming stations.\n• Do not climb or sit on desks or structural supports.\n• Smoking and vaping are prohibited under CSUCI policies.",
+                "inline": false
+              },
+              {
+                "name": "Access & Usage",
+                "value": "• Events, team practices, and station reservations may require you to relocate. Lab Staff will provide one hour of notice if you need to change stations.\n• Walk-in gaming stations are first come, first served.\n• Only active, currently enrolled CSUCI students with a CSUCI login may use the Lab.\n• Unauthorized guests are prohibited. Do not let in friends, family, or others. Violations may result in loss of access.",
+                "inline": false
+              },
+              {
+                "name": "Code of Conduct",
+                "value": "• Cheating or any actions that lead to a game account ban will result in a Lab ban.\n• Gambling of any kind is prohibited and will result in a Lab ban.\n• Photos and video without sound may be taken for marketing purposes. By using the Lab, you agree to the **CSUCI Visual Image Release Form**.\n• Log out of all applications before leaving the Lab.\n• Keep the Lab door closed unless Lab Staff are present.\n• Two-factor authentication is strongly recommended for all gaming accounts.",
+                "inline": false
+              },
+              {
+                "name": "Club Policies & Guidelines",
+                "value": "See [CSUCI Student Organization Forms and Policies](https://www.csuci.edu/student-life/asi/clubs-organizations/club-organization-forms.html) for more information.",
+                "inline": false
+              }
+            ]
           }
         ],
         "allowed_mentions": {
@@ -7315,11 +7484,23 @@
                 "style": 5,
                 "label": "Discord Guidelines",
                 "url": "https://discord.com/guidelines"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "CSUCI Student Code of Conduct",
+                "url": "https://www.csuci.edu/student-life/studentsupport/student-conduct/student-code-of-conduct.html"
+              },
+              {
+                "type": 2,
+                "style": 5,
+                "label": "CSUCI Club Policies",
+                "url": "https://www.csuci.edu/student-life/asi/clubs-organizations/club-organization-forms.html"
               }
             ]
           }
         ],
-        "nonce": "f013806c57769643a3",
+        "nonce": "c6ba662e1ae500b417",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8767,5 +8948,5 @@
       }
     }
   ],
-  "approval": "bf4b904196a81ba4becc74da9ba3713e2abd7f30dee5eb3b04f64e4a151ba04a"
+  "approval": "8d8d0b3bb310bc284b3d46865b9e80b0ea8a3661fa76090dd84b7e86e416f8eb"
 }

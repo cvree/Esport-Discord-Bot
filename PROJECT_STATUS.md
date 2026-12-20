@@ -1,10 +1,12 @@
 # CSUCI Esports 2027 status
 
+The rules and moderation build includes the campus Lab policies, updated Discord conduct rules, Moderator bans within Discord’s role hierarchy, a giveaway scam filter, and staff-only access for Archive/Extra. Review the scoped `--moderation-only` dry run before live deployment.
+
 **Start Here → #pick-your-roles** is live below **#welcome**. DOLPHIN seeded 20 reactions for games, events, and alerts. The old group-finding channel and notification role were removed, and Onboarding, the welcome post, and the FAQ now point members to the picker.
 
 The gallery has 81 distinct cards with CSUCI’s dolphin, supplied game logos, and the supplied Overwatch, Deadlock, Marvel Rivals, Smash, and Variety Games artwork. The `#welcome` post uses game emojis and explains where to pick game roles. The public link hub build includes the same game images and onboarding guide. Publishing to `ciesports.com` requires access to the existing ChatGPT Sites project.
 
-The 23 approved welcome and voice changes are live. Discord sends join notices to the new `#welcome` and allows sticker replies. `#general` is in Community. Overwatch, VALORANT, and Marvel Rivals each have two private voice rooms. DOLPHIN synced its command list and removed `/lfg`, `/duo`, and `/kudos`. The Music room and request instructions are live. Jockie Music still needs the server owner’s Discord authorization.
+The 23 approved welcome and voice changes are live. Discord sends join notices to the new `#welcome` and allows sticker replies. `#general` is in Community. Overwatch, VALORANT, and Marvel Rivals each have two private voice rooms. DOLPHIN synced its command list and removed `/lfg`, `/duo`, and `/kudos`. The Music room and request instructions are live. Jockie Music is installed and playback testing is pending.
 
 The team banners, staff channels, 20 role colors, and Channels & Roles icons are live. Discord left the President role’s gold color in place because that role is above Builder.
 
@@ -19,7 +21,7 @@ The 31 approved changes are live on staging. Instagram is the first social link,
 | Item | Status |
 | --- | --- |
 | Builder | The simulated build, rerun and interrupted-build recovery passed. Discord confirmed all 31 writes in the approved update and reported zero remaining changes. |
-| Local tests | 49 passed. See [the test report](preview/test-results.json). |
+| Local tests | 52 passed. See [the test report](preview/test-results.json). |
 | Artwork | 81 unique channel introductions, 24 club cards, 15 game and team graphics, 37 emoji files, five stickers and a recruitment poster. See [channel introductions](preview/index.html#channel-intros). |
 | Website | Local link hub built. ciesports.com returned HTTP 200. |
 | Discord staging | Verified 54 project roles, 70 channels in 17 categories, six onboarding questions, and four AutoMod rules. The private Tabletop channel and Esports Staff role are live. Discord confirmed that the original icon was preserved. |

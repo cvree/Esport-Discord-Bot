@@ -1,5 +1,10 @@
 # Changelog
 
+## Rules and moderation
+
+- Add the CSUCI Esports Lab policies and updated Discord conduct rules to the rules post.
+- Give Moderators native ban permission, add an AutoMod filter for common giveaway scams, and make Archive/Extra staff-only.
+
 ## Start Here role picker
 
 - Add games and alert reactions in `#pick-your-roles`, with Channels & Roles available as a fallback.

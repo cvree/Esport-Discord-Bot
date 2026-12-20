@@ -13,10 +13,10 @@ import sys
 from urllib.parse import quote
 
 from src.credentials import load_token
-from src.model import (ALLOWED_MENTIONS, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
+from src.model import (ALLOWED_MENTIONS, ARCHIVE_STAFF, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
                        ROOT, SNOWFLAKE, TICKET_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
-from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, embed, resources
+from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, resource_embeds, resources
 from src.role_picker import PICKER_KEY, PICKER_ROLE, panel_options
 from src.rest import APIError, Rest
 
@@ -29,6 +29,7 @@ PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
 COMMUNITY_LIVE = ROOT / ".local" / "community-plan.json"
 ROLE_PICKER_LIVE = ROOT / ".local" / "role-picker-plan.json"
+MODERATION_LIVE = ROOT / ".local" / "moderation-plan.json"
 JOCKIE_MUSIC = "411916947773587456"
 WELCOME_SWAP = "welcome-channel-swap"
 SUPPRESS_JOIN_NOTICES = (1 << 0) | (1 << 3)
@@ -50,6 +51,16 @@ LEGACY_RESOURCE_EXCLUSIONS = {
     "staff-meetings", "media-planning", "media-drafts", "club-photos",
 }
 INVITE_PATTERN = r"(?i)(?:discord\.gg/|discord(?:app)?\.com/invite/)[a-z0-9-]+"
+GIVEAWAY_RULE = "CSUCI · Giveaway and reward scams"
+REWARDS = r"(?:nitro|robux|v[\s-]*bucks|steam\s+(?:wallet|gift\s*cards?)|gift\s*cards?)"
+PROMO_LINK = r"(?:https?://|www\.)\S+"
+GIVEAWAY_PATTERNS = (
+    rf"(?is)\b(?:free|claim(?:\s+your)?)\s+(?:discord\s+)?{REWARDS}\b.{{0,120}}{PROMO_LINK}",
+    rf"(?is)\bfree\s+(?:discord\s+)?{REWARDS}\b.{{0,80}}\b(?:dm\s+me|claim\s+now)\b",
+    rf"(?is)\b(?:claim|redeem|verify|enter)\b.{{0,70}}\bgiveaways?\b.{{0,100}}{PROMO_LINK}",
+    rf"(?is)\bgiveaways?\b.{{0,70}}\b(?:claim|redeem|verify|enter)\b.{{0,100}}{PROMO_LINK}",
+    rf"(?is)\b(?:you(?:'ve|\s+have)?\s+won|you(?:'re|\s+are)\s+(?:a|the)\s+winner)\b.{{0,100}}{PROMO_LINK}",
+)
 
 
 def load_team_invites(path=TEAM_INVITES):
@@ -293,6 +304,32 @@ def inspect_role_picker(rest, cfg):
         snapshot["retiring_channel"] = {"id": retiring["id"], "posts": len(posts),
                                        "member_posts": sum(not p["author"].get("bot") for p in posts)}
     return snapshot
+
+
+def inspect_moderation(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    roles = rest.request("GET", BASE + "/roles")
+    installed = jockie_installed(rest)
+    jockie_roles = rest.request("GET", BASE + f"/members/{JOCKIE_MUSIC}")["roles"] if installed else []
+    return {"guild": guild, "channels": channels, "roles": roles, "jockie_roles": jockie_roles,
+            "rules": rest.request("GET", BASE + "/auto-moderation/rules"),
+            "messages": inspect_messages(rest, cfg, channels, ("rules",))}
+
+
+def archive_overwrites(current, staff, *, grant_staff=False):
+    by_id = {row["id"]: dict(row) for row in current}
+    everyone = by_id.setdefault(GUILD, {"id": GUILD, "type": 0, "allow": "0", "deny": "0"})
+    everyone.update(allow=str(int(everyone["allow"]) & ~P["view"]), deny=str(int(everyone["deny"]) | P["view"]))
+    for rid, row in by_id.items():
+        if rid != GUILD and (row["type"] != 0 or rid not in staff):
+            row["allow"] = str(int(row["allow"]) & ~P["view"])
+    if grant_staff:
+        for rid in sorted(staff):
+            row = by_id.setdefault(rid, {"id": rid, "type": 0, "allow": "0", "deny": "0"})
+            row.update(allow=str(int(row["allow"]) | bits("view", "history")),
+                       deny=str(int(row["deny"]) & ~bits("view", "history")))
+    return [row for row in by_id.values() if int(row["allow"]) or int(row["deny"])]
 
 
 def picker_scope_is_safe(roles, service_id, eligible_ids):
@@ -671,12 +708,14 @@ class Planner:
             label = "Refresh icons and clear deleted channel references" if deleted else "Refresh game and information icons in Channels & Roles"
             self.add(label, "PUT", BASE + "/onboarding", desired)
 
-    def automod(self):
-        for name, trigger, metadata in [("CSUCI · Discord invite ads", 1, {"regex_patterns": [INVITE_PATTERN]}),
+    def automod(self, *, giveaways_only=False):
+        giveaway = (GIVEAWAY_RULE, 1, {"regex_patterns": list(GIVEAWAY_PATTERNS)})
+        settings = [giveaway] if giveaways_only else [("CSUCI · Discord invite ads", 1, {"regex_patterns": [INVITE_PATTERN]}),
                                         ("CSUCI · Spam content", 3, {}),
                                         ("CSUCI · Harassment presets", 4, {"presets": [2, 3]}),
                                         ("CSUCI · Mention spam", 5, {"mention_total_limit": 5,
-                                                                     "mention_raid_protection_enabled": True})]:
+                                                                     "mention_raid_protection_enabled": True}), giveaway]
+        for name, trigger, metadata in settings:
             current = self.s["rules"]
             match = choose(current, name)
             if match is None and trigger != 1:
@@ -688,12 +727,15 @@ class Planner:
             if match and match["trigger_type"] != trigger:
                 raise ValueError(f"AutoMod rule {name} has an incompatible trigger.")
             block = {"type": 1}
-            if trigger == 1:
+            if name == GIVEAWAY_RULE:
+                block["metadata"] = {"custom_message": "Ask a club officer before posting a giveaway or promotion."}
+            elif trigger == 1:
                 block["metadata"] = {"custom_message": "Ask an officer before sharing a Discord invite. Team links are in #esports-servers."}
+            exempt = [self.channels["event-announcements"]] if name == GIVEAWAY_RULE else []
             desired = {"name": name, "enabled": True, "event_type": 1, "trigger_metadata": metadata,
                        "actions": [block, {"type": 2, "metadata":
                                                  {"channel_id": self.channels["moderation-alerts"]}}],
-                       "exempt_roles": [], "exempt_channels": []}
+                       "exempt_roles": [], "exempt_channels": exempt}
             if match:
                 changes = patch_fields(match, desired)
                 changes.pop("trigger_metadata", None)
@@ -766,11 +808,12 @@ class Planner:
         for key in templates if keys is None else keys:
             spec = templates[key]
             title, _, graphic, links = spec
-            item = embed(self.cfg, key, spec)
+            cards = resource_embeds(self.cfg, key, spec)
+            item = cards[0]
             file = ROOT / "graphics" / "export" / f"{graphic}.png" if graphic else None
             if file:
                 item["image"] = {"url": f"attachment://{file.name}"}
-            body = {"embeds": [item], "allowed_mentions": ALLOWED_MENTIONS,
+            body = {"embeds": cards, "allowed_mentions": ALLOWED_MENTIONS,
                     "components": [{"type": 1, "components":
                                     [{"type": 2, "style": 5, "label": name, "url": url}
                                      for name, url in links]}] if links else []}
@@ -989,6 +1032,59 @@ class Planner:
                 "activation": "Restart DOLPHIN to publish and seed the game and alert reaction panels."}
         return dict(info, approval=digest(info))
 
+    def build_moderation_update(self):
+        rows, live_roles = self.s["channels"], self.s["roles"]
+        specs = channel_map(self.cfg)
+        for key in ("rules", "moderation-alerts", "event-announcements", "music-requests", "music-voice"):
+            channel = find_channel(rows, specs[key])
+            if channel is not None:
+                self.channels[key] = channel["id"]
+        role_specs = {role["key"]: role for role in self.cfg["roles"]}
+        staff = {choose(live_roles, role_specs[key]["name"], lambda row: not row.get("managed"))["id"]
+                 for key in ARCHIVE_STAFF}
+        moderator = choose(live_roles, role_specs["moderator"]["name"], lambda row: not row.get("managed"))
+        permissions = int(moderator["permissions"])
+        if not permissions & P["ban"]:
+            self.add("Give Moderators the native Ban Members permission", "PATCH", BASE + f"/roles/{moderator['id']}",
+                     {"permissions": str(permissions | P["ban"])})
+        self.automod(giveaways_only=True)
+        self.messages(["rules"])
+
+        archive_names = {"archive", "extra", "archive/extra", "archive / extra"}
+        archives = {row["id"] for row in rows if row["type"] == 4 and row["name"].strip().casefold() in archive_names}
+        if not archives:
+            raise ValueError("Find the Archive/Extra category before updating staff access.")
+        archive_children = {spec["name"] for spec in specs.values() if spec["policy"] == "archive"}
+        for row in sorted(rows, key=lambda c: (c["type"] != 4, c["position"], c["id"])):
+            if row["id"] not in archives and row.get("parent_id") not in archives:
+                continue
+            existing = row["permission_overwrites"]
+            hidden = any(ow["id"] == GUILD and int(ow["deny"]) & P["view"] for ow in existing)
+            grant_staff = row["id"] in archives or row["name"] in archive_children or not hidden
+            desired = archive_overwrites(existing, staff, grant_staff=grant_staff)
+            if {ow["id"]: ow for ow in desired} != {ow["id"]: ow for ow in existing}:
+                self.add(f"Restrict {row['name']} to staff and moderators", "PATCH", f"/channels/{row['id']}",
+                         {"permission_overwrites": desired})
+
+        for role in live_roles:
+            if role["id"] not in self.s["jockie_roles"] or (role.get("tags") or {}).get("bot_id") != JOCKIE_MUSIC:
+                continue
+            permissions = int(role["permissions"])
+            if permissions & P["admin"]:
+                for key in ("music-voice", "music-requests"):
+                    cid = self.channels[key]
+                    row = next(channel for channel in rows if channel["id"] == cid)
+                    access = jockie_member_overwrite(key, row["type"])
+                    if access not in row["permission_overwrites"]:
+                        self.add(f"Keep Jockie Music working in {row['name']}", "PUT",
+                                 f"/channels/{cid}/permissions/{JOCKIE_MUSIC}",
+                                 {field: value for field, value in access.items() if field != "id"})
+                self.add("Remove Jockie Music’s Administrator access to private channels", "PATCH", BASE + f"/roles/{role['id']}",
+                         {"permissions": str(permissions & ~P["admin"])})
+        info = {"mode": "connected-moderation-update", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions}
+        return dict(info, approval=digest(info))
+
     def build(self, *, live, icon=False):
         self.roles_plan()
         self.plan_emojis()
@@ -1097,7 +1193,7 @@ def execute(plan, planner, rest, *, deferred_colors=None):
             template.pop("nonce", None)
             template.pop("enforce_nonce", None)
             template.pop("attachments", None)
-            template["embeds"] = [dict(template["embeds"][0])]
+            template["embeds"] = [dict(embed) for embed in template["embeds"]]
             template["embeds"][0].pop("footer", None)
             if "description" in template["embeds"][0]:
                 description = template["embeds"][0]["description"]
@@ -1166,12 +1262,14 @@ def main():
                        help="Update the welcome swap, paired team voice rooms, and music setup.")
     scope.add_argument("--role-picker-only", action="store_true",
                        help="Deploy the Start Here role picker and retire the Looking for Group channel.")
+    scope.add_argument("--moderation-only", action="store_true",
+                       help="Refresh rules, giveaway filters, Moderator bans, and Archive/Extra privacy.")
     parser.add_argument("--set-icon-if-empty", action="store_true",
                         help="Include the supplied icon only when the staging icon slot is empty.")
     args = parser.parse_args()
     cfg = load_config()
     scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
-                  args.community_only, args.role_picker_only))
+                  args.community_only, args.role_picker_only, args.moderation_only))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1205,8 +1303,12 @@ def main():
         live_file, read_snapshot = COMMUNITY_LIVE, inspect_community
     elif args.role_picker_only:
         live_file, read_snapshot = ROLE_PICKER_LIVE, inspect_role_picker
+    elif args.moderation_only:
+        live_file, read_snapshot = MODERATION_LIVE, inspect_moderation
 
     def make_plan(planner):
+        if args.moderation_only:
+            return planner.build_moderation_update()
         if args.role_picker_only:
             return planner.build_role_picker()
         if args.community_only:

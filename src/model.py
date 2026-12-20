@@ -21,7 +21,7 @@ def emoji_assets():
     return {path.stem: path for path in files}
 
 P = {name: 1 << bit for name, bit in {
-    "invite": 0, "admin": 3, "channels": 4, "guild": 5, "react": 6, "audit": 7,
+    "invite": 0, "ban": 2, "admin": 3, "channels": 4, "guild": 5, "react": 6, "audit": 7,
     "view": 10, "send": 11, "manage_messages": 13, "embed": 14, "attach": 15,
     "history": 16, "mass_mention": 17, "external_emoji": 18, "connect": 20, "speak": 21,
     "move": 24, "roles": 28, "webhooks": 29, "commands": 31, "events": 33,
@@ -37,7 +37,7 @@ def bits(*names):
 EVERYONE = bits("view", "send", "react", "embed", "attach", "history", "connect",
                 "speak", "commands", "threads_send")
 ROLE_BITS = {
-    "moderator": bits("manage_messages", "threads_manage", "timeout", "audit"),
+    "moderator": bits("ban", "manage_messages", "threads_manage", "timeout", "audit"),
     "event-coordinator": bits("create_events", "events"),
     "role-picker-service": bits("roles"),
 }
@@ -46,6 +46,7 @@ EXEC = {"president", "vice-president", "treasurer", "secretary", "club-advisor"}
 PUBLISHERS = EXEC | {"officer", "moderator", "event-coordinator",
                     "esports-lounge-director", "social-media-marketing-lead"}
 TICKET_STAFF = EXEC | {"officer", "moderator", "esports-staff"}
+ARCHIVE_STAFF = TICKET_STAFF | {"esports-lounge-director"}
 TICKET_BOT = bits("view", "send", "history", "threads_private", "threads_send", "threads_manage")
 PICKER_BOT = bits("view", "send", "history", "embed", "react")
 ESPORTS_STAFF = TICKET_STAFF | {"esports-lounge-director", "team-captain"}
@@ -57,7 +58,8 @@ PRIVATE = {
                       "graphic-designer", "broadcast-team"},
     "competitive": EXEC | {"officer", "team-captain"},
     "moderation": EXEC | {"moderator"},
-    "archive": EXEC | {"officer", "moderator"},
+    "archive": ARCHIVE_STAFF,
+    "archive-extra": ARCHIVE_STAFF,
     "collaboration": EXEC | {"officer", "event-coordinator"},
     "tabletop-collaboration": EXEC | {"officer", "event-coordinator", "tabletop-games-club"},
     "esports-staff": ESPORTS_STAFF,
@@ -187,6 +189,9 @@ def overwrites(policy, ids, channel_type):
     if policy == "archive":
         return [role("everyone", deny=bits("view") | POST),
                 *(role(key, allow=bits("view", "history")) for key in sorted(PRIVATE[policy]))]
+    if policy == "archive-extra":
+        return [role("everyone", allow=bits("polls"), deny=bits("view")),
+                *(role(key, allow=bits("view", "history")) for key in sorted(ARCHIVE_STAFF))]
     if policy == "staff-announcements":
         return [role("everyone", deny=bits("view") | POST),
                 *(role(key, allow=bits("view", "history") | (P["send"] if key in TICKET_STAFF else 0))
