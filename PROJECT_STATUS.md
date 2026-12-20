@@ -1,5 +1,7 @@
 # CSUCI Esports 2027 status
 
+Discord verified all 15 approved channel-copy changes on staging. Public game intros are shorter, Resources and Meet the Crew link to both team Discords, and **#art** is directly above **#self-promo**. `TEST_PROJECT.bat` passed 56 tests and [the local preview](preview/index.html#channel-intros) is refreshed.
+
 Discord verified all 15 approved visual-polish writes on staging. The 13 edited posts resolve to Discord CDN image embeds, including four GIFs. **Staff Vc** is under **Officers and Staff** and denies view and connect to @everyone. DOLPHIN is online and `/rsvp` is registered in staging. The original guild icon was preserved. A member-client check and an end-to-end RSVP DM are still pending. `TEST_PROJECT.bat` passed all 55 tests. See [the local preview](preview/index.html#channel-intros).
 
 The rules and moderation build includes the campus Lab policies, updated Discord conduct rules, Moderator bans within Discord’s role hierarchy, a giveaway scam filter, and staff-only access for Archive/Extra. Review the scoped `--moderation-only` dry run before live deployment.

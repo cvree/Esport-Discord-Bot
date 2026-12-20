@@ -40,6 +40,10 @@ Users can still use plain-text LFG, forums, native Events, polls, Discord report
 
 Run `src\python.bat -m src.builder preview --visual-polish` for the staged card, Staff Vc and RSVP permissions plan. Compare the local cards in [the preview](preview/index.html#channel-intros). After the owner approves the matching digest, run `src\python.bat -m src.builder apply --visual-polish --approval APPROVAL_CODE` and verify with `src\python.bat -m src.builder verify --visual-polish`. Restart the existing DOLPHIN runtime with `RUN_DOLPHIN.bat --sync` after approval to register `/rsvp` in staging. [RSVP posting and delivery](documentation/integrations.md#rsvp-reminders-and-animated-cards)
 
+## Review channel copy and team links
+
+Run `src\python.bat -m src.builder preview --channel-copy` to review concise descriptions, links to the two team Discords, and **#art** above **#self-promo**. Keep the existing approved invite URLs in `.local/team-invites.json`. The live dry run shows labels and fingerprints. After the owner approves the digest, use `src\python.bat -m src.builder apply --channel-copy --approval APPROVAL_CODE` and `src\python.bat -m src.builder verify --channel-copy`. The offline build uses the internal team-server directory link. [Discord link buttons](https://docs.discord.com/developers/components/reference#button) · [Channel positions](https://docs.discord.com/developers/resources/guild#modify-guild-channel-positions)
+
 ## Files to operate
 
 - [Server configuration](config/server.json) controls server, channels, roles, onboarding, rules, officer names and official links.

@@ -2282,18 +2282,18 @@
           }
         ],
         "parent_id": "@category:community",
-        "topic": "Share a clip you have permission to post.",
+        "topic": "Share a clip.",
         "nsfw": false,
         "type": 0
       },
       "capture": "@channel:gaming-clips"
     },
     {
-      "label": "Create text media-and-memes",
+      "label": "Create text off-topic",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "media-and-memes",
+        "name": "off-topic",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -2303,7 +2303,7 @@
           }
         ],
         "parent_id": "@category:community",
-        "topic": "Share gaming memes and community media.",
+        "topic": "Share memes & more.",
         "nsfw": false,
         "type": 0
       },
@@ -2329,6 +2329,27 @@
         "type": 0
       },
       "capture": "@channel:game-night-chat"
+    },
+    {
+      "label": "Create text art",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "art",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "562949953421312",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:community",
+        "topic": "Share your art and works in progress.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:art"
     },
     {
       "label": "Create text self-promo",
@@ -6860,8 +6881,12 @@
           "position": 5
         },
         {
-          "id": "@channel:self-promo",
+          "id": "@channel:art",
           "position": 6
+        },
+        {
+          "id": "@channel:self-promo",
+          "position": 7
         },
         {
           "id": "@channel:lounge-updates",
@@ -7612,12 +7637,12 @@
           {
             "title": "Resources",
             "color": 1478399,
-            "description": "Choose a link below for the club website, campus esports, events, or lounge hours.",
+            "description": "Club, campus, and team links.\n\nSee [[esports-servers]] for the team Discords.",
             "image": {
               "url": "attachment://resources.gif"
             },
             "footer": {
-              "text": "CSUCI resource · resources · e99ecea161cd9a579a"
+              "text": "CSUCI resource · resources · 583d37cc27e077e266"
             }
           }
         ],
@@ -7656,7 +7681,7 @@
             ]
           }
         ],
-        "nonce": "e99ecea161cd9a579a",
+        "nonce": "583d37cc27e077e266",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7679,7 +7704,7 @@
           {
             "title": "Meet Your Officers",
             "color": 1478399,
-            "description": "Fall 2026–Spring 2027. Open a private ticket in [[get-help]] or contact us through the campus esports page.",
+            "description": "Fall 2026–Spring 2027. Open a ticket in [[get-help]].\n\nSee [[esports-servers]] for the team Discords.",
             "fields": [
               {
                 "name": "Executive Board",
@@ -7702,7 +7727,7 @@
               "url": "attachment://meet-the-crew.png"
             },
             "footer": {
-              "text": "CSUCI resource · meet-the-crew · b3b880a20721aae499"
+              "text": "CSUCI resource · meet-the-crew · 9c088bb8d663046f2b"
             }
           }
         ],
@@ -7723,7 +7748,7 @@
             ]
           }
         ],
-        "nonce": "b3b880a20721aae499",
+        "nonce": "9c088bb8d663046f2b",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8455,6 +8480,117 @@
       "upload": "message"
     },
     {
+      "label": "Post resource: Gaming Clips",
+      "method": "POST",
+      "route": "/channels/@channel:gaming-clips/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Gaming Clips",
+            "color": 1478399,
+            "description": "Share a clip.",
+            "image": {
+              "url": "attachment://gaming-clips.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · gaming-clips · ad39ea9db2aedfecf5"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "ad39ea9db2aedfecf5",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "gaming-clips.png",
+            "description": "Gaming Clips"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\gaming-clips.png",
+      "sha256": "d49d0acfa43a548e33df412251f543e41282a423b61af7247736c55eb859be4f",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Off Topic",
+      "method": "POST",
+      "route": "/channels/@channel:media-and-memes/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Off Topic",
+            "color": 1478399,
+            "description": "Share memes & more.",
+            "image": {
+              "url": "attachment://media-and-memes.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · media-and-memes · 89c1437a30b4762aad"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "89c1437a30b4762aad",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "media-and-memes.png",
+            "description": "Off Topic"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\media-and-memes.png",
+      "sha256": "84ff04ffa9ea6c7a9a5a6c353c09b6a15c58383fd8e4485aee4cb5b5d5af8f23",
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: Art",
+      "method": "POST",
+      "route": "/channels/@channel:art/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "Art",
+            "color": 1478399,
+            "description": "Share your art and works in progress.",
+            "image": {
+              "url": "attachment://art.png"
+            },
+            "footer": {
+              "text": "CSUCI resource · art · 66c5a2015034b06228"
+            }
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "66c5a2015034b06228",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "art.png",
+            "description": "Art"
+          }
+        ]
+      },
+      "file": "graphics\\export\\channel-intros\\art.png",
+      "sha256": "28fdab49ebf0a215f1d3470daad373c57b6fee2d4b5dfabe25a86ed6e8209f2b",
+      "upload": "message"
+    },
+    {
       "label": "Set the native Onboarding questions and defaults",
       "method": "PUT",
       "route": "/guilds/1582189447003246694/onboarding",
@@ -9038,5 +9174,5 @@
       }
     }
   ],
-  "approval": "1d5809fbb06885132802e7c0f07aec4fff572970abd8909f99aedb791b0a6e29"
+  "approval": "8260756e320f39531f50a46f5153f7e7579a8b4cb04342dc193e84ec8dec7c0a"
 }

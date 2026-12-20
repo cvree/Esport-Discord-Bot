@@ -26,7 +26,7 @@ PALETTES = (
 BOXED_MARKS = {"rules", "socials", "faq", "announcements", "event-announcements"}
 TITLES = {
     "faq": "FAQ", "staff-vc": "Staff Vc", "welcome": "Welcome!", "lounge-updates": "Lounge Info",
-    "esports-servers": "Team Servers", "media-and-memes": "Media & Memes",
+    "esports-servers": "Team Servers", "media-and-memes": "Off Topic",
     "lounge-information": "Lounge Archive", "music-voice": "Music",
 }
 GAME_BADGES = {key: name for key, (name, _) in GAME_MARKS.items() if name}

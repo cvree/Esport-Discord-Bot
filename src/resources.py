@@ -1,6 +1,6 @@
 """Channel resources used by both the staging builder and DOLPHIN."""
 
-from src.model import officer_fields
+from src.model import channel_map, officer_fields
 
 ANIMATED_INTROS = frozenset({"welcome", "pick-your-roles", "join-the-club", "resources"})
 
@@ -19,13 +19,16 @@ SOCIAL_LINKS = {"instagram": "Instagram", "youtube": "YouTube", "twitch": "Twitc
 ROSTER_TEAMS = {"marvel-rivals": "Marvel Rivals · CSUCI Dolphins", "overwatch": "Overwatch",
                 "valorant-red": "VALORANT · CSUCI Red"}
 GAME_CHAT = {
-    "overwatch": ("Overwatch", "**Find a duo or a stack** · Post your role, mode, and when you’re queueing. Swap hero tips and share a play while you wait."),
-    "deadlock": ("Deadlock", "**Find a squad** · Share your build, lane, or queue time. Ask for feedback on your next match."),
-    "marvel-rivals": ("Marvel Rivals", "**Build a team-up** · Drop your main, preferred role, and when you can play."),
-    "valorant": ("VALORANT", "**Find a stack** · Post your rank or mode, your agent, and when you’re queueing. Share lineups and clips between games."),
-    "smash": ("Smash", "**Set up friendlies** · Tell us who you main and when you can play. Share a replay or a wild finish."),
-    "variety-games": ("Variety Games", "**Start a game night** · Name the game, your platform, and a time. Ask who’s in."),
+    "overwatch": ("Overwatch", "Talk Overwatch, find people to play with, or share a play."),
+    "deadlock": ("Deadlock", "Talk Deadlock, share builds, or find people to play with."),
+    "marvel-rivals": ("Marvel Rivals", "Talk Marvel Rivals, share tips, or find teammates."),
+    "valorant": ("VALORANT", "Talk VALORANT or find people to play with. Share your rank or role if it helps."),
+    "smash": ("Smash", "Talk Smash, share clips, or find people to play with."),
+    "variety-games": ("Variety Games", "Talk about other games and find people to play with."),
 }
+GAME_TEAM_SERVER = {"overwatch": "overrivals", "marvel-rivals": "overrivals", "valorant": "valorant"}
+TEAM_HELP = "Ask captains or staff in the team Discord for your game."
+COMMUNITY_POSTS = {"gaming-clips": "Gaming Clips", "media-and-memes": "Off Topic", "art": "Art"}
 GAME_MARKS = {
     "overwatch": ("game_overwatch", "🛡️"), "deadlock": ("game_deadlock", "⚙️"),
     "marvel-rivals": ("game_marvel_rivals", "💥"), "valorant": ("game_valorant", "🎯"),
@@ -45,15 +48,26 @@ def channel_intro(channel, current):
 
 def channel_intro_posts(cfg):
     current = resources(cfg)
+    invites = cfg.get("team_invites", {})
+    games = {}
+    for key, (title, body) in GAME_CHAT.items():
+        team = GAME_TEAM_SERVER.get(key)
+        buttons = [(TEAM_SERVERS[team], invites[team])] if team in invites else []
+        if team:
+            body += f"\n\n{TEAM_HELP}" if buttons else "\n\nSee [[esports-servers]] for the team Discord."
+        games[key] = title, body, f"channel-intros/{key}", buttons
     return ({channel["key"]: channel_intro(channel, current)
              for category in cfg["categories"] for channel in category["channels"]
              if channel["type"] in (0, 2, 5) and channel["policy"] not in ("ticket", "archive")}
-            | {key: (title, body, f"channel-intros/{key}", []) for key, (title, body) in GAME_CHAT.items()})
+            | games)
 
 
 def resources(cfg):
     links = cfg["links"]
     team_invites = cfg.get("team_invites", {})
+    team_links = [(label, team_invites[key]) for key, label in TEAM_SERVERS.items() if key in team_invites]
+    team_help = TEAM_HELP if team_links else "See [[esports-servers]] for the team Discords."
+    channels = channel_map(cfg)
     game_icons = cfg.get("welcome_game_emojis", {})
     games = " ".join(game_icons.get(emoji, fallback) for emoji, fallback in GAME_MARKS.values())
     posts = {
@@ -65,8 +79,11 @@ def resources(cfg):
                   [("Discord Guidelines", "https://discord.com/guidelines"),
                    ("CSUCI Student Code of Conduct", links["studentCodeOfConduct"]),
                    ("CSUCI Club Policies", links["clubPolicies"])]),
-        "resources": ("Resources", "Choose a link below for the club website, campus esports, events, or lounge hours.", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
-        "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a private ticket in [[get-help]] or contact us through the campus esports page.", [("Campus contact", links["contact"])]),
+        "resources": ("Resources", "Club, campus, and team links.\n\n" + team_help,
+                      [("Club website", links["club"]), ("Campus esports", links["engage"]),
+                       ("Events", links["events"]), ("Lounge", links["lounge"]), *team_links]),
+        "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a ticket in [[get-help]].\n\n{team_help}",
+                          [("Campus contact", links["contact"]), *team_links]),
         "socials": ("Club links", "", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
         "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n\n**Where do I register?** See [[join-the-club]].\n\n**How do I pick games or alerts?** React in [[pick-your-roles]].\n\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n\n**Where is the lounge?** See [[lounge-updates]].\n\n**What are the lounge hours?** See [[lounge-updates]].", []),
         "announcements": ("Club Updates", "Club news appears here. Adjust your update preferences in Channels & Roles.", []),
@@ -84,6 +101,7 @@ def resources(cfg):
         "staff-announcements": ("Staff announcements", "📌 Post staff deadlines, schedule changes, and decisions here. Keep meeting discussion and action items in [[staff-meetings]].", []),
         "music-requests": ("Music Requests", "🎵 Join [[music-voice]], then type `m!play Daft Punk One More Time` here to request a song with Jockie Music.\n📋 `m!queue` shows what’s next. `m!skip` skips the current track when you have permission.", [("Jockie commands", "https://www.jockiemusic.com/commands")]),
     }
+    posts.update({key: (title, channels[key]["topic"], []) for key, title in COMMUNITY_POSTS.items()})
     return {key: (title, body, f"channel-intros/{key}", buttons)
             for key, (title, body, buttons) in posts.items()}
 

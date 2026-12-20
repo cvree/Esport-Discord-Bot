@@ -473,6 +473,38 @@ class BuilderIntegrationTests(unittest.TestCase):
             execute(refreshed, planner, server)
         self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
 
+    def test_channel_copy_redacts_destinations_and_places_art(self):
+        self.cfg["team_invites"] = {"overrivals": "https://example.invalid/overrivals",
+                                    "valorant": "https://example.invalid/valorant"}
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        rows = self.state["channels"]
+        category = next(row for row in rows if row["name"] == "Community")
+        games = next(row for row in rows if row["name"] == "Games")
+        for index, key in enumerate(("overwatch", "deadlock", "marvel-rivals", "valorant", "smash",
+                                     "variety-games")):
+            rows.append({"id": str(900000000000000000 + index), "name": key, "type": 0,
+                         "parent_id": games["id"]})
+        rows.remove(next(row for row in rows if row["name"] == "art"))
+        self.state["messages"].pop("art")
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_channel_copy()
+        self.assertNotIn("example.invalid", json.dumps(plan))
+        self.assertIn("@team-invite:valorant:", json.dumps(plan))
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        sorted_community = [row["name"] for row in sorted(rows, key=lambda row: row.get("position", 0))
+                            if row.get("parent_id") == category["id"]]
+        self.assertEqual(sorted_community[sorted_community.index("self-promo") - 1], "art")
+        for key, names in (("overwatch", ("overrivals",)), ("marvel-rivals", ("overrivals",)),
+                           ("valorant", ("valorant",)), ("deadlock", ())):
+            buttons = self.state["messages"][key][0]["components"]
+            self.assertEqual([button["url"] for row in buttons for button in row["components"]],
+                             [self.cfg["team_invites"][name] for name in names])
+        self.assertEqual([len(row["components"]) for row in self.state["messages"]["resources"][0]["components"]],
+                         [4, 2])
+        self.assertFalse(Planner(self.cfg, self.state).build_channel_copy()["actions"])
+
     def test_visual_polish_keeps_existing_picker_and_event_role_permissions(self):
         self.cfg["dolphin_id"] = "119912345678901234"
         server = FakeDiscord(self.state)

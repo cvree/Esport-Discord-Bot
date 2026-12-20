@@ -457,14 +457,15 @@
           "name": "gaming-clips",
           "type": 0,
           "policy": "talk",
-          "topic": "Share a clip you have permission to post."
+          "topic": "Share a clip."
         },
         {
           "key": "media-and-memes",
-          "name": "media-and-memes",
+          "name": "off-topic",
+          "previous_name": "media-and-memes",
           "type": 0,
           "policy": "talk",
-          "topic": "Share gaming memes and community media."
+          "topic": "Share memes & more."
         },
         {
           "key": "game-night-chat",
@@ -479,6 +480,13 @@
           "type": 15,
           "policy": "talk",
           "topic": "Start one discussion per suggestion."
+        },
+        {
+          "key": "art",
+          "name": "art",
+          "type": 0,
+          "policy": "talk",
+          "topic": "Share your art and works in progress."
         },
         {
           "key": "self-promo",

@@ -16,7 +16,7 @@ from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, ARCHIVE_STAFF, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
                        ROOT, SNOWFLAKE, TICKET_BOT, PRIVATE, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
-from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, art_path, channel_intro_posts, resource_embeds, resources
+from src.resources import COMMUNITY_POSTS, GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, art_path, channel_intro_posts, resource_embeds, resources
 from src.role_picker import PICKER_KEY, PICKER_ROLE, panel_options
 from src.rest import APIError, Rest
 
@@ -26,6 +26,7 @@ LIVE = ROOT / ".local" / "live-plan.json"
 EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
+COPY_LIVE = ROOT / ".local" / "channel-copy-plan.json"
 POLISH_LIVE = ROOT / ".local" / "visual-polish-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
 COMMUNITY_LIVE = ROOT / ".local" / "community-plan.json"
@@ -48,6 +49,7 @@ MANUAL = ["Rules Screening", "Server Guide: point the lounge task to #lounge-inf
           "Social feed authorization", "Mobile and non-admin acceptance"]
 POLISH_POSTS = ("welcome", PICKER_KEY, "join-the-club", "rules", "resources", "meet-the-crew",
                 "faq", *GAME_CHAT)
+COPY_POSTS = ("resources", "meet-the-crew", *COMMUNITY_POSTS, *GAME_CHAT)
 RSVP_ACCESS = bits("view", "send", "embed", "history", "react")
 TYPE = {0: "text", 2: "voice", 4: "category", 5: "announcement", 15: "forum"}
 LEGACY_RESOURCE_EXCLUSIONS = {
@@ -76,6 +78,11 @@ def load_team_invites(path=TEAM_INVITES):
                    for url in invites.values())):
         raise ValueError("Use the two approved discord.gg links in .local/team-invites.json.")
     return invites
+
+
+def invite_references(invites):
+    return {url: f"@team-invite:{key}:{hashlib.sha256(url.encode()).hexdigest()}"
+            for key, url in invites.items()}
 
 
 def load_team_rosters(path=TEAM_ROSTERS):
@@ -231,6 +238,15 @@ def intro_channels(cfg, rows):
         text_channels = [row for row in rows if row.get("parent_id") == games["id"] and row["type"] == 0]
         matched.update({row["name"]: row for row in text_channels if row["name"] in GAME_CHAT})
     return matched
+
+
+def inspect_channel_copy(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    matched = intro_channels(cfg, channels)
+    return {"guild": guild, "channels": channels,
+            "messages": {key: inspect_channel_messages(rest, matched[key], (key,))
+                         for key in COPY_POSTS if key in matched}}
 
 
 def inspect_visual_polish(rest, cfg):
@@ -841,10 +857,17 @@ class Planner:
             file = ROOT / "graphics" / "export" / art_path(graphic) if graphic else None
             if file:
                 item["image"] = {"url": f"attachment://{file.name}"}
-            body = {"embeds": cards, "allowed_mentions": ALLOWED_MENTIONS,
-                    "components": [{"type": 1, "components":
-                                    [{"type": 2, "style": 5, "label": name, "url": url}
-                                     for name, url in links]}] if links else []}
+            invite_refs = invite_references(self.cfg.get("team_invites", {}))
+            ordinary = [(name, url) for name, url in links if url not in invite_refs]
+            team_links = [(name, invite_refs[url]) for name, url in links if url in invite_refs]
+            rows = []
+            for group in (ordinary, team_links):
+                for offset in range(0, len(group), 5):
+                    rows.append({"type": 1, "components": [
+                        {"type": 2, "style": 5, "label": name, "url": url}
+                        for name, url in group[offset:offset + 5]
+                    ]})
+            body = {"embeds": cards, "allowed_mentions": ALLOWED_MENTIONS, "components": rows}
             file_hash = hashlib.sha256(file.read_bytes()).hexdigest() if file else None
             signature = resource_signature(body, file_hash, self.channels)
             # The original release signed every channel ID. Keep its unchanged posts intact.
@@ -858,7 +881,11 @@ class Planner:
             if messages:
                 old = messages[0]
                 legacy_footer = {"text": f"CSUCI resource · {key} · {legacy_signature}"}
-                if not any(e.get("footer") in (item["footer"], legacy_footer) for e in old["embeds"]):
+                published_links = [(button.get("label"), button.get("url"))
+                                   for row in old.get("components", []) for button in row["components"]]
+                current_footer = any(e.get("footer") in (item["footer"], legacy_footer) for e in old["embeds"])
+                if not current_footer or (team_links and published_links != ordinary + [
+                        (name, url) for name, url in links if url in invite_refs]):
                     body["attachments"] = [{"id": 0, "filename": file.name, "description": title}] if file else []
                     self.add(f"Update resource: {title}", "PATCH", route + f"/{old['id']}", body,
                              file=str(file.relative_to(ROOT)) if file else None, upload="message")
@@ -868,6 +895,50 @@ class Planner:
                     body["attachments"] = [{"id": 0, "filename": file.name, "description": title}]
                 self.add(f"Post resource: {title}", "POST", route, body,
                          file=str(file.relative_to(ROOT)) if file else None, upload="message")
+
+    def build_channel_copy(self):
+        rows = self.s["channels"]
+        matched = intro_channels(self.cfg, rows)
+        self.channels.update({key: row["id"] for key, row in matched.items()})
+        start = choose(rows, "Start Here", lambda row: row["type"] == 4)
+        community = choose(rows, "Community", lambda row: row["type"] == 4)
+        if not start or not community:
+            raise ValueError("Find Start Here and Community before updating their channels.")
+        groups = ((start, ("resources", "meet-the-crew")),
+                  (community, ("gaming-clips", "media-and-memes", "self-promo")))
+        for category, keys in groups:
+            if any(matched.get(key, {}).get("parent_id") != category["id"] for key in keys):
+                raise ValueError(f"Review the existing channels in {category['name']}.")
+        if set(GAME_CHAT) - matched.keys():
+            raise ValueError("Please review the existing public game channels.")
+        art = choose(rows, "art")
+        if art and (art["type"] != 0 or art.get("parent_id") != community["id"]):
+            raise ValueError("Review the existing art channel before adding one in Community.")
+
+        specs = channel_map(self.cfg)
+        self.channel(specs["art"], community["id"])
+        art_id = self.channels["art"]
+        promo_id = self.channels["self-promo"]
+        siblings = sorted((row for row in rows if row.get("parent_id") == community["id"] and row["type"] != 2),
+                          key=lambda row: (row["position"], int(row["id"])))
+        existing_order = [row["id"] for row in siblings]
+        desired_order = [cid for cid in existing_order if cid != art_id]
+        desired_order.insert(desired_order.index(promo_id), art_id)
+        if desired_order != existing_order:
+            self.add("Place #art directly above #self-promo in Community", "PATCH", BASE + "/channels",
+                     [{"id": cid, "position": position} for position, cid in
+                      enumerate(desired_order, siblings[0]["position"])])
+
+        for key in ("gaming-clips", "media-and-memes"):
+            if matched[key].get("topic") != specs[key]["topic"]:
+                self.add(f"Update the #{matched[key]['name']} topic", "PATCH", f"/channels/{self.channels[key]}",
+                         {"topic": specs[key]["topic"]})
+
+        self.messages(COPY_POSTS, templates=channel_intro_posts(self.cfg))
+        info = {"mode": "connected-channel-copy", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions,
+                "team_invites": sorted(invite_references(self.cfg.get("team_invites", {})).values())}
+        return dict(info, approval=digest(info))
 
     def build_visual_polish(self):
         specs = channel_map(self.cfg)
@@ -1242,6 +1313,7 @@ def substitute(value, ids, channels):
 
 def execute(plan, planner, rest, *, deferred_colors=None):
     ids = {}
+    private_urls = {ref: url for url, ref in invite_references(planner.cfg.get("team_invites", {})).items()}
     for idx, action in enumerate(plan["actions"], 1):
         route = substitute(action["route"], ids, planner.channels)
         body = substitute(action["body"], ids, planner.channels)
@@ -1276,6 +1348,11 @@ def execute(plan, planner, rest, *, deferred_colors=None):
             item["footer"]["text"] = old.rsplit(" · ", 1)[0] + " · " + signature
             if "nonce" in body:
                 body["nonce"] = signature
+        if upload == "message":
+            for row in body.get("components", []):
+                for button in row["components"]:
+                    if button.get("url", "").startswith("@team-invite:"):
+                        button["url"] = private_urls[button["url"]]
         log("write-start", step=idx, label=action["label"])
         try:
             result = rest.request(action["method"], route, body, file=file, sticker=upload == "sticker",
@@ -1323,6 +1400,8 @@ def main():
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--channel-copy", action="store_true",
+                       help="Refresh public channel copy and team links and add #art in Community.")
     scope.add_argument("--visual-polish", action="store_true",
                        help="Review Start Here, public game cards, Staff Vc, and RSVP bot access.")
     scope.add_argument("--emojis-only", action="store_true",
@@ -1344,7 +1423,7 @@ def main():
     args = parser.parse_args()
     cfg = load_config()
     scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
-                  args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish))
+                  args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish, args.channel_copy))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1355,6 +1434,8 @@ def main():
     if not scoped or args.presentation_only or args.channel_intros_only:
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
+    elif args.channel_copy or args.visual_polish:
+        cfg["team_invites"] = load_team_invites()
     dolphin_setup = ROOT / ".local/dolphin.json"
     if (not scoped or args.support_only or args.role_picker_only or args.visual_polish) and dolphin_setup.exists():
         dolphin = read_json(dolphin_setup)["application_id"]
@@ -1366,7 +1447,9 @@ def main():
     token = load_token("builder")
     reader = Rest(token)
     live_file, read_snapshot = LIVE, inspect
-    if args.visual_polish:
+    if args.channel_copy:
+        live_file, read_snapshot = COPY_LIVE, inspect_channel_copy
+    elif args.visual_polish:
         live_file, read_snapshot = POLISH_LIVE, inspect_visual_polish
     elif args.support_only:
         live_file, read_snapshot = SUPPORT_LIVE, inspect_support
@@ -1384,6 +1467,8 @@ def main():
         live_file, read_snapshot = MODERATION_LIVE, inspect_moderation
 
     def make_plan(planner):
+        if args.channel_copy:
+            return planner.build_channel_copy()
         if args.visual_polish:
             return planner.build_visual_polish()
         if args.moderation_only:
@@ -1436,8 +1521,9 @@ def main():
             if not args.approval or args.approval != old["approval"] or plan != old:
                 raise ValueError("The approval is missing or the live plan changed. Run and review a new preview.")
             backup = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
-            for message in snapshot.get("messages", {}).get("esports-servers", []):
-                message.pop("components", None)
+            for messages in snapshot.get("messages", {}).values():
+                for message in messages:
+                    message.pop("components", None)
             for message in snapshot.get("messages", {}).get("team-information", []):
                 for item in message["embeds"]:
                     item.pop("fields", None)
