@@ -434,11 +434,20 @@ def main():
     if not verified.get("verified") or not SNOWFLAKE.fullmatch(local["application_id"]):
         raise ValueError("Set the DOLPHIN application ID and complete staging verification.")
     settings = read_json(ROOT / "config/dolphin.json")
-    bot = Dolphin(settings, {k: int(v) for k, v in verified["channels"].items()},
-                  {k: int(v) for k, v in verified["roles"].items()}, local["application_id"], args.sync)
+    channels = {key: int(value) for key, value in verified["channels"].items()}
+    roles = {key: int(value) for key, value in verified["roles"].items()}
+
+    async def run():
+        # Persistent views bind to the running event loop at construction.
+        async with Dolphin(settings, channels, roles, local["application_id"], args.sync) as bot:
+            await bot.start(load_token("dolphin"))
+
     # Limit library diagnostics. Application errors report classes and Discord statuses only.
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s %(message)s")
-    bot.run(load_token("dolphin"), log_handler=None)
+    try:
+        asyncio.run(run())
+    except KeyboardInterrupt:
+        return
 
 
 if __name__ == "__main__":

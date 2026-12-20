@@ -1,11 +1,15 @@
+import asyncio
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock, patch
 
+import discord
+
+from src.dolphin import Dolphin, main
 from src.lfg import ClubStore
-from src.model import GUILD
+from src.model import GUILD, ROOT, read_json
 from src.volunteers import ALERTS, INTERESTS, PICKER, VolunteerPrompts
 
 
@@ -47,3 +51,33 @@ class VolunteerTests(unittest.IsolatedAsyncioTestCase):
     async def test_alert_state_is_disabled_without_verified_roles(self):
         bot = SimpleNamespace(channel_ids={ALERTS: 20}, role_ids={})
         self.assertFalse(VolunteerPrompts(bot).enabled)
+
+
+class VolunteerLauncherTests(unittest.TestCase):
+    def test_launcher_dispatches_persistent_buttons(self):
+        application_id = "123456789012345678"
+        settings = read_json(ROOT / "config/dolphin.json")
+        state = {"verified": True, "channels": {PICKER: "10", ALERTS: "11"},
+                 "roles": {name: str(i) for i, name in enumerate(INTERESTS, start=20)}}
+
+        async def probe(bot, token):
+            view = bot.volunteers
+            ready = asyncio.Event()
+            async def record(interaction, kind):
+                self.assertEqual(kind, "officer")
+                ready.set()
+            view.prompt = AsyncMock(side_effect=record)
+            views = discord.ui.view.ViewStore(Mock())
+            views.add_view(view, message_id=12)
+            click = SimpleNamespace(data={}, message=SimpleNamespace(id=12))
+            views.dispatch_view(discord.ComponentType.button.value, "csuci:help:officer", click)
+            await asyncio.wait_for(ready.wait(), timeout=1)
+            view.prompt.assert_awaited_once_with(click, "officer")
+
+        with tempfile.TemporaryDirectory() as temporary:
+            store = ClubStore(Path(temporary) / "community.sqlite3")
+            with patch("src.dolphin.read_json", side_effect=[{"application_id": application_id}, state, settings]), \
+                 patch("src.dolphin.load_token", return_value="credential fixture"), \
+                 patch("src.dolphin.ClubStore", return_value=store), \
+                 patch.object(Dolphin, "start", new=probe), patch("sys.argv", ["RUN_DOLPHIN"]):
+                main()
