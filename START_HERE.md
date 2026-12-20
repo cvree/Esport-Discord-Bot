@@ -48,6 +48,10 @@ Run `src\python.bat -m src.builder preview --channel-copy` to review concise des
 
 The `--media-volunteers` scope uses the existing private **#media-assets** channel and the reviewed, ignored `.local/media-library/manifest.json`. Run `src\python.bat -m src.builder preview --media-volunteers` to review the actual staging roles, channels, and file hashes. After approval, use the same scope with `apply --approval APPROVAL_CODE` and `verify`, then restart the existing DOLPHIN launcher to publish the volunteer panel. [Volunteer workflow and media channels](documentation/integrations.md#volunteer-interests-and-officer-replies)
 
+## Review the competitive roster cards
+
+Run `src\python.bat -m src.builder preview --competitive-rosters` to review the two existing posts in **#meet-the-crew** and **#team-information**. The roster uses the approved local team lineups and displays the two groups in each team's own card. Dry runs use roster slots and verify the lineup fingerprint. After approval, use the same scope with `apply --approval APPROVAL_CODE` and `verify`. [Discord embed limits](https://docs.discord.com/developers/resources/message#embed-limits)
+
 ## Files to operate
 
 - [Server configuration](config/server.json) controls server, channels, roles, onboarding, rules, officer names and official links.

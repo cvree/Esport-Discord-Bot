@@ -29,6 +29,7 @@ EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
 MEDIA_VOLUNTEERS_LIVE = ROOT / ".local" / "media-volunteers-plan.json"
+COMPETITIVE_LIVE = ROOT / ".local" / "competitive-rosters-plan.json"
 COPY_LIVE = ROOT / ".local" / "channel-copy-plan.json"
 POLISH_LIVE = ROOT / ".local" / "visual-polish-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
@@ -52,6 +53,7 @@ MANUAL = ["Rules Screening", "Server Guide: point the lounge task to #lounge-inf
           "Social feed authorization", "Mobile and non-admin acceptance"]
 POLISH_POSTS = ("welcome", PICKER_KEY, "join-the-club", "rules", "resources", "meet-the-crew",
                 "faq", *GAME_CHAT)
+COMPETITIVE_POSTS = ("meet-the-crew", "team-information")
 COPY_POSTS = ("resources", "meet-the-crew", *COMMUNITY_POSTS, *GAME_CHAT)
 RSVP_ACCESS = bits("view", "send", "embed", "history", "react")
 TYPE = {0: "text", 2: "voice", 4: "category", 5: "announcement", 15: "forum"}
@@ -109,6 +111,21 @@ def load_team_rosters(path=TEAM_ROSTERS):
                     or len("\n".join(rows)) > 480):
                 raise ValueError("Use short lines of plain text without mentions in the lineup file.")
     return roster
+
+
+def roster_placeholders(rosters):
+    fingerprint = digest(rosters)[:16]
+    slots = {}
+    teams = {}
+    for team, lineup in rosters["teams"].items():
+        masked = {}
+        for group in ("main", "substitutes"):
+            placeholders = [f"@roster:{team}:{group}:{index}:{fingerprint}"
+                            for index in range(1, len(lineup[group]) + 1)]
+            slots.update(zip(placeholders, lineup[group], strict=True))
+            masked[group] = placeholders
+        teams[team] = masked
+    return {"term": rosters["term"], "teams": teams}, slots
 
 
 def log(event, **data):
@@ -241,6 +258,13 @@ def intro_channels(cfg, rows):
         text_channels = [row for row in rows if row.get("parent_id") == games["id"] and row["type"] == 0]
         matched.update({row["name"]: row for row in text_channels if row["name"] in GAME_CHAT})
     return matched
+
+
+def inspect_competitive_rosters(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    return {"guild": guild, "channels": channels,
+            "messages": inspect_messages(rest, cfg, channels, COMPETITIVE_POSTS)}
 
 
 def inspect_media_volunteers(rest, cfg):
@@ -741,7 +765,7 @@ class Planner:
                 self.emojis[emoji["name"]] = {"emoji_id": emoji["id"], "emoji_name": emoji["name"],
                                               "emoji_animated": emoji.get("animated", False)}
         specs = channel_map(self.cfg)
-        for key in ("staff-meetings", "esports-servers", "team-information"):
+        for key in ("staff-meetings", "esports-servers", "team-information", "tryouts"):
             found = find_channel(live, specs[key])
             if not found:
                 raise ValueError(f"Find the existing #{specs[key]['name']} before applying the presentation update.")
@@ -891,11 +915,19 @@ class Planner:
         for key in templates if keys is None else keys:
             spec = templates[key]
             title, _, graphic, links = spec
-            cards = resource_embeds(self.cfg, key, spec)
+            display_cfg = self.cfg
+            if key == "team-information" and (rosters := self.cfg.get("team_rosters")):
+                masked, _ = roster_placeholders(rosters)
+                display_cfg = dict(self.cfg, team_rosters=masked)
+            cards = resource_embeds(display_cfg, key, spec)
             item = cards[0]
             file = ROOT / "graphics" / "export" / art_path(graphic) if graphic else None
             if file:
-                item["image"] = {"url": f"attachment://{file.name}"}
+                image = {"url": f"attachment://{file.name}"}
+                if key == "team-information" and len(cards) > 1:
+                    cards.append({"image": image})
+                else:
+                    item["image"] = image
             invite_refs = invite_references(self.cfg.get("team_invites", {}))
             ordinary = [(name, url) for name, url in links if url not in invite_refs]
             team_links = [(name, invite_refs[url]) for name, url in links if url in invite_refs]
@@ -934,6 +966,20 @@ class Planner:
                     body["attachments"] = [{"id": 0, "filename": file.name, "description": title}]
                 self.add(f"Post resource: {title}", "POST", route, body,
                          file=str(file.relative_to(ROOT)) if file else None, upload="message")
+
+    def build_competitive_rosters(self):
+        matched = intro_channels(self.cfg, self.s["channels"])
+        for category_name, keys in (("Start Here", ("meet-the-crew",)),
+                                    ("Competitive Esports", ("team-information", "esports-servers",
+                                                             "tryouts", "match-schedules"))):
+            parent = choose(self.s["channels"], category_name, lambda row: row["type"] == 4)
+            if not parent or any(matched.get(key, {}).get("parent_id") != parent["id"] for key in keys):
+                raise ValueError(f"Verify the existing {category_name} channels before updating the roster.")
+        self.channels.update({key: channel["id"] for key, channel in matched.items()})
+        self.messages(COMPETITIVE_POSTS)
+        info = {"mode": "connected-competitive-rosters", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions}
+        return dict(info, approval=digest(info))
 
     def build_media_volunteers(self):
         specs = channel_map(self.cfg)
@@ -1410,6 +1456,7 @@ def normalize_onboarding(obj):
 
 POINTER = re.compile(r"@(?:role|category|channel|emoji):[a-z0-9_-]+")
 LINK = re.compile(r"\[\[([a-z0-9-]+)\]\]")
+ROSTER_SLOT = re.compile(r"@roster:[a-z0-9-]+:(?:main|substitutes):\d+:[a-f0-9]{16}")
 
 
 def resource_signature(body, file_hash, channels):
@@ -1431,6 +1478,7 @@ def substitute(value, ids, channels):
 def execute(plan, planner, rest, *, deferred_colors=None):
     ids = {}
     private_urls = {ref: url for url, ref in invite_references(planner.cfg.get("team_invites", {})).items()}
+    _, roster_names = roster_placeholders(planner.cfg["team_rosters"]) if "team_rosters" in planner.cfg else ({}, {})
     for idx, action in enumerate(plan["actions"], 1):
         route = substitute(action["route"], ids, planner.channels)
         body = substitute(action["body"], ids, planner.channels)
@@ -1466,6 +1514,11 @@ def execute(plan, planner, rest, *, deferred_colors=None):
             if "nonce" in body:
                 body["nonce"] = signature
         if upload == "message":
+            first_card = next(iter(body.get("embeds", [])), {})
+            if first_card.get("footer", {}).get("text", "").startswith("CSUCI resource · team-information · "):
+                for card in body["embeds"][1:]:
+                    for field in card.get("fields", []):
+                        field["value"] = ROSTER_SLOT.sub(lambda match: roster_names[match[0]], field["value"])
             for row in body.get("components", []):
                 for button in row["components"]:
                     if button.get("url", "").startswith("@team-invite:"):
@@ -1517,6 +1570,8 @@ def main():
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--competitive-rosters", action="store_true",
+                       help="Review the officer directory links and three competitive roster cards.")
     scope.add_argument("--media-volunteers", action="store_true",
                        help="Review media uploads, Media Making changes, and the volunteer picker.")
     scope.add_argument("--channel-copy", action="store_true",
@@ -1543,7 +1598,7 @@ def main():
     cfg = load_config()
     scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
                   args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish, args.channel_copy,
-                  args.media_volunteers))
+                  args.media_volunteers, args.competitive_rosters))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1551,7 +1606,7 @@ def main():
         save_json(BLUEPRINT, plan)
         print(f"{len(plan['actions'])} simulated actions. Full preview: {BLUEPRINT}")
         return
-    if not scoped or args.presentation_only or args.channel_intros_only:
+    if not scoped or args.presentation_only or args.channel_intros_only or args.competitive_rosters:
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
     elif args.channel_copy or args.visual_polish:
@@ -1569,7 +1624,9 @@ def main():
     token = load_token("builder")
     reader = Rest(token)
     live_file, read_snapshot = LIVE, inspect
-    if args.media_volunteers:
+    if args.competitive_rosters:
+        live_file, read_snapshot = COMPETITIVE_LIVE, inspect_competitive_rosters
+    elif args.media_volunteers:
         live_file, read_snapshot = MEDIA_VOLUNTEERS_LIVE, inspect_media_volunteers
     elif args.channel_copy:
         live_file, read_snapshot = COPY_LIVE, inspect_channel_copy
@@ -1591,6 +1648,8 @@ def main():
         live_file, read_snapshot = MODERATION_LIVE, inspect_moderation
 
     def make_plan(planner):
+        if args.competitive_rosters:
+            return planner.build_competitive_rosters()
         if args.media_volunteers:
             return planner.build_media_volunteers()
         if args.channel_copy:

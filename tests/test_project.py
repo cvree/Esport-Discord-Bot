@@ -214,10 +214,13 @@ class StructureTests(unittest.TestCase):
                                                for key in ROSTER_TEAMS}}
             save_json(path, rosters)
             self.cfg["team_rosters"] = load_team_rosters(path)
-            info = embed(self.cfg, "team-information", cards["team-information"])
-            self.assertIn("Fall 2026 rosters", info["description"])
-            self.assertEqual(len(info["fields"]), 3)
-            self.assertTrue(all("Substitutes" in team["value"] for team in info["fields"]))
+            info, *teams = resource_embeds(self.cfg, "team-information", cards["team-information"])
+            self.assertIn("Fall 2026 rosters", info["title"])
+            self.assertIn("[[esports-servers]]", info["description"])
+            self.assertEqual(len(teams), 3)
+            self.assertEqual(len({team["color"] for team in teams}), 3)
+            self.assertTrue(all(team["fields"][1]["name"].startswith("Substitutes") for team in teams))
+            self.assertFalse(cards["team-information"][3])
             rosters["teams"]["overwatch"]["main"] = ["@everyone"]
             save_json(path, rosters)
             with self.assertRaisesRegex(ValueError, "without mentions"):
@@ -472,6 +475,26 @@ class BuilderIntegrationTests(unittest.TestCase):
         with patch("src.builder.log"), patch("builtins.print"):
             execute(refreshed, planner, server)
         self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
+
+    def test_competitive_roster_dry_run_keeps_display_names_private(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        self.cfg["team_rosters"] = {"term": "Fall 2026", "teams": {
+            key: {"main": ["Synthetic Starter"], "substitutes": ["Synthetic Substitute"]}
+            for key in ROSTER_TEAMS
+        }}
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_competitive_rosters()
+        self.assertEqual(len(plan["actions"]), 1)
+        self.assertNotIn("Synthetic Starter", json.dumps(plan))
+        self.assertIn("@roster:", json.dumps(plan))
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        cards = self.state["messages"]["team-information"][0]["embeds"]
+        self.assertEqual(len(cards), 5)
+        self.assertEqual(cards[1]["fields"][0]["value"], "• Synthetic Starter")
+        self.assertIn("image", cards[-1])
+        self.assertFalse(Planner(self.cfg, self.state).build_competitive_rosters()["actions"])
 
     def test_channel_copy_redacts_destinations_and_places_art(self):
         self.cfg["team_invites"] = {"overrivals": "https://example.invalid/overrivals",

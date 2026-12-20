@@ -8037,7 +8037,7 @@
           {
             "title": "Meet Your Officers",
             "color": 1478399,
-            "description": "Fall 2026–Spring 2027. Open a ticket in [[get-help]].\n\nSee [[esports-servers]] for the team Discords.",
+            "description": "Fall 2026–Spring 2027. Open a ticket in [[get-help]].\n\n**Competitive Esports**\n[[team-information]] · [[esports-servers]]\n[[tryouts]] · [[match-schedules]]",
             "fields": [
               {
                 "name": "Executive Board",
@@ -8060,7 +8060,7 @@
               "url": "attachment://meet-the-crew.png"
             },
             "footer": {
-              "text": "CSUCI resource · meet-the-crew · 9c088bb8d663046f2b"
+              "text": "CSUCI resource · meet-the-crew · 6a9795b39a55152da1"
             }
           }
         ],
@@ -8081,7 +8081,7 @@
             ]
           }
         ],
-        "nonce": "9c088bb8d663046f2b",
+        "nonce": "6a9795b39a55152da1",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8354,12 +8354,12 @@
           {
             "title": "Competitive Teams",
             "color": 1478399,
-            "description": "Find Overwatch, Marvel Rivals, and VALORANT captains in [[esports-servers]]. Once a captain confirms your place on the roster, an officer can grant access to the private team channels here.",
+            "description": "**Team Discords** · [[esports-servers]]\nAsk your captain about joining a roster. Check [[tryouts]] for upcoming openings.",
             "image": {
               "url": "attachment://team-information.png"
             },
             "footer": {
-              "text": "CSUCI resource · team-information · 2393749e2b729398ae"
+              "text": "CSUCI resource · team-information · 66b248c0c837777f11"
             }
           }
         ],
@@ -8367,20 +8367,8 @@
           "parse": [],
           "replied_user": false
         },
-        "components": [
-          {
-            "type": 1,
-            "components": [
-              {
-                "type": 2,
-                "style": 5,
-                "label": "Get involved",
-                "url": "https://www.csuci.edu/office-departments/studentaffairs/esports/get-involved.html"
-              }
-            ]
-          }
-        ],
-        "nonce": "2393749e2b729398ae",
+        "components": [],
+        "nonce": "66b248c0c837777f11",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -9507,5 +9495,5 @@
       }
     }
   ],
-  "approval": "481c350c2b85febbb692df8690c911b3f61d088fb22d89ad27d7ac376c7fac54"
+  "approval": "96f1d9e7edb6fec8a2284ca9c82ad240ce794eaf1ce265098766c85b0367bdbc"
 }
