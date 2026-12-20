@@ -55,6 +55,13 @@ class ClubStore:
                 CREATE TABLE IF NOT EXISTS voice_rooms (
                     channel INTEGER PRIMARY KEY
                 );
+                CREATE TABLE IF NOT EXISTS rsvp_events (
+                    message INTEGER PRIMARY KEY, title TEXT NOT NULL, starts INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS rsvp_reminders (
+                    message INTEGER NOT NULL REFERENCES rsvp_events(message) ON DELETE CASCADE,
+                    member INTEGER NOT NULL, PRIMARY KEY (message, member)
+                );
                 CREATE TABLE IF NOT EXISTS support_tickets (
                     requester INTEGER PRIMARY KEY, thread INTEGER NOT NULL UNIQUE
                 );

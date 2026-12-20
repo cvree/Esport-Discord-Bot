@@ -5,6 +5,7 @@ import asyncio
 import logging
 from pathlib import Path
 import random
+import sqlite3
 import sys
 import traceback
 from urllib.parse import urlsplit
@@ -14,7 +15,7 @@ from discord import app_commands
 from discord.ext import tasks
 
 from src.credentials import load_token
-from src import instagram
+from src import instagram, rsvp
 from src.lfg import ClubStore, cleaned
 from src.model import BUILDER, GUILD, ROOT, SNOWFLAKE, load_config, officer_fields, read_json
 from src.resources import SOCIAL_LINKS
@@ -24,7 +25,7 @@ from src.tickets import TicketDesk
 GUILD_OBJECT = discord.Object(id=int(GUILD))
 NO_MENTIONS = discord.AllowedMentions.none()
 COMMANDS = ("help", "events", "lounge", "join", "officers", "teams", "tryouts",
-            "socials", "suggest", "clip", "randomgame", "coinflip", "trivia", "dolphin", "meta")
+            "socials", "suggest", "clip", "randomgame", "coinflip", "trivia", "dolphin", "meta", "rsvp")
 
 
 def public_clip(raw):
@@ -118,6 +119,7 @@ class Dolphin(discord.Client):
             print("DOLPHIN commands are ready in CSUCI Esport 2027.", flush=True)
         self.sweep.start()
         self.instagram_feed.start()
+        self.rsvp_reminders.start()
 
     async def on_ready(self):
         print("DOLPHIN is online. Try /help in #bot-commands.", flush=True)
@@ -169,6 +171,17 @@ class Dolphin(discord.Client):
 
     @instagram_feed.before_loop
     async def before_instagram_feed(self):
+        await self.wait_until_ready()
+
+    @tasks.loop(seconds=30)
+    async def rsvp_reminders(self):
+        try:
+            await rsvp.send_due(self)
+        except (discord.DiscordException, ValueError, OSError, KeyError, sqlite3.Error) as error:
+            logging.getLogger("dolphin").warning("RSVP reminder check failed (%s).", type(error).__name__)
+
+    @rsvp_reminders.before_loop
+    async def before_rsvp_reminders(self):
         await self.wait_until_ready()
 
     @tasks.loop(seconds=50)
@@ -278,6 +291,11 @@ def register(bot):
     def picker_channel():
         picker = bot.channel_ids.get(PICKER_KEY)
         return f"<#{picker}>" if picker else "**Channels & Roles**"
+
+    @command("rsvp", "Post an event RSVP with an opt-in reminder.")
+    @app_commands.describe(title="Event name", starts="Date and time with UTC offset")
+    async def rsvp_command(interaction: discord.Interaction, title: str, starts: str):
+        await rsvp.create(bot, interaction, title, starts)
 
     @command("help", "See your games, useful channels and DOLPHIN commands.")
     async def help_command(interaction: discord.Interaction):

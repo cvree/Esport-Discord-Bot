@@ -1,10 +1,12 @@
 """Render illustrated welcome cards using the club dolphin and supplied game marks."""
 
+from math import cos, pi, sin
+
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from graphics.source.render import mascot, star, typeface
 from src.model import ROOT, load_config, read_json
-from src.resources import GAME_CHAT, GAME_MARKS
+from src.resources import ANIMATED_INTROS, GAME_CHAT, GAME_MARKS
 
 
 EXPORT = ROOT / "graphics/export/channel-intros"
@@ -21,8 +23,9 @@ PALETTES = (
     ("#243159", "#FFF8EE", "#A8EFFF", "#687DDE", "#FCB6D4"),
     ("#FFF0CA", "#362546", "#745324", "#F8C45B", "#ECF6FF"),
 )
+BOXED_MARKS = {"rules", "socials", "faq", "announcements", "event-announcements"}
 TITLES = {
-    "faq": "FAQ", "welcome": "Welcome!", "lounge-updates": "Lounge Info",
+    "faq": "FAQ", "staff-vc": "Staff Vc", "welcome": "Welcome!", "lounge-updates": "Lounge Info",
     "esports-servers": "Team Servers", "media-and-memes": "Media & Memes",
     "lounge-information": "Lounge Archive", "music-voice": "Music",
 }
@@ -117,29 +120,34 @@ def game_screenshot(key):
     return asset if key in GAME_COLORS and asset.is_file() else None
 
 
-def screenshot_card(source, key, title, category):
-    accent, label = GAME_COLORS[key]
-    base = "#161B32"
-    image = Image.new("RGB", SIZE, base)
-    draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((325, 59, 938, 423), radius=24, fill=accent)
-    draw.rounded_rectangle((312, 50, 928, 411), radius=24, fill="#262E45")
+def screenshot_card(source, key, title):
+    accent, _ = GAME_COLORS[key]
     with Image.open(source) as supplied:
-        photo = ImageOps.contain(supplied.convert("RGB"), (604, 339), method=Image.Resampling.LANCZOS)
-    image.paste(photo, (620 - photo.width // 2, 230 - photo.height // 2))
-    draw.text((37, 72), category.upper(), font=typeface("DMSans", 20, 830), fill=label)
-    draw.rounded_rectangle((37, 125, 143, 231), radius=29, fill="#FAFAFF")
+        image = ImageOps.fit(supplied.convert("RGB"), SIZE, method=Image.Resampling.LANCZOS,
+                             centering=(.5, .26 if key == "valorant" else .43)).convert("RGBA")
+    right = key in {"deadlock", "smash"}
+    shade = Image.new("RGBA", SIZE, (15, 16, 29, 0))
+    draw = ImageDraw.Draw(shade)
+    for y in range(195, SIZE[1]):
+        opacity = round(232 * ((y - 195) / 284) ** 1.2)
+        draw.line((0, y, SIZE[0], y), fill=(15, 16, 29, opacity))
+    image.alpha_composite(shade)
+    draw = ImageDraw.Draw(image)
+    x = 912 if right else 48
+    anchor = "ra" if right else "la"
+    font, lines, line_height = split_title(title, 740, 155)
+    top = 421 - len(lines) * line_height
+    for index, line in enumerate(lines):
+        draw.text((x, top + index * line_height), line, font=font, fill="#FFF8EE", anchor=anchor)
+    draw.line((x - 87, 441, x, 441) if right else (x, 441, x + 87, 441), fill=accent, width=7)
     if key in GAME_BADGES:
         with Image.open(ROOT / "emojis" / f"{GAME_BADGES[key]}.png") as supplied_mark:
-            logo = ImageOps.contain(supplied_mark.convert("RGBA"), (83, 83), method=Image.Resampling.LANCZOS)
-        image.paste(logo, (90 - logo.width // 2, 178 - logo.height // 2), logo)
-    else:
-        draw_mark(draw, "controller", 58, 146, base)
-    font, lines, line_height = split_title(title, 260, 135)
-    for index, line in enumerate(lines):
-        draw.text((36, 246 + index * line_height), line, font=font, fill="#FFF8EE")
-    draw.line((38, 416, 145, 416), fill=accent, width=5)
-    return image
+            logo = supplied_mark.convert("RGBA")
+        logo = ImageOps.contain(logo.crop(logo.getbbox()), (65, 65), method=Image.Resampling.LANCZOS)
+        cx = 97 if right else 863
+        draw.ellipse((cx - 45, 345, cx + 45, 435), fill="#FFF8EE")
+        image.alpha_composite(logo, (cx - logo.width // 2, 390 - logo.height // 2))
+    return image.convert("RGB")
 
 
 def place_badges(image, badges, background, border):
@@ -155,7 +163,7 @@ def place_badges(image, badges, background, border):
         image.alpha_composite(mark, (cx - mark.width // 2, cy - mark.height // 2))
 
 
-def illustration(key, emotion, mark, game, palette, variant):
+def illustration(key, emotion, mark, game, palette, variant, phase=0):
     _, _, _, fill, highlight = PALETTES[palette]
     fill, highlight = GAME_COLORS.get(game, (fill, highlight))
     image = Image.new("RGBA", (560, 480), fill)
@@ -180,12 +188,13 @@ def illustration(key, emotion, mark, game, palette, variant):
                 if (col + row) % 2 == 0:
                     draw.rectangle((col * 64, 229 + row * 64, col * 64 + 64, 293 + row * 64), fill=highlight)
         draw.ellipse((121, 24, 474, 378), fill=fill, outline="#FAFAFF", width=4)
-    marked_at = (65, 93) if variant in (0, 2) else (463, 83)
-    mx, my = marked_at
-    draw.rounded_rectangle((mx - 49, my - 49, mx + 49, my + 49), radius=27, fill="#FAFAFF")
-    draw_mark(draw, mark, mx - 32, my - 32, "#1D3359")
-    star(draw, 447 if variant in (0, 2) else 106, 118, 28, "#FAFAFF")
-    star(draw, 113 if variant in (0, 2) else 436, 298, 17, "#FAFAFF")
+    if key in BOXED_MARKS:
+        mx, my = (65, 93) if variant in (0, 2) else (463, 83)
+        draw.rounded_rectangle((mx - 49, my - 49, mx + 49, my + 49), radius=27, fill="#FAFAFF")
+        draw_mark(draw, mark, mx - 32, my - 32, "#1D3359")
+    sparkle = round(6 * sin(phase))
+    star(draw, 447 if variant in (0, 2) else 106, 118, 28 + sparkle, "#FAFAFF")
+    star(draw, 113 if variant in (0, 2) else 436, 298, 17 - sparkle, "#FAFAFF")
 
     dolphin = mascot(emotion)
     dolphin = dolphin.crop(dolphin.getchannel("A").getbbox())
@@ -198,7 +207,10 @@ def illustration(key, emotion, mark, game, palette, variant):
     outline = Image.new("RGBA", padded.size, "#FAFAFF")
     outline.putalpha(padded.getchannel("A").filter(ImageFilter.MaxFilter(17)))
     outline.alpha_composite(padded)
-    image.alpha_composite(outline, (280 - outline.width // 2, 238 - outline.height // 2))
+    drift = (12 if key == "welcome" else 9) * sin(phase)
+    sway = (11 if key == "join-the-club" else 5) * (1 - cos(phase))
+    image.alpha_composite(outline, (round(280 + sway) - outline.width // 2,
+                                    round(238 + drift) - outline.height // 2))
 
     badges = [GAME_BADGES[game]] if game in GAME_BADGES else []
     if key in ("team-information", "esports-servers"):
@@ -207,12 +219,12 @@ def illustration(key, emotion, mark, game, palette, variant):
     return image.convert("RGB")
 
 
-def card(key, title, category, emotion, mark, game, palette, variant):
+def card(key, title, category, emotion, mark, game, palette, variant, phase=0):
     if source := game_screenshot(key):
-        return screenshot_card(source, key, title, category)
+        return screenshot_card(source, key, title)
     background, ink, accent, _, _ = PALETTES[palette]
     image = Image.new("RGB", SIZE, background)
-    scene = illustration(key, emotion, mark, game, palette, variant)
+    scene = illustration(key, emotion, mark, game, palette, variant, phase)
     draw = ImageDraw.Draw(image)
     if variant == 0:
         area, text_x, width, radius = (400, 0, 560, 480), 44, 324, 0
@@ -246,6 +258,11 @@ def main():
     keys = []
     for key, *details in catalog():
         card(key, *details).save(EXPORT / f"{key}.png", optimize=True)
+        if key in ANIMATED_INTROS:
+            frames = [card(key, *details, phase=2 * pi * step / 24)
+                      .quantize(colors=255) for step in range(24)]
+            frames[0].save(EXPORT / f"{key}.gif", save_all=True, append_images=frames[1:],
+                           duration=110, loop=0, optimize=True)
         keys.append(key)
     print(f"Rendered {len(keys)} club mascot and game channel cards.")
 

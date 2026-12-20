@@ -2,6 +2,15 @@
 
 from src.model import officer_fields
 
+ANIMATED_INTROS = frozenset({"welcome", "pick-your-roles", "join-the-club", "resources"})
+
+
+def art_path(graphic):
+    key = graphic.removeprefix("channel-intros/")
+    suffix = "gif" if key in ANIMATED_INTROS else "png"
+    return f"{graphic}.{suffix}"
+
+
 TEAM_SERVERS = {
     "overrivals": "Overwatch + Marvel Rivals",
     "valorant": "VALORANT",
@@ -10,12 +19,12 @@ SOCIAL_LINKS = {"instagram": "Instagram", "youtube": "YouTube", "twitch": "Twitc
 ROSTER_TEAMS = {"marvel-rivals": "Marvel Rivals · CSUCI Dolphins", "overwatch": "Overwatch",
                 "valorant-red": "VALORANT · CSUCI Red"}
 GAME_CHAT = {
-    "overwatch": ("Overwatch", "Swap hero tips, share highlights, and find people to queue with."),
-    "deadlock": ("Deadlock", "Compare builds, talk laning, and find a squad for the next match."),
-    "marvel-rivals": ("Marvel Rivals", "Talk team-ups, share plays, and find a squad."),
-    "valorant": ("VALORANT", "Trade agent lineups, post your best rounds, and find a stack."),
-    "smash": ("Smash", "Tell us who you main, set up friendlies, or share a wild finish."),
-    "variety-games": ("Variety Games", "Share what you’re playing and invite someone to try it with you."),
+    "overwatch": ("Overwatch", "**Find a duo or a stack** · Post your role, mode, and when you’re queueing. Swap hero tips and share a play while you wait."),
+    "deadlock": ("Deadlock", "**Find a squad** · Share your build, lane, or queue time. Ask for feedback on your next match."),
+    "marvel-rivals": ("Marvel Rivals", "**Build a team-up** · Drop your main, preferred role, and when you can play."),
+    "valorant": ("VALORANT", "**Find a stack** · Post your rank or mode, your agent, and when you’re queueing. Share lineups and clips between games."),
+    "smash": ("Smash", "**Set up friendlies** · Tell us who you main and when you can play. Share a replay or a wild finish."),
+    "variety-games": ("Variety Games", "**Start a game night** · Name the game, your platform, and a time. Ask who’s in."),
 }
 GAME_MARKS = {
     "overwatch": ("game_overwatch", "🛡️"), "deadlock": ("game_deadlock", "⚙️"),
@@ -46,21 +55,20 @@ def resources(cfg):
     links = cfg["links"]
     team_invites = cfg.get("team_invites", {})
     game_icons = cfg.get("welcome_game_emojis", {})
-    games = "  ".join(f"{game_icons.get(emoji, fallback)} {GAME_CHAT[key][0]}"
-                      for key, (emoji, fallback) in GAME_MARKS.items())
+    games = " ".join(game_icons.get(emoji, fallback) for emoji, fallback in GAME_MARKS.values())
     posts = {
-        "welcome": ("Welcome to CSUCI Esports!", f"👋 Wave, react, or send a sticker when someone joins.\n\n🎮 **Make the server yours**\nTap reactions in [[pick-your-roles]] to pick your games and alerts. You can also change your choices in **Channels & Roles**.\n{games}\n\n💬 Say hi in [[introductions]] or join the conversation in [[general]].", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
-        "pick-your-roles": ("Pick your roles", "🎮 **Games** — React to the games you play.\n📣 **Events and alerts** — Pick the updates you want.\n\nTap a reaction below its list to add the role. Tap it again to remove the role. You can make the same choices in **Channels & Roles**.", []),
+        "welcome": ("Welcome to CSUCI Esports!", f"👋 Glad you’re here!\n\n**1. Read the rules** in [[rules]].\n**2. Pick your games and alerts** in [[pick-your-roles]]. {games}\n**3. Say hi** in [[introductions]] or jump into [[general]].\n\nWave, react, or send a sticker when someone joins.", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
+        "pick-your-roles": ("Pick your roles", "👇 **Tap the emoji below a list** to add its role. Tap it again to remove the role.\n\n🎮 **Games** · Choose what you play.\n📣 **Events and alerts** · Choose the updates you want.\n\nYou can also change your picks in **Channels & Roles**.", []),
         "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", []),
-        "join-the-club": ("Join the Club", "Current CSUCI students can sign in to CI Sync to join the club. Need help? Use the campus contact link below.", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
+        "join-the-club": ("Join the Club", "**Current CSUCI students** · Tap **Join in CI Sync** and sign in with your campus account.\n\nQuestions? Use **Contact CSUCI Esports** below.", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
         "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)),
                   [("Discord Guidelines", "https://discord.com/guidelines"),
                    ("CSUCI Student Code of Conduct", links["studentCodeOfConduct"]),
                    ("CSUCI Club Policies", links["clubPolicies"])]),
-        "resources": ("Resources", "", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
+        "resources": ("Resources", "Choose a link below for the club website, campus esports, events, or lounge hours.", [("Club website", links["club"]), ("Campus esports", links["engage"]), ("Events", links["events"]), ("Lounge", links["lounge"])]),
         "meet-the-crew": ("Meet Your Officers", f"{cfg['roster']['term']}. Open a private ticket in [[get-help]] or contact us through the campus esports page.", [("Campus contact", links["contact"])]),
         "socials": ("Club links", "", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
-        "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n**Where do I register?** See [[join-the-club]].\n**How do I pick games or alerts?** React in [[pick-your-roles]].\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n**Where is the lounge?** See [[lounge-updates]].", []),
+        "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n\n**Where do I register?** See [[join-the-club]].\n\n**How do I pick games or alerts?** React in [[pick-your-roles]].\n\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n\n**Where is the lounge?** See [[lounge-updates]].\n\n**What are the lounge hours?** See [[lounge-updates]].", []),
         "announcements": ("Club Updates", "Club news appears here. Adjust your update preferences in Channels & Roles.", []),
         "event-announcements": ("Upcoming Events", "Open the Discord Events tab to RSVP. Check the official CSUCI calendar for campus events.", [("Campus event calendar", links["events"])]),
         "lounge-updates": ("Esports Lounge", "Find us in Trinity Hall. Check the university page for usual hours and this channel for holiday hours, closures, and other changes.", [("Location and lounge hours", links["lounge"]), ("About the lounge", links["loungeEquipment"])]),
@@ -85,6 +93,8 @@ def embed(cfg, key, spec):
     output = {"title": title, "color": 0x168EFF}
     if content:
         output["description"] = content
+    if key == "rules":
+        output["fields"] = [{"name": "Need help?", "value": "Use [[report-a-problem]] to find reporting options."}]
     if key == "meet-the-crew":
         output["fields"] = officer_fields(cfg)
     if key == "lounge-updates":

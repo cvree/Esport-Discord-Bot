@@ -153,7 +153,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual({key for key, roles in PRIVATE.items() if "tabletop-games-club" in roles},
                          {"tabletop-collaboration"})
         self.assertEqual({key for key, roles in PRIVATE.items() if "esports-staff" in roles},
-                         {"esports-staff", "staff-announcements", "archive", "archive-extra"})
+                         {"esports-staff", "staff-announcements", "staff-voice", "archive", "archive-extra"})
 
     def test_offline_plan_constrains_target_and_icon(self):
         plan = Planner(self.cfg, empty_snapshot()).build(live=False)
@@ -170,6 +170,21 @@ class StructureTests(unittest.TestCase):
         snapshot["channels"] = [dict(id=str(i), type=0, name="welcome") for i in (4, 5)]
         with self.assertRaisesRegex(ValueError, "duplicate"):
             Planner(self.cfg, snapshot).build(live=True)
+
+    def test_polished_assets_loop_and_staff_voice_is_private(self):
+        from src.resources import ANIMATED_INTROS, art_path
+        for key in ANIMATED_INTROS:
+            graphic = ROOT / "graphics/export" / art_path(f"channel-intros/{key}")
+            with Image.open(graphic) as animation:
+                self.assertEqual(animation.info["loop"], 0)
+                self.assertGreater(animation.n_frames, 12)
+                self.assertEqual(animation.size, (960, 480))
+            self.assertLess(graphic.stat().st_size, 10 * 1024 * 1024)
+        ids = {key: key for key in PRIVATE["staff-voice"] | {"everyone"}}
+        access = {entry["id"]: entry for entry in overwrites("staff-voice", ids, 2)}
+        self.assertEqual(int(access["everyone"]["deny"]), P["view"] | P["connect"])
+        self.assertTrue(int(access["esports-staff"]["allow"]) & P["speak"])
+        self.assertNotIn("members", access)
 
     def test_welcome_and_team_directory_use_current_resources(self):
         cards = resources(self.cfg)
@@ -300,6 +315,12 @@ class FakeDiscord:
             row = self.make({"embeds": p["embeds"], "components": p["components"]})
             s["messages"][key] = [row]
             return row
+        if "/permissions/" in route:
+            _, _, channel_id, _, target = route.split("/")
+            entries = next(c for c in s["channels"] if c["id"] == channel_id)["permission_overwrites"]
+            entries[:] = [row for row in entries if row["id"] != target]
+            entries.append(dict(p, id=target))
+            return None
         if route.startswith("/channels/"):
             next(c for c in s["channels"] if c["id"] == route.split("/")[-1]).update(p)
             return None
@@ -451,6 +472,24 @@ class BuilderIntegrationTests(unittest.TestCase):
         with patch("src.builder.log"), patch("builtins.print"):
             execute(refreshed, planner, server)
         self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
+
+    def test_visual_polish_keeps_existing_picker_and_event_role_permissions(self):
+        self.cfg["dolphin_id"] = "119912345678901234"
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        event = next(row for row in self.state["channels"] if row["name"] == "event-announcements")
+        staff = next(row for row in self.state["channels"] if row["name"] == "Staff Vc")
+        self.state["channels"].remove(staff)
+        original = deepcopy(event["permission_overwrites"])
+        before = deepcopy(self.state["onboarding"])
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_visual_polish()
+        self.assertEqual([action["method"] for action in plan["actions"]], ["POST", "PUT"])
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        self.assertEqual(event["permission_overwrites"][:-1], original)
+        self.assertEqual(self.state["onboarding"], before)
+        self.assertFalse(Planner(self.cfg, self.state).build_visual_polish()["actions"])
 
     def test_community_update_swaps_channel_names_with_original_join_id(self):
         server = FakeDiscord(self.state)

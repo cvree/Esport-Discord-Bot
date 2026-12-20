@@ -7,7 +7,7 @@ from PIL import Image
 
 from graphics.source.channel_intros import catalog, game_screenshot, illustration
 from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
-from src.resources import GAME_CHAT, GAME_MARKS, channel_intro, resources
+from src.resources import GAME_CHAT, GAME_MARKS, art_path, channel_intro, resources
 
 
 def page(title, body, css):
@@ -123,9 +123,13 @@ def dashboard(cfg):
         if category["key"] == "games":
             titles.update({key: title for key, (title, _) in GAME_CHAT.items()})
         for key, title in titles.items():
-            card = f"../graphics/export/channel-intros/{key}.png"
-            thumbnails.append(f'<figure>{link(card, title, "download")}'
-                              f'<img loading="lazy" src="{card}" width="960" height="480" alt="{esc(title)}"></figure>')
+            graphic = f"channel-intros/{key}"
+            card = f"../graphics/export/{art_path(graphic)}"
+            still = f"../graphics/export/{graphic}.png"
+            thumbnails.append(f'<figure>{link(card, title, "download")}<picture>'
+                              f'<source media="(prefers-reduced-motion: reduce)" srcset="{still}">'
+                              f'<img loading="lazy" src="{card}" width="960" height="480" alt="{esc(title)}">'
+                              '</picture></figure>')
         open_category = ' open' if category["key"] == "start-here" else ''
         channel_cards.append(f'<details{open_category}><summary>{esc(category["name"])}</summary>'
                              '<div class="gallery">' + "".join(thumbnails) + "</div></details>")

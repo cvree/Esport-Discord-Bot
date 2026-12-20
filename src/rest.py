@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import uuid
 
-from src.model import API
+from src.model import API, EMOJI_TYPES
 
 
 class APIError(RuntimeError):
@@ -45,12 +45,13 @@ def multipart(body, asset, attachment_id="0"):
     boundary = uuid.uuid4().hex
     content = json.dumps(body, ensure_ascii=False).encode()
     name = asset.name
+    subtype = EMOJI_TYPES[asset.suffix]
     payload = (
         f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\n'
         f'Content-Type: application/json\r\n\r\n'.encode()
         + content + b"\r\n"
         + (f'--{boundary}\r\nContent-Disposition: form-data; name="files[{attachment_id}]"; '
-           f'filename="{name}"\r\nContent-Type: image/png\r\n\r\n').encode()
+           f'filename="{name}"\r\nContent-Type: image/{subtype}\r\n\r\n').encode()
         + asset.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
     )
     return f"multipart/form-data; boundary={boundary}", payload

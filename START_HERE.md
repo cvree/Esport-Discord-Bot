@@ -36,6 +36,10 @@ Members can tap reactions in **Start Here → #pick-your-roles** or make their p
 
 Users can still use plain-text LFG, forums, native Events, polls, Discord reporting, CI Sync, and permanent voice rooms when DOLPHIN is offline.
 
+## Review the visual polish
+
+Run `src\python.bat -m src.builder preview --visual-polish` for the staged card, Staff Vc and RSVP permissions plan. Compare the local cards in [the preview](preview/index.html#channel-intros). After the owner approves the matching digest, run `src\python.bat -m src.builder apply --visual-polish --approval APPROVAL_CODE` and verify with `src\python.bat -m src.builder verify --visual-polish`. Restart the existing DOLPHIN runtime with `RUN_DOLPHIN.bat --sync` after approval to register `/rsvp` in staging. [RSVP posting and delivery](documentation/integrations.md#rsvp-reminders-and-animated-cards)
+
 ## Files to operate
 
 - [Server configuration](config/server.json) controls server, channels, roles, onboarding, rules, officer names and official links.

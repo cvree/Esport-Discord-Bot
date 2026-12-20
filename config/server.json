@@ -822,6 +822,12 @@
           ]
         },
         {
+          "key": "staff-vc",
+          "name": "Staff Vc",
+          "type": 2,
+          "policy": "staff-voice"
+        },
+        {
           "key": "officer-chat",
           "name": "officer-chat",
           "type": 0,

@@ -64,6 +64,7 @@ PRIVATE = {
     "tabletop-collaboration": EXEC | {"officer", "event-coordinator", "tabletop-games-club"},
     "esports-staff": ESPORTS_STAFF,
     "staff-announcements": ESPORTS_STAFF,
+    "staff-voice": ESPORTS_STAFF,
 }
 for _team in ("overwatch-team", "valorant-team", "marvel-rivals-team"):
     PRIVATE[_team] = EXEC | {"moderator", _team}
@@ -203,6 +204,10 @@ def overwrites(policy, ids, channel_type):
         if policy == "social":
             entries.append(role("social-feed", allow=bits("send", "embed", "attach")))
         return entries
+    if policy == "staff-voice":
+        return [role("everyone", deny=bits("view", "connect"))] + [
+            role(key, allow=bits("view", "connect", "speak")) for key in sorted(PRIVATE[policy])
+        ]
     if policy in PRIVATE:
         return [role("everyone", deny=bits("view"))] + [
             role(key, allow=bits("view", "send", "connect")) for key in sorted(PRIVATE[policy])

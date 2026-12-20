@@ -1,5 +1,7 @@
 # CSUCI Esports 2027 status
 
+Discord verified all 15 approved visual-polish writes on staging. The 13 edited posts resolve to Discord CDN image embeds, including four GIFs. **Staff Vc** is under **Officers and Staff** and denies view and connect to @everyone. DOLPHIN is online and `/rsvp` is registered in staging. The original guild icon was preserved. A member-client check and an end-to-end RSVP DM are still pending. `TEST_PROJECT.bat` passed all 55 tests. See [the local preview](preview/index.html#channel-intros).
+
 The rules and moderation build includes the campus Lab policies, updated Discord conduct rules, Moderator bans within Discord’s role hierarchy, a giveaway scam filter, and staff-only access for Archive/Extra. Review the scoped `--moderation-only` dry run before live deployment.
 
 **Start Here → #pick-your-roles** is live below **#welcome**. DOLPHIN seeded 20 reactions for games, events, and alerts. The old group-finding channel and notification role were removed, and Onboarding, the welcome post, and the FAQ now point members to the picker.
@@ -21,8 +23,8 @@ The 31 approved changes are live on staging. Instagram is the first social link,
 | Item | Status |
 | --- | --- |
 | Builder | The simulated build, rerun and interrupted-build recovery passed. Discord confirmed all 31 writes in the approved update and reported zero remaining changes. |
-| Local tests | 52 passed. See [the test report](preview/test-results.json). |
-| Artwork | 81 unique channel introductions, 24 club cards, 15 game and team graphics, 37 emoji files, five stickers and a recruitment poster. See [channel introductions](preview/index.html#channel-intros). |
+| Local tests | 55 passed. See [the test report](preview/test-results.json). |
+| Artwork | 82 unique channel introductions, 24 club cards, 15 game and team graphics, 37 emoji files, five stickers and a recruitment poster. See [channel introductions](preview/index.html#channel-intros). |
 | Website | Local link hub built. ciesports.com returned HTTP 200. |
 | Discord staging | Verified 54 project roles, 70 channels in 17 categories, six onboarding questions, and four AutoMod rules. The private Tabletop channel and Esports Staff role are live. Discord confirmed that the original icon was preserved. |
 | Member list | President, Officer, Members, and Bots are set to display separately. New members get Members from the existing identity question. The owner still needs to drag Members directly above Bots in Server Settings. |

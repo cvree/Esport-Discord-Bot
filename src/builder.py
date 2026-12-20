@@ -14,9 +14,9 @@ from urllib.parse import quote
 
 from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, ARCHIVE_STAFF, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
-                       ROOT, SNOWFLAKE, TICKET_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
+                       ROOT, SNOWFLAKE, TICKET_BOT, PRIVATE, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
-from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, channel_intro_posts, resource_embeds, resources
+from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, art_path, channel_intro_posts, resource_embeds, resources
 from src.role_picker import PICKER_KEY, PICKER_ROLE, panel_options
 from src.rest import APIError, Rest
 
@@ -26,6 +26,7 @@ LIVE = ROOT / ".local" / "live-plan.json"
 EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
+POLISH_LIVE = ROOT / ".local" / "visual-polish-plan.json"
 CHANNEL_INTROS_LIVE = ROOT / ".local" / "channel-intros-plan.json"
 COMMUNITY_LIVE = ROOT / ".local" / "community-plan.json"
 ROLE_PICKER_LIVE = ROOT / ".local" / "role-picker-plan.json"
@@ -45,10 +46,13 @@ STREAMCORD_POSTING = bits("view", "send", "embed", "attach", "external_emoji")
 MANUAL = ["Rules Screening", "Server Guide: point the lounge task to #lounge-info and show #socials in the channel list",
           "Moderator 2FA", "Raid alerts and security review", "Officer and roster role assignment",
           "Social feed authorization", "Mobile and non-admin acceptance"]
+POLISH_POSTS = ("welcome", PICKER_KEY, "join-the-club", "rules", "resources", "meet-the-crew",
+                "faq", *GAME_CHAT)
+RSVP_ACCESS = bits("view", "send", "embed", "history", "react")
 TYPE = {0: "text", 2: "voice", 4: "category", 5: "announcement", 15: "forum"}
 LEGACY_RESOURCE_EXCLUSIONS = {
     "esports-servers", "music-voice", "music-requests", "club-collaborating", "esports-staff",
-    "staff-meetings", "media-planning", "media-drafts", "club-photos",
+    "staff-meetings", "staff-vc", "media-planning", "media-drafts", "club-photos",
 }
 INVITE_PATTERN = r"(?i)(?:discord\.gg/|discord(?:app)?\.com/invite/)[a-z0-9-]+"
 GIVEAWAY_RULE = "CSUCI · Giveaway and reward scams"
@@ -227,6 +231,25 @@ def intro_channels(cfg, rows):
         text_channels = [row for row in rows if row.get("parent_id") == games["id"] and row["type"] == 0]
         matched.update({row["name"]: row for row in text_channels if row["name"] in GAME_CHAT})
     return matched
+
+
+def inspect_visual_polish(rest, cfg):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    matched = intro_channels(cfg, channels)
+    start = choose(channels, "Start Here", lambda row: row["type"] == 4)
+    if not start or any(matched.get(key, {}).get("parent_id") != start["id"]
+                        for key in POLISH_POSTS if key not in GAME_CHAT):
+        raise ValueError("The Start Here channels must match the reviewed staging layout.")
+    dolphin = cfg["dolphin_id"]
+    member = rest.request("GET", BASE + f"/members/{dolphin}")
+    if member["user"]["id"] != dolphin or not member["user"].get("bot"):
+        raise ValueError("The existing DOLPHIN app must be installed before the RSVP change.")
+    messages = {key: inspect_channel_messages(rest, matched[key], (key,))
+                for key in POLISH_POSTS if key in matched}
+    return {"guild": guild, "channels": channels, "messages": messages,
+            "roles": rest.request("GET", BASE + "/roles"),
+            "emojis": rest.request("GET", BASE + "/emojis")}
 
 
 def inspect_channel_intros(rest, cfg):
@@ -494,6 +517,11 @@ class Planner:
         if key == PICKER_KEY and (dolphin := self.cfg.get("dolphin_id")):
             desired["permission_overwrites"].append({"id": dolphin, "type": 1,
                                                        "allow": str(PICKER_BOT), "deny": "0"})
+        if key == "event-announcements" and found and (dolphin := self.cfg.get("dolphin_id")):
+            saved = next((row for row in found.get("permission_overwrites", [])
+                          if row["id"] == dolphin and row["type"] == 1), None)
+            if saved:
+                desired["permission_overwrites"].append(saved)
         if key == "socials" and found:
             direct_access = {"id": STREAMCORD, "type": 1, "allow": str(STREAMCORD_POSTING), "deny": "0"}
             installed = any((role.get("tags") or {}).get("bot_id") == STREAMCORD for role in self.s["roles"])
@@ -810,7 +838,7 @@ class Planner:
             title, _, graphic, links = spec
             cards = resource_embeds(self.cfg, key, spec)
             item = cards[0]
-            file = ROOT / "graphics" / "export" / f"{graphic}.png" if graphic else None
+            file = ROOT / "graphics" / "export" / art_path(graphic) if graphic else None
             if file:
                 item["image"] = {"url": f"attachment://{file.name}"}
             body = {"embeds": cards, "allowed_mentions": ALLOWED_MENTIONS,
@@ -840,6 +868,53 @@ class Planner:
                     body["attachments"] = [{"id": 0, "filename": file.name, "description": title}]
                 self.add(f"Post resource: {title}", "POST", route, body,
                          file=str(file.relative_to(ROOT)) if file else None, upload="message")
+
+    def build_visual_polish(self):
+        specs = channel_map(self.cfg)
+        rows = self.s["channels"]
+        matched = intro_channels(self.cfg, rows)
+        self.channels.update({key: row["id"] for key, row in matched.items()})
+        posts = channel_intro_posts(self.cfg)
+        missing = sorted(set(POLISH_POSTS) - matched.keys())
+        keys = [key for key in POLISH_POSTS if key in matched]
+        for key in keys:
+            references = LINK.findall(json.dumps(resource_embeds(self.cfg, key, posts[key])))
+            if set(references) - self.channels.keys():
+                raise ValueError(f"Some channel references in #{key} could not be verified.")
+        self.messages(keys, templates=posts)
+
+        staff = specs["staff-vc"]
+        parent = choose(rows, "Officers and Staff", lambda row: row["type"] == 4)
+        existing = choose(rows, staff["name"])
+        if not parent or (existing and (existing["type"] != 2 or existing.get("parent_id") != parent["id"])):
+            raise ValueError("Review the Officers and Staff category and any existing Staff Vc.")
+        for spec in self.cfg["roles"]:
+            if spec["key"] in PRIVATE[staff["policy"]]:
+                live_role = choose(self.s["roles"], spec["name"])
+                if not live_role:
+                    raise ValueError(f"Staff Vc needs the existing {spec['name']} role.")
+                self.roles[spec["key"]] = live_role["id"]
+        self.channel(staff, parent["id"])
+
+        event = matched["event-announcements"]
+        announcements = choose(rows, "Announcements", lambda row: row["type"] == 4)
+        if not announcements or event.get("parent_id") != announcements["id"]:
+            raise ValueError("Review the existing event announcements channel before granting RSVP access.")
+        dolphin = self.cfg["dolphin_id"]
+        current = next((entry for entry in event["permission_overwrites"]
+                        if entry["id"] == dolphin and entry["type"] == 1), {})
+        allow = int(current.get("allow", 0)) | RSVP_ACCESS
+        deny = int(current.get("deny", 0)) & ~RSVP_ACCESS
+        if (current.get("allow"), current.get("deny")) != (str(allow), str(deny)):
+            self.add("Allow DOLPHIN alone to post and seed RSVP reactions in #event-announcements",
+                     "PUT", f"/channels/{event['id']}/permissions/{dolphin}",
+                     {"type": 1, "allow": str(allow), "deny": str(deny)})
+        info = {"mode": "connected-visual-polish", "guild_id": GUILD, "icon_hash": self.s["guild"].get("icon"),
+                "actions": self.actions, "missing_public_channels": missing,
+                "activation": "After approval, restart the existing DOLPHIN runtime and sync the staging /rsvp command.",
+                "runtime_sha256": {file: hashlib.sha256((ROOT / file).read_bytes()).hexdigest()
+                                   for file in ("src/dolphin.py", "src/rsvp.py", "src/lfg.py")}}
+        return dict(info, approval=digest(info))
 
     def build_channel_intros(self):
         specs = channel_map(self.cfg)
@@ -921,7 +996,7 @@ class Planner:
         if flags & SUPPRESS_JOIN_NOTICES:
             self.add("Turn on join notices and their sticker reply button", "PATCH", BASE,
                      {"system_channel_flags": flags & ~SUPPRESS_JOIN_NOTICES})
-        for key in ("introductions", PICKER_KEY, "music-requests"):
+        for key in ("rules", "introductions", PICKER_KEY, "music-requests"):
             channel = find_channel(rows, specs[key])
             if key == PICKER_KEY and not channel:
                 continue
@@ -949,9 +1024,7 @@ class Planner:
         posts = channel_intro_posts(self.cfg)
         if PICKER_KEY not in self.channels:
             title, body, art, buttons = posts["welcome"]
-            body = body.replace("Tap reactions in [[pick-your-roles]] to pick your games and alerts. "
-                                "You can also change your choices in **Channels & Roles**.",
-                                "Choose your games and alerts in **Channels & Roles**.")
+            body = body.replace("in [[pick-your-roles]]", "in **Channels & Roles**")
             posts["welcome"] = (title, body, art, buttons)
         self.messages(["welcome", "general", "music-requests", *(key for key, _ in voice)], templates=posts)
         info = {"mode": "connected-community-update", "guild_id": GUILD, "icon_hash": guild.get("icon"),
@@ -1035,7 +1108,7 @@ class Planner:
     def build_moderation_update(self):
         rows, live_roles = self.s["channels"], self.s["roles"]
         specs = channel_map(self.cfg)
-        for key in ("rules", "moderation-alerts", "event-announcements", "music-requests", "music-voice"):
+        for key in ("rules", "report-a-problem", "moderation-alerts", "event-announcements", "music-requests", "music-voice"):
             channel = find_channel(rows, specs[key])
             if channel is not None:
                 self.channels[key] = channel["id"]
@@ -1152,7 +1225,7 @@ LINK = re.compile(r"\[\[([a-z0-9-]+)\]\]")
 
 
 def resource_signature(body, file_hash, channels):
-    linked = {key for item in body["embeds"] for key in LINK.findall(item.get("description", ""))}
+    linked = set(LINK.findall(json.dumps(body["embeds"])))
     return digest([body, file_hash, {key: channels[key] for key in linked}])[:18]
 
 
@@ -1250,6 +1323,8 @@ def main():
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--visual-polish", action="store_true",
+                       help="Review Start Here, public game cards, Staff Vc, and RSVP bot access.")
     scope.add_argument("--emojis-only", action="store_true",
                        help="Only upload the supplied emojis and update the game picker icons.")
     scope.add_argument("--support-only", action="store_true",
@@ -1269,7 +1344,7 @@ def main():
     args = parser.parse_args()
     cfg = load_config()
     scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
-                  args.community_only, args.role_picker_only, args.moderation_only))
+                  args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1281,17 +1356,19 @@ def main():
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
     dolphin_setup = ROOT / ".local/dolphin.json"
-    if (not scoped or args.support_only or args.role_picker_only) and dolphin_setup.exists():
+    if (not scoped or args.support_only or args.role_picker_only or args.visual_polish) and dolphin_setup.exists():
         dolphin = read_json(dolphin_setup)["application_id"]
         if dolphin == BUILDER or not SNOWFLAKE.fullmatch(dolphin):
             raise ValueError("Check the saved DOLPHIN application ID before applying channel permissions.")
         cfg["dolphin_id"] = dolphin
-    if (args.support_only or args.role_picker_only) and "dolphin_id" not in cfg:
+    if (args.support_only or args.role_picker_only or args.visual_polish) and "dolphin_id" not in cfg:
         raise ValueError("Connect DOLPHIN before deploying its channel.")
     token = load_token("builder")
     reader = Rest(token)
     live_file, read_snapshot = LIVE, inspect
-    if args.support_only:
+    if args.visual_polish:
+        live_file, read_snapshot = POLISH_LIVE, inspect_visual_polish
+    elif args.support_only:
         live_file, read_snapshot = SUPPORT_LIVE, inspect_support
     elif args.emojis_only:
         live_file, read_snapshot = EMOJI_LIVE, inspect_emojis
@@ -1307,6 +1384,8 @@ def main():
         live_file, read_snapshot = MODERATION_LIVE, inspect_moderation
 
     def make_plan(planner):
+        if args.visual_polish:
+            return planner.build_visual_polish()
         if args.moderation_only:
             return planner.build_moderation_update()
         if args.role_picker_only:
