@@ -45,16 +45,15 @@ class NoRedirect(HTTPRedirectHandler):
 def multipart(body, asset, attachment_id="0"):
     boundary = uuid.uuid4().hex
     content = json.dumps(body, ensure_ascii=False).encode()
-    name = asset.name
-    content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
-    payload = (
-        f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\n'
-        f'Content-Type: application/json\r\n\r\n'.encode()
-        + content + b"\r\n"
-        + (f'--{boundary}\r\nContent-Disposition: form-data; name="files[{attachment_id}]"; '
-           f'filename="{name}"\r\nContent-Type: {content_type}\r\n\r\n').encode()
-        + asset.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
-    )
+    payload = (f'--{boundary}\r\nContent-Disposition: form-data; name="payload_json"\r\n'
+               'Content-Type: application/json\r\n\r\n').encode() + content + b"\r\n"
+    assets = asset if isinstance(asset, list) else [asset]
+    for index, path in enumerate(assets, int(attachment_id)):
+        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        payload += (f'--{boundary}\r\nContent-Disposition: form-data; name="files[{index}]"; '
+                    f'filename="{path.name}"\r\nContent-Type: {mime}\r\n\r\n').encode()
+        payload += path.read_bytes() + b"\r\n"
+    payload += f"--{boundary}--\r\n".encode()
     return f"multipart/form-data; boundary={boundary}", payload
 
 

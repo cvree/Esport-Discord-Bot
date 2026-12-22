@@ -7,7 +7,7 @@ from PIL import Image
 
 from graphics.source.channel_intros import catalog, game_screenshot, illustration
 from src.model import ROOT, LOGO, PRIVATE, emoji_assets, load_config, read_json
-from src.resources import GAME_CHAT, GAME_MARKS, art_path, channel_intro, resources
+from src.resources import GAME_CHAT, GAME_MARKS, ROSTER_STYLES, ROSTER_TEAMS, art_path, channel_intro, resources
 
 
 def page(title, body, css):
@@ -115,6 +115,13 @@ def dashboard(cfg):
                          for key, title in [("team-servers", "Team Servers"), ("team-games", "Competitive Teams"),
                                             *((game["role"], game["name"]) for game in cfg["games"])])
     published_resources = resources(cfg)
+    spotlights = []
+    for team, title in ROSTER_TEAMS.items():
+        game, _, server = ROSTER_STYLES[team]
+        icon = GAME_MARKS[game][0]
+        spotlights.append(f'<article><img class="game-art game-screenshot" src="../link-hub/media/{game}.webp" '
+                          f'alt=""><div><h3><img src="../emojis/{icon}.png" width="30" height="30" alt="">'
+                          f'{esc(title)}</h3><p>Team Discord · {esc(server)}</p></div></article>')
     channel_cards = []
     for category in cfg["categories"]:
         thumbnails = []
@@ -161,6 +168,10 @@ def dashboard(cfg):
 <main class="wrap" id="main"><section class="hero"><div><h1>Discord<br>Preview</h1>
 <div class="nav">{link("../link-hub/index.html","Open link hub","button")}{link("offline-plan.json","Read offline plan","pill")}</div>
 </div><img src="../stickers/dolphin_welcome.png" alt="Smiling blue dolphin mascot" width="320" height="320"></section>
+<section id="teams"><h2>Find your CSUCI esports team</h2>
+<p>In Discord, open <strong>#esports-servers</strong> to join your team, <strong>#team-information</strong> to meet the players, or <strong>#tryouts</strong> for openings.</p>
+<div class="hub-games">{''.join(spotlights)}</div><p>{link(cfg['links']['club'], "Visit the club website", "pill")}</p>
+<h3>On the bulletin board</h3><p>Meet our friends at CI Tabletop Games Club. Ask an esports officer in <strong>#get-help</strong> for their Discord invite.</p></section>
 <section id="server"><h2>Server architecture</h2><div class="split"><div>{sections}</div>
 <div><h3>Onboarding questions</h3>{questions}<h3>Role hierarchy</h3><ul class="clean scroll">{''.join(roles)}</ul></div></div></section>
 <section id="art"><h2>Graphics gallery</h2><ul class="clean palette">{palette}</ul>

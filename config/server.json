@@ -799,27 +799,6 @@
       ]
     },
     {
-      "key": "community-activities",
-      "name": "Community Activities",
-      "policy": "talk",
-      "channels": [
-        {
-          "key": "bot-commands",
-          "name": "bot-commands",
-          "type": 0,
-          "policy": "talk",
-          "topic": "DOLPHIN commands and bot activities."
-        },
-        {
-          "key": "trivia",
-          "name": "trivia",
-          "type": 0,
-          "policy": "talk",
-          "topic": "Post a gaming trivia question or play with DOLPHIN."
-        }
-      ]
-    },
-    {
       "key": "support",
       "name": "Support",
       "policy": "talk",
@@ -891,6 +870,20 @@
           "type": 0,
           "policy": "competitive",
           "topic": "Captains’ coordination for official teams."
+        }
+      ]
+    },
+    {
+      "key": "staff-moderation",
+      "name": "Staff Moderation",
+      "policy": "staff-moderation",
+      "channels": [
+        {
+          "key": "moderation-alerts",
+          "name": "moderation-alerts",
+          "type": 0,
+          "policy": "moderation",
+          "topic": "Private AutoMod alerts."
         },
         {
           "key": "club-help-alerts",
@@ -900,11 +893,18 @@
           "topic": "Officer applications and suggestions submitted privately to DOLPHIN."
         },
         {
-          "key": "moderation-alerts",
-          "name": "moderation-alerts",
+          "key": "moderation-logs",
+          "name": "moderation-logs",
           "type": 0,
           "policy": "moderation",
-          "topic": "Private AutoMod alerts."
+          "topic": "Minimal operational moderation records."
+        },
+        {
+          "key": "bot-management",
+          "name": "bot-management",
+          "type": 0,
+          "policy": "executive",
+          "topic": "Deployment notes and bot permissions."
         }
       ]
     },
@@ -926,14 +926,7 @@
           "type": 0,
           "policy": "tabletop-collaboration",
           "topic": "Private planning with Tabletop Games Club officers for shared events and projects."
-        }
-      ]
-    },
-    {
-      "key": "esports-staff-category",
-      "name": "Esports Staff",
-      "policy": "esports-staff",
-      "channels": [
+        },
         {
           "key": "esports-staff",
           "name": "esports-staff",
@@ -1040,20 +1033,6 @@
           "type": 0,
           "policy": "executive",
           "topic": "Discuss workflows. Student records stay in CI Sync."
-        },
-        {
-          "key": "moderation-logs",
-          "name": "moderation-logs",
-          "type": 0,
-          "policy": "moderation",
-          "topic": "Minimal operational moderation records."
-        },
-        {
-          "key": "bot-management",
-          "name": "bot-management",
-          "type": 0,
-          "policy": "executive",
-          "topic": "Deployment notes and bot permissions."
         }
       ],
       "previous_name": "Archive"

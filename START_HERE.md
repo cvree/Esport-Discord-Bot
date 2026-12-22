@@ -52,6 +52,8 @@ The `--media-volunteers` scope uses the existing private **#media-assets** chann
 
 Run `src\python.bat -m src.builder preview --competitive-rosters` to review the two existing posts in **#meet-the-crew** and **#team-information**. The roster uses the approved local team lineups and displays the two groups in each team's own card. Dry runs use roster slots and verify the lineup fingerprint. After approval, use the same scope with `apply --approval APPROVAL_CODE` and `verify`. [Discord embed limits](https://docs.discord.com/developers/resources/message#embed-limits)
 
+Use `src\python.bat -m src.builder preview --join-the-club` for the separate Join the Club post. Its two team buttons use the same approved local invite file as Resources. The internal **#esports-servers** link is available in the offline design. After approval, apply and verify with `--join-the-club`.
+
 ## Files to operate
 
 - [Server configuration](config/server.json) controls server, channels, roles, onboarding, rules, officer names and official links.

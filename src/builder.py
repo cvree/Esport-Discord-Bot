@@ -5,6 +5,7 @@ import base64
 from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime, UTC
+from functools import partial
 import hashlib
 import json
 from pathlib import Path
@@ -14,10 +15,10 @@ from urllib.parse import quote
 
 from src.credentials import load_token
 from src.model import (ALLOWED_MENTIONS, ARCHIVE_STAFF, BUILDER, EMOJI_TYPES, EVERYONE, GUILD, LOGO, P, PICKER_BOT, ROLE_BITS,
-                       ROOT, SNOWFLAKE, TICKET_BOT, PRIVATE, VOLUNTEER_BOT, bits, channel_map, digest, emoji_assets, load_config, overwrites,
+                       ROOT, SNOWFLAKE, TICKET_BOT, PRIVATE, VOLUNTEER_BOT, POST, bits, channel_map, digest, emoji_assets, load_config, overwrites,
                        read_json, save_json)
 from src.media_library import LIBRARY, MARKER as MEDIA_MARKER, load_library
-from src.resources import COMMUNITY_POSTS, GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, TEAM_SERVERS, art_path, channel_intro_posts, resource_embeds, resources
+from src.resources import COMMUNITY_POSTS, GAME_CHAT, GAME_MARKS, ROSTER_TEAMS, ROSTER_STYLES, TEAM_SERVERS, TEAM_SHOWCASES, art_path, channel_intro_posts, resource_embeds, resources
 from src.role_picker import PICKER_KEY, PICKER_ROLE, panel_options
 from src.rest import APIError, Rest
 from src.volunteers import ALERTS, INTERESTS
@@ -29,6 +30,8 @@ EMOJI_LIVE = ROOT / ".local" / "emoji-plan.json"
 SUPPORT_LIVE = ROOT / ".local" / "support-plan.json"
 PRESENTATION_LIVE = ROOT / ".local" / "presentation-plan.json"
 MEDIA_VOLUNTEERS_LIVE = ROOT / ".local" / "media-volunteers-plan.json"
+STAFF_STRUCTURE_LIVE = ROOT / ".local" / "staff-structure-plan.json"
+JOIN_LIVE = ROOT / ".local" / "join-the-club-plan.json"
 COMPETITIVE_LIVE = ROOT / ".local" / "competitive-rosters-plan.json"
 COPY_LIVE = ROOT / ".local" / "channel-copy-plan.json"
 POLISH_LIVE = ROOT / ".local" / "visual-polish-plan.json"
@@ -39,6 +42,8 @@ MODERATION_LIVE = ROOT / ".local" / "moderation-plan.json"
 JOCKIE_MUSIC = "411916947773587456"
 WELCOME_SWAP = "welcome-channel-swap"
 SUPPRESS_JOIN_NOTICES = (1 << 0) | (1 << 3)
+STAFF_MODERATION_CHANNELS = ("moderation-alerts", "club-help-alerts", "moderation-logs", "bot-management")
+RETIRED_ACTIVITIES = ("bot-commands", "trivia")
 PRESENTATION_RESOURCES = ("esports-servers", "team-information", "staff-announcements")
 PRESENTATION_PROMPTS = {"What games are you interested in?", "More games",
                         "What brings you to CSUCI Esports?", "What updates would you like?"}
@@ -53,7 +58,8 @@ MANUAL = ["Rules Screening", "Server Guide: point the lounge task to #lounge-inf
           "Social feed authorization", "Mobile and non-admin acceptance"]
 POLISH_POSTS = ("welcome", PICKER_KEY, "join-the-club", "rules", "resources", "meet-the-crew",
                 "faq", *GAME_CHAT)
-COMPETITIVE_POSTS = ("meet-the-crew", "team-information")
+JOIN_POSTS = ("join-the-club",)
+COMPETITIVE_POSTS = ("meet-the-crew", "team-information", "resources", "esports-servers", "bulletin-board")
 COPY_POSTS = ("resources", "meet-the-crew", *COMMUNITY_POSTS, *GAME_CHAT)
 RSVP_ACCESS = bits("view", "send", "embed", "history", "react")
 TYPE = {0: "text", 2: "voice", 4: "category", 5: "announcement", 15: "forum"}
@@ -78,7 +84,7 @@ def load_team_invites(path=TEAM_INVITES):
     if not path.is_file():
         raise ValueError("Save the two team links in .local/team-invites.json before a connected run.")
     invites = read_json(path)
-    if (not isinstance(invites, dict) or set(invites) != TEAM_SERVERS.keys()
+    if (not isinstance(invites, dict) or not TEAM_SERVERS.keys() <= invites.keys() <= (TEAM_SERVERS.keys() | {"tabletop"})
             or any(not isinstance(url, str) or not re.fullmatch(r"https://discord\.gg/[A-Za-z0-9-]+", url)
                    for url in invites.values())):
         raise ValueError("Use the two approved discord.gg links in .local/team-invites.json.")
@@ -260,11 +266,43 @@ def intro_channels(cfg, rows):
     return matched
 
 
-def inspect_competitive_rosters(rest, cfg):
+def inspect_staff_structure(rest, cfg):
     guild = inspect_guild(rest, cfg)
     channels = rest.request("GET", BASE + "/channels")
-    return {"guild": guild, "channels": channels,
-            "messages": inspect_messages(rest, cfg, channels, COMPETITIVE_POSTS)}
+    roles = rest.request("GET", BASE + "/roles")
+    live_names = {row["name"]: row for row in channels}
+    active = rest.request("GET", BASE + "/threads/active")["threads"]
+    retired = {}
+    for key in RETIRED_ACTIVITIES:
+        if key not in live_names:
+            continue
+        channel = live_names[key]
+        cid = channel["id"]
+        if (any(thread["parent_id"] == cid for thread in active)
+                or rest.request("GET", f"/channels/{cid}/threads/archived/public?limit=2")["threads"]
+                or rest.request("GET", f"/channels/{cid}/threads/archived/private?limit=2")["threads"]):
+            raise ValueError(f"Review the threads in #{key} before deleting it.")
+        messages = rest.request("GET", f"/channels/{cid}/messages?limit=100")
+        if len(messages) == 100:
+            raise ValueError(f"Review the history in #{key} before deleting it.")
+        retired[key] = {"messages": len(messages),
+                        "member_messages": sum(not m["author"].get("bot", False) for m in messages),
+                        "latest": messages[0]["id"] if messages else None}
+    jockie_roles = rest.request("GET", BASE + f"/members/{JOCKIE_MUSIC}")["roles"] if jockie_installed(rest) else []
+    builder = rest.request("GET", BASE + f"/members/{BUILDER}")
+    return {"guild": guild, "channels": channels, "roles": roles, "retired": retired,
+            "jockie_roles": jockie_roles,
+            "builder_role_rank": max((role_rank(r) for r in roles if r["id"] in builder["roles"]), default=(0, 0)),
+            "onboarding": rest.request("GET", BASE + "/onboarding"),
+            "widget": rest.request("GET", BASE + "/widget"),
+            "automod_count": sum(rule["enabled"] for rule in rest.request("GET", BASE + "/auto-moderation/rules"))}
+
+
+def inspect_resource_update(rest, cfg, keys):
+    guild = inspect_guild(rest, cfg)
+    channels = rest.request("GET", BASE + "/channels")
+    return {"guild": guild, "channels": channels, "messages": inspect_messages(rest, cfg, channels, keys),
+            "emojis": rest.request("GET", BASE + "/emojis")}
 
 
 def inspect_media_volunteers(rest, cfg):
@@ -304,7 +342,7 @@ def inspect_channel_copy(rest, cfg):
     guild = inspect_guild(rest, cfg)
     channels = rest.request("GET", BASE + "/channels")
     matched = intro_channels(cfg, channels)
-    return {"guild": guild, "channels": channels,
+    return {"guild": guild, "channels": channels, "emojis": rest.request("GET", BASE + "/emojis"),
             "messages": {key: inspect_channel_messages(rest, matched[key], (key,))
                          for key in COPY_POSTS if key in matched}}
 
@@ -922,17 +960,20 @@ class Planner:
             cards = resource_embeds(display_cfg, key, spec)
             item = cards[0]
             file = ROOT / "graphics" / "export" / art_path(graphic) if graphic else None
-            if file:
-                image = {"url": f"attachment://{file.name}"}
-                if key == "team-information" and len(cards) > 1:
-                    cards.append({"image": image})
-                else:
-                    item["image"] = image
+            gallery = {}
+            if key in TEAM_SHOWCASES:
+                file = None
+                for game, _, _ in ROSTER_STYLES.values():
+                    path = Path("graphics/source/game-screenshots") / f"{game}.webp"
+                    gallery[path.as_posix()] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+            elif file:
+                item["image"] = {"url": f"attachment://{file.name}"}
             invite_refs = invite_references(self.cfg.get("team_invites", {}))
             ordinary = [(name, url) for name, url in links if url not in invite_refs]
             team_links = [(name, invite_refs[url]) for name, url in links if url in invite_refs]
             rows = []
-            for group in (ordinary, team_links):
+            groups = (team_links, ordinary) if key == "resources" else (ordinary, team_links)
+            for group in groups:
                 for offset in range(0, len(group), 5):
                     rows.append({"type": 1, "components": [
                         {"type": 2, "style": 5, "label": name, "url": url}
@@ -940,7 +981,9 @@ class Planner:
                     ]})
             body = {"embeds": cards, "allowed_mentions": ALLOWED_MENTIONS, "components": rows}
             file_hash = hashlib.sha256(file.read_bytes()).hexdigest() if file else None
-            signature = resource_signature(body, file_hash, self.channels)
+            attachments = ([{"id": i, "filename": Path(path).name} for i, path in enumerate(gallery)]
+                           if gallery else [{"id": 0, "filename": file.name, "description": title}] if file else [])
+            signature = resource_signature(body, gallery or file_hash, self.channels)
             # The original release signed every channel ID. Keep its unchanged posts intact.
             legacy_ids = {k: v for k, v in self.channels.items() if k not in LEGACY_RESOURCE_EXCLUSIONS}
             legacy_signature = digest([body, file_hash, legacy_ids])[:18]
@@ -955,23 +998,162 @@ class Planner:
                 published_links = [(button.get("label"), button.get("url"))
                                    for row in old.get("components", []) for button in row["components"]]
                 current_footer = any(e.get("footer") in (item["footer"], legacy_footer) for e in old["embeds"])
-                if not current_footer or (team_links and published_links != ordinary + [
-                        (name, url) for name, url in links if url in invite_refs]):
-                    body["attachments"] = [{"id": 0, "filename": file.name, "description": title}] if file else []
-                    self.add(f"Update resource: {title}", "PATCH", route + f"/{old['id']}", body,
-                             file=str(file.relative_to(ROOT)) if file else None, upload="message")
+                expected_links = [(name, url) for name, url in links]
+                if current_footer and (not team_links or published_links == expected_links):
+                    continue
+                method = "PATCH"
+                route += f"/{old['id']}"
             else:
+                method = "POST"
                 body.update(nonce=signature, enforce_nonce=True)
-                if file:
-                    body["attachments"] = [{"id": 0, "filename": file.name, "description": title}]
-                self.add(f"Post resource: {title}", "POST", route, body,
-                         file=str(file.relative_to(ROOT)) if file else None, upload="message")
+            body["attachments"] = attachments
+            verb = "Update" if messages else "Post"
+            self.add(f"{verb} resource: {title}", method, route, body,
+                     file=str(file.relative_to(ROOT)) if file else None, upload="message")
+            if gallery:
+                self.actions[-1].update(gallery=gallery, upload="message")
+
+    def build_staff_structure(self):
+        rows = self.s["channels"]
+        by_name = {row["name"]: row for row in rows}
+        specs = channel_map(self.cfg)
+        matched = intro_channels(self.cfg, rows)
+        for spec in self.cfg["roles"]:
+            if role := choose(self.s["roles"], spec["name"]):
+                self.roles[spec["key"]] = role["id"]
+        for key in ("esports-staff", "community-polls", "club-photos", *STAFF_MODERATION_CHANNELS):
+            if key not in matched:
+                raise ValueError(f"Find the existing #{key} before moving or protecting it.")
+        officers = choose(rows, "Officers and Staff", lambda row: row["type"] == 4)
+        collaboration = choose(rows, "Club Collaboration", lambda row: row["type"] == 4)
+        media = choose(rows, "Media Making", lambda row: row["type"] == 4)
+        if not officers or not collaboration or not media:
+            raise ValueError("Verify the existing staff and media categories before reorganizing them.")
+        category = next(c for c in self.cfg["categories"] if c["key"] == "staff-moderation")
+        self.channel(dict(category, type=4))
+        moderation = self.categories["staff-moderation"]
+
+        move_groups = ((moderation, STAFF_MODERATION_CHANNELS, "Move alert channels, moderation logs and bot management"),
+                       (collaboration["id"], ("esports-staff",), "Move #esports-staff into Club Collaboration"))
+        for destination, keys, label in move_groups:
+            moves = [{"id": matched[key]["id"], "parent_id": destination, "lock_permissions": False}
+                     for key in keys if matched[key].get("parent_id") != destination]
+            if moves:
+                self.add(label, "PATCH", BASE + "/channels", moves)
+
+        # The photo channel was visible in Community and referenced in Onboarding.
+        photos = matched["club-photos"]
+        onboarding = self.s["onboarding"]
+        onboarding_desired = onboarding_settings(onboarding)
+        onboarding_desired["default_channel_ids"] = [cid for cid in onboarding["default_channel_ids"]
+                                                     if cid != photos["id"]]
+        defaults = onboarding_desired["default_channel_ids"]
+        for prompt in onboarding_desired["prompts"]:
+            for option in prompt["options"]:
+                if photos["id"] in option["channel_ids"]:
+                    option["channel_ids"].remove(photos["id"])
+                    if not (option["channel_ids"] or option["role_ids"]):
+                        option["channel_ids"] = [matched["general"]["id"]]
+        if normalize_onboarding(onboarding) != normalize_onboarding(onboarding_desired):
+            visible = [c for c in rows if c["id"] in defaults]
+            def writable(channel):
+                deny = next((int(ow["deny"]) for ow in channel.get("permission_overwrites", [])
+                             if ow["id"] == GUILD and ow["type"] == 0), 0)
+                return channel["type"] in (0, 5) and not (deny & bits("view", "send"))
+            if len(visible) < 7 or sum(map(writable, visible)) < 5:
+                raise ValueError("Review the remaining public onboarding defaults before making #club-photos private.")
+            self.add("Remove the staff photo channel from new-member onboarding", "PUT", BASE + "/onboarding",
+                     onboarding_desired)
+        self.channel(specs["club-photos"], media["id"])
+        polls = matched["community-polls"]
+        staff = {self.roles[key] for key in ARCHIVE_STAFF}
+        existing = polls["permission_overwrites"]
+        desired = archive_overwrites(existing, staff, grant_staff=True)
+        if {ow["id"]: ow for ow in desired} != {ow["id"]: ow for ow in existing}:
+            self.add("Keep #community-polls private to Archive/Extra staff", "PATCH", f"/channels/{polls['id']}",
+                     {"permission_overwrites": desired})
+
+        for key, spec in specs.items():
+            if spec["policy"] not in ("read", "social") or key not in matched or spec["type"] == 2:
+                continue
+            channel = matched[key]
+            overwrites_live = channel.get("permission_overwrites", [])
+            default = next((ow for ow in overwrites_live if ow["id"] == GUILD and ow["type"] == 0),
+                           {"allow": "0", "deny": "0"})
+            write = POST & ~P["react"]
+            allow = int(default["allow"]) & ~write
+            deny = (int(default["deny"]) | write) & ~P["react"]
+            if (default["allow"], default["deny"]) != (str(allow), str(deny)):
+                self.add(f"Allow reactions and keep publishing restricted in #{channel['name']}", "PUT",
+                         f"/channels/{channel['id']}/permissions/{GUILD}",
+                         {"type": 0, "allow": str(allow), "deny": str(deny)})
+
+        retired_categories = []
+        for name, approved_children in (("Community Activities", RETIRED_ACTIVITIES),
+                                        ("Esports Staff", ("esports-staff",))):
+            parent = choose(rows, name, lambda row: row["type"] == 4)
+            if parent:
+                unknown = [row for row in rows if row.get("parent_id") == parent["id"]
+                           and row["name"] not in approved_children]
+                if unknown:
+                    raise ValueError(f"Review the remaining channels in {name} before removing that category.")
+                retired_categories.append(parent)
+        active_onboarding = set(defaults) | {cid for prompt in onboarding_desired["prompts"]
+                                             for option in prompt["options"] for cid in option["channel_ids"]}
+        for key in RETIRED_ACTIVITIES:
+            if key not in by_name:
+                continue
+            channel = by_name[key]
+            parent = by_name.get("Community Activities", {})
+            if channel["type"] != 0 or channel.get("parent_id") != parent.get("id") or channel["id"] in active_onboarding:
+                raise ValueError(f"Verify the location and onboarding references for #{key} before removing it.")
+            history = self.s["retired"][key]
+            self.add(f"Delete #{key} and {history['messages']} message(s)", "DELETE", f"/channels/{channel['id']}", None)
+            self.actions[-1]["retired_history"] = history
+        for parent in retired_categories:
+            self.add(f"Remove empty {parent['name']} category", "DELETE", f"/channels/{parent['id']}", None)
+            self.actions[-1]["empty_category"] = parent["id"]
+        closing = {parent["id"] for parent in retired_categories}
+        visible_order = [row["id"] for row in sorted(rows, key=lambda c: (c["position"], int(c["id"])))
+                         if row["type"] == 4 and row["id"] not in closing]
+        preferred_order = [cid for cid in visible_order if cid != moderation]
+        preferred_order.insert(preferred_order.index(officers["id"]) + 1, moderation)
+        if visible_order != preferred_order:
+            self.add("Place Staff Moderation below Officers and Staff", "PATCH", BASE + "/channels",
+                     [{"id": cid, "position": position} for position, cid in enumerate(preferred_order)])
+
+        self.channels.update({key: ch["id"] for key, ch in matched.items()})
+        self.restrict_jockie_administrator()
+        info = {"mode": "connected-staff-structure", "guild_id": GUILD, "icon_hash": self.s["guild"].get("icon"),
+                "actions": self.actions, "retired_channel_history": self.s["retired"],
+                "join_safety": {"verification_level": self.s["guild"]["verification_level"],
+                                "rules_screening": "MEMBER_VERIFICATION_GATE_ENABLED" in self.s["guild"]["features"],
+                                "onboarding": onboarding["enabled"], "public_widget": self.s["widget"]["enabled"],
+                                "enabled_automod_rules": self.s["automod_count"]}}
+        return dict(info, approval=digest(info))
+
+    def build_join_the_club(self):
+        rows = self.s["channels"]
+        matched = intro_channels(self.cfg, rows)
+        sections = (("Start Here", JOIN_POSTS),
+                    ("Competitive Esports", ("team-information", "tryouts", "esports-servers")))
+        for name, keys in sections:
+            parent = choose(rows, name, lambda row: row["type"] == 4)
+            if not parent or any(matched.get(key, {}).get("parent_id") != parent["id"] for key in keys):
+                raise ValueError(f"Verify the existing {name} channels before updating the club post.")
+        if len(self.s["messages"].get("join-the-club", [])) != 1:
+            raise ValueError("Verify the existing #join-the-club resource before editing it.")
+        self.channels.update({key: channel["id"] for key, channel in matched.items()})
+        self.messages(JOIN_POSTS)
+        info = {"mode": "connected-join-the-club", "guild_id": GUILD,
+                "icon_hash": self.s["guild"].get("icon"), "actions": self.actions}
+        return dict(info, approval=digest(info))
 
     def build_competitive_rosters(self):
         matched = intro_channels(self.cfg, self.s["channels"])
         for category_name, keys in (("Start Here", ("meet-the-crew",)),
                                     ("Competitive Esports", ("team-information", "esports-servers",
-                                                             "tryouts", "match-schedules"))):
+                                                             "tryouts"))):
             parent = choose(self.s["channels"], category_name, lambda row: row["type"] == 4)
             if not parent or any(matched.get(key, {}).get("parent_id") != parent["id"] for key in keys):
                 raise ValueError(f"Verify the existing {category_name} channels before updating the roster.")
@@ -1339,6 +1521,26 @@ class Planner:
                 "activation": "Restart DOLPHIN to publish and seed the game and alert reaction panels."}
         return dict(info, approval=digest(info))
 
+    def restrict_jockie_administrator(self):
+        for role in self.s["roles"]:
+            if role["id"] not in self.s["jockie_roles"] or (role.get("tags") or {}).get("bot_id") != JOCKIE_MUSIC:
+                continue
+            permissions = int(role["permissions"])
+            if permissions & P["admin"]:
+                highest = self.s.get("builder_role_rank")
+                if highest is not None and highest <= role_rank(role):
+                    raise ValueError("The staging builder must be above Jockie Music to remove Administrator.")
+                for key in ("music-voice", "music-requests"):
+                    cid = self.channels[key]
+                    row = next(channel for channel in self.s["channels"] if channel["id"] == cid)
+                    access = jockie_member_overwrite(key, row["type"])
+                    if access not in row["permission_overwrites"]:
+                        self.add(f"Keep Jockie Music working in {row['name']}", "PUT",
+                                 f"/channels/{cid}/permissions/{JOCKIE_MUSIC}",
+                                 {field: value for field, value in access.items() if field != "id"})
+                self.add("Remove Jockie Music’s Administrator access to private channels", "PATCH", BASE + f"/roles/{role['id']}",
+                         {"permissions": str(permissions & ~P["admin"])})
+
     def build_moderation_update(self):
         rows, live_roles = self.s["channels"], self.s["roles"]
         specs = channel_map(self.cfg)
@@ -1373,21 +1575,7 @@ class Planner:
                 self.add(f"Restrict {row['name']} to staff and moderators", "PATCH", f"/channels/{row['id']}",
                          {"permission_overwrites": desired})
 
-        for role in live_roles:
-            if role["id"] not in self.s["jockie_roles"] or (role.get("tags") or {}).get("bot_id") != JOCKIE_MUSIC:
-                continue
-            permissions = int(role["permissions"])
-            if permissions & P["admin"]:
-                for key in ("music-voice", "music-requests"):
-                    cid = self.channels[key]
-                    row = next(channel for channel in rows if channel["id"] == cid)
-                    access = jockie_member_overwrite(key, row["type"])
-                    if access not in row["permission_overwrites"]:
-                        self.add(f"Keep Jockie Music working in {row['name']}", "PUT",
-                                 f"/channels/{cid}/permissions/{JOCKIE_MUSIC}",
-                                 {field: value for field, value in access.items() if field != "id"})
-                self.add("Remove Jockie Music’s Administrator access to private channels", "PATCH", BASE + f"/roles/{role['id']}",
-                         {"permissions": str(permissions & ~P["admin"])})
+        self.restrict_jockie_administrator()
         info = {"mode": "connected-moderation-update", "guild_id": GUILD,
                 "icon_hash": self.s["guild"].get("icon"), "actions": self.actions}
         return dict(info, approval=digest(info))
@@ -1486,6 +1674,11 @@ def execute(plan, planner, rest, *, deferred_colors=None):
         upload = action.get("upload")
         if file and hashlib.sha256(file.read_bytes()).hexdigest() != action["sha256"]:
             raise ValueError("An asset changed after the live dry run.")
+        if gallery := action.get("gallery"):
+            file = [ROOT / path for path in gallery]
+            if any(hashlib.sha256(path.read_bytes()).hexdigest() != expected
+                   for path, expected in zip(file, gallery.values())):
+                raise ValueError("Game artwork changed after the live dry run.")
         if scope := action.get("role_scope"):
             service = substitute(scope["service"], ids, planner.channels)
             eligible = substitute(scope["eligible"], ids, planner.channels)
@@ -1505,11 +1698,11 @@ def execute(plan, planner, rest, *, deferred_colors=None):
             template.pop("attachments", None)
             template["embeds"] = [dict(embed) for embed in template["embeds"]]
             template["embeds"][0].pop("footer", None)
-            if "description" in template["embeds"][0]:
-                description = template["embeds"][0]["description"]
-                template["embeds"][0]["description"] = POINTER.sub(lambda m: ids[m.group(0)], description)
+            for card in template["embeds"]:
+                if "description" in card:
+                    card["description"] = POINTER.sub(lambda m: ids[m.group(0)], card["description"])
             rendered_ids = {k: ids.get(v, v) for k, v in planner.channels.items()}
-            signature = resource_signature(template, action.get("sha256"), rendered_ids)
+            signature = resource_signature(template, action.get("gallery") or action.get("sha256"), rendered_ids)
             item["footer"]["text"] = old.rsplit(" · ", 1)[0] + " · " + signature
             if "nonce" in body:
                 body["nonce"] = signature
@@ -1523,6 +1716,13 @@ def execute(plan, planner, rest, *, deferred_colors=None):
                 for button in row["components"]:
                     if button.get("url", "").startswith("@team-invite:"):
                         button["url"] = private_urls[button["url"]]
+        if retired := action.get("retired_history"):
+            current = rest.request("GET", route + "/messages?limit=100")
+            if (len(current), current[0]["id"] if current else None) != (retired["messages"], retired["latest"]):
+                raise ValueError("A retiring channel changed after the dry run. Review before deleting.")
+        if empty := action.get("empty_category"):
+            if any(row.get("parent_id") == empty for row in rest.request("GET", BASE + "/channels")):
+                raise ValueError("A retiring category still has a channel. Review before deleting.")
         log("write-start", step=idx, label=action["label"])
         try:
             result = rest.request(action["method"], route, body, file=file, sticker=upload == "sticker",
@@ -1570,8 +1770,12 @@ def main():
     parser.add_argument("mode", choices=["offline", "preview", "apply", "verify"])
     parser.add_argument("--approval", help="Paste the approval code from the reviewed live preview.")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--staff-structure", action="store_true",
+                       help="Review staff categories, private channels, and the retirement of two activity channels.")
+    scope.add_argument("--join-the-club", action="store_true",
+                       help="Review the existing Join the Club post with its team links.")
     scope.add_argument("--competitive-rosters", action="store_true",
-                       help="Review the officer directory links and three competitive roster cards.")
+                       help="Review the team resources, rosters, server directory, officer links and bulletin board.")
     scope.add_argument("--media-volunteers", action="store_true",
                        help="Review media uploads, Media Making changes, and the volunteer picker.")
     scope.add_argument("--channel-copy", action="store_true",
@@ -1598,7 +1802,7 @@ def main():
     cfg = load_config()
     scoped = any((args.emojis_only, args.support_only, args.presentation_only, args.channel_intros_only,
                   args.community_only, args.role_picker_only, args.moderation_only, args.visual_polish, args.channel_copy,
-                  args.media_volunteers, args.competitive_rosters))
+                  args.media_volunteers, args.competitive_rosters, args.join_the_club, args.staff_structure))
     if scoped and (args.mode == "offline" or args.set_icon_if_empty):
         parser.error("Use a scoped update with preview, apply, or verify.")
     if args.mode == "offline":
@@ -1609,7 +1813,7 @@ def main():
     if not scoped or args.presentation_only or args.channel_intros_only or args.competitive_rosters:
         cfg["team_invites"] = load_team_invites()
         cfg["team_rosters"] = load_team_rosters()
-    elif args.channel_copy or args.visual_polish:
+    elif args.channel_copy or args.visual_polish or args.join_the_club:
         cfg["team_invites"] = load_team_invites()
     if args.media_volunteers:
         cfg["media_library"] = load_library()
@@ -1624,8 +1828,12 @@ def main():
     token = load_token("builder")
     reader = Rest(token)
     live_file, read_snapshot = LIVE, inspect
-    if args.competitive_rosters:
-        live_file, read_snapshot = COMPETITIVE_LIVE, inspect_competitive_rosters
+    if args.staff_structure:
+        live_file, read_snapshot = STAFF_STRUCTURE_LIVE, inspect_staff_structure
+    elif args.join_the_club:
+        live_file, read_snapshot = JOIN_LIVE, partial(inspect_resource_update, keys=JOIN_POSTS)
+    elif args.competitive_rosters:
+        live_file, read_snapshot = COMPETITIVE_LIVE, partial(inspect_resource_update, keys=COMPETITIVE_POSTS)
     elif args.media_volunteers:
         live_file, read_snapshot = MEDIA_VOLUNTEERS_LIVE, inspect_media_volunteers
     elif args.channel_copy:
@@ -1648,6 +1856,10 @@ def main():
         live_file, read_snapshot = MODERATION_LIVE, inspect_moderation
 
     def make_plan(planner):
+        if args.staff_structure:
+            return planner.build_staff_structure()
+        if args.join_the_club:
+            return planner.build_join_the_club()
         if args.competitive_rosters:
             return planner.build_competitive_rosters()
         if args.media_volunteers:
@@ -1681,7 +1893,7 @@ def main():
         remaining = make_plan(verified_planner)["actions"]
         if remaining != list(deferred_colors) or (prior_icon and snapshot["guild"].get("icon") != prior_icon):
             raise ValueError("Discord verification found remaining changes or a changed server icon.")
-        if (args.community_only or args.role_picker_only or args.media_volunteers) and args.mode == "apply":
+        if (args.community_only or args.role_picker_only or args.media_volunteers or args.staff_structure) and args.mode == "apply":
             verification_file = ROOT / ".local/verification.json"
             if verification_file.is_file():
                 previous = read_json(verification_file)
@@ -1693,6 +1905,9 @@ def main():
                         previous["roles"].update(verified_planner.roles)
                     if args.media_volunteers:
                         previous["roles"].update(verified_planner.roles)
+                    if args.staff_structure:
+                        for key in RETIRED_ACTIVITIES:
+                            previous["channels"].pop(key, None)
                     save_json(verification_file, previous)
         if deferred_colors:
             print(f"Discord verified all applied changes. {len(deferred_colors)} role color update(s) remain.")

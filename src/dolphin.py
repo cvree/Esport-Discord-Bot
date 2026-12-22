@@ -126,7 +126,7 @@ class Dolphin(discord.Client):
         self.rsvp_reminders.start()
 
     async def on_ready(self):
-        print("DOLPHIN is online. Try /help in #bot-commands.", flush=True)
+        print("DOLPHIN is online. Try /help in a member chat.", flush=True)
         try:
             await self.tickets.publish_panel()
         except (discord.DiscordException, ValueError, KeyError) as error:

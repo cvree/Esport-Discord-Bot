@@ -52,7 +52,7 @@ Use **introductions** and the [graphic](../graphics/export/welcome.png).
 
 ## Trivia
 
-Use **trivia** and the [graphic](../graphics/export/game-nights.png).
+Use **#off-topic** and the [graphic](../graphics/export/game-nights.png).
 
 > Trivia prompt: [question]. Post guesses until [time]. The answer and source will be posted in a follow-up.
 

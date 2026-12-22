@@ -19,10 +19,11 @@ SOCIAL_LINKS = {"instagram": "Instagram", "youtube": "YouTube", "twitch": "Twitc
 ROSTER_TEAMS = {"marvel-rivals": "Marvel Rivals · CSUCI Dolphins", "overwatch": "Overwatch",
                 "valorant-red": "VALORANT · CSUCI Red"}
 ROSTER_STYLES = {
-    "marvel-rivals": ("💥", 0x6A53D6),
-    "overwatch": ("🛡️", 0xFA9C1D),
-    "valorant-red": ("🎯", 0xFF4655),
+    "marvel-rivals": ("marvel-rivals", 0x6A53D6, "OverRivals 2"),
+    "overwatch": ("overwatch", 0xFA9C1D, "OverRivals 2"),
+    "valorant-red": ("valorant", 0xFF4655, "CSUCI Esports VALORANT"),
 }
+TEAM_SHOWCASES = {"resources", "esports-servers", "team-information", "bulletin-board"}
 GAME_CHAT = {
     "overwatch": ("Overwatch", "Talk Overwatch, find people to play with, or share a play."),
     "deadlock": ("Deadlock", "Talk Deadlock, share builds, or find people to play with."),
@@ -71,7 +72,7 @@ def resources(cfg):
     links = cfg["links"]
     team_invites = cfg.get("team_invites", {})
     team_links = [(label, team_invites[key]) for key, label in TEAM_SERVERS.items() if key in team_invites]
-    team_help = TEAM_HELP if team_links else "See [[esports-servers]] for the team Discords."
+    tabletop = team_invites.get("tabletop")
     channels = channel_map(cfg)
     game_icons = cfg.get("welcome_game_emojis", {})
     games = " ".join(game_icons.get(emoji, fallback) for emoji, fallback in GAME_MARKS.values())
@@ -79,18 +80,32 @@ def resources(cfg):
         "welcome": ("Welcome to CSUCI Esports!", f"👋 Glad you’re here!\n\n**1. Read the rules** in [[rules]].\n**2. Pick your games and alerts** in [[pick-your-roles]]. {games}\n**3. Say hi** in [[introductions]] or jump into [[general]].\n\nWave, react, or send a sticker when someone joins.", [("Club website", links["club"]), ("Campus esports", links["engage"])]),
         "pick-your-roles": ("Pick your roles", "👇 **Tap the emoji below a list** to add its role. Tap it again to remove the role.\n\n🎮 **Games** · Choose what you play.\n📣 **Events and alerts** · Choose the updates you want.\n\nYou can also change your picks in **Channels & Roles**.", []),
         "introductions": ("Introduce yourself", "Say as much or as little as you’d like. Copy what’s useful.\n\n**Hey, I’m [name or handle]!**\n**About me:** [year, major, transfer or returning student, other interests]\n**Games:** [what you play and when you started]\n**I main:** [roles, heroes, or playstyle]\n**Rank:** [if you play ranked]\n**Usually on:** [days, times, and time zone]\n**Want to queue?** [tag me here, DM me, or reply below]\n\nInterested in competing? See [[esports-servers]].", []),
-        "join-the-club": ("Join the Club", "**Current CSUCI students** · Tap **Join in CI Sync** and sign in with your campus account.\n\nQuestions? Use **Contact CSUCI Esports** below.", [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"])]),
+        "join-the-club": ("Join the Club",
+                          "**Current CSUCI students** · Tap **Join in CI Sync** and sign in with your campus account.\n\n"
+                          "**Competitive teams**\n"
+                          "• **Overwatch** and **Marvel Rivals** · OverRivals 2\n"
+                          "• **VALORANT** · CSUCI Esports VALORANT\n\n"
+                          "See [[team-information]] for rosters, [[tryouts]] for openings, "
+                          "and [[esports-servers]] for the team Discords.",
+                          [("Join in CI Sync", links["register"]), ("Contact CSUCI Esports", links["contact"]),
+                           *team_links]),
         "rules": ("Server Rules", "\n".join(f"{i}. {rule}" for i, rule in enumerate(cfg["rules"], 1)),
                   [("Discord Guidelines", "https://discord.com/guidelines"),
                    ("CSUCI Student Code of Conduct", links["studentCodeOfConduct"]),
                    ("CSUCI Club Policies", links["clubPolicies"])]),
-        "resources": ("Resources", "Club, campus, and team links.\n\n" + team_help,
-                      [("Club website", links["club"]), ("Campus esports", links["engage"]),
-                       ("Events", links["events"]), ("Lounge", links["lounge"]), *team_links]),
+        "resources": ("Find your CSUCI esports team",
+                      "Pick your game below. Meet the players in [[team-information]], find your team Discord "
+                      "in [[esports-servers]], or check [[tryouts]] for openings.",
+                      [*team_links, ("Club website", links["club"]), ("Campus esports", links["engage"]),
+                       ("Events", links["events"]), ("Lounge", links["lounge"])]),
+        "bulletin-board": ("On campus with CSUCI Esports",
+                           "Meet the teams representing CI. Find their rosters in [[team-information]], "
+                           "join a squad’s Discord in [[esports-servers]], and watch [[tryouts]] for openings.",
+                           [("Join CI Tabletop Games Club", tabletop)] if tabletop else []),
         "meet-the-crew": ("Meet Your Officers",
                           f"{cfg['roster']['term']}. Open a ticket in [[get-help]].\n\n"
                           "**Competitive Esports**\n[[team-information]] · [[esports-servers]]\n"
-                          "[[tryouts]] · [[match-schedules]]",
+                          "See [[tryouts]] for openings.",
                           [("Campus contact", links["contact"]), *team_links]),
         "socials": ("Club links", "", [(label, links[key]) for key, label in SOCIAL_LINKS.items()]),
         "faq": ("FAQ", "**Do I have to compete?** Casual players are welcome.\n\n**Where do I register?** See [[join-the-club]].\n\n**How do I pick games or alerts?** React in [[pick-your-roles]].\n\n**How do I join a team?** Read [[team-information]] and [[tryouts]].\n\n**Where is the lounge?** See [[lounge-updates]].\n\n**What are the lounge hours?** See [[lounge-updates]].", []),
@@ -129,7 +144,7 @@ def embed(cfg, key, spec):
         availability = "\n".join([equipment["summary"], *equipment["specifications"]])
         output["fields"] = [{"name": "Available equipment", "value": availability}]
     if key == "team-information" and (rosters := cfg.get("team_rosters")):
-        output["title"] = f"🏆 {rosters['term']} rosters"
+        output["title"] = f"{rosters['term']} rosters"
     return output
 
 
@@ -142,16 +157,30 @@ def resource_embeds(cfg, key, spec):
                      *(f"• {item}" for item in section["items"])]
             fields.append({"name": section["title"], "value": "\n".join(filter(None, parts)), "inline": False})
         cards.append({"title": "CSUCI Esports Lab Rules", "color": 0x14806F, "fields": fields})
-    if key == "team-information" and (rosters := cfg.get("team_rosters")):
-        for key, label in ROSTER_TEAMS.items():
-            players = rosters["teams"][key]
-            icon, color = ROSTER_STYLES[key]
-            fields = []
-            for group, heading in (("main", "Starting lineup"), ("substitutes", "Substitutes")):
-                names = players[group]
-                if names:
-                    lines = (f"• {name}" for name in names) if len(names) <= 20 else names
-                    fields.append({"name": f"{heading} · {len(names)}",
-                                   "value": "\n".join(lines), "inline": False})
-            cards.append({"title": f"{icon} {label}", "color": color, "fields": fields})
+    if key in TEAM_SHOWCASES:
+        icons = cfg.get("welcome_game_emojis", {})
+        rosters = cfg.get("team_rosters", {}).get("teams", {})
+        for team, label in ROSTER_TEAMS.items():
+            game, color, server = ROSTER_STYLES[team]
+            mark = icons.get(GAME_MARKS[game][0], "")
+            card = {"title": label, "color": color,
+                    "description": f"{mark} **Team Discord** · {server}".lstrip(),
+                    "image": {"url": f"attachment://{game}.webp"}}
+            if key == "team-information" and team in rosters:
+                fields = []
+                for group, heading in (("main", "Starting lineup"), ("substitutes", "Substitutes")):
+                    names = rosters[team][group]
+                    if names:
+                        lines = (f"• {name}" for name in names) if len(names) <= 20 else names
+                        fields.append({"name": heading, "value": "\n".join(lines), "inline": False})
+                card["fields"] = fields
+            cards.append(card)
+        if key == "resources":
+            cards.append({"title": "CSUCI Esports website",
+                          "description": f"[Visit the club website]({cfg['links']['club']}) for more about CSUCI Esports."})
+        if key == "bulletin-board":
+            join = ("Use the club’s Discord button below." if cfg.get("team_invites", {}).get("tabletop")
+                    else "Ask an esports officer in [[get-help]] for their Discord invite.")
+            cards.append({"title": "CI Tabletop Games Club",
+                          "description": f"Looking for a game away from the screen? Meet our friends at CI Tabletop Games Club. {join}"})
     return cards

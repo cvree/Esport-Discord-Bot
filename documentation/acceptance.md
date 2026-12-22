@@ -51,3 +51,9 @@ Use **#event-announcements** for officer-approved promotions. The custom AutoMod
 ## After public launch approval
 
 Create an officer-approved new staging invite with appropriate expiry/uses and record it in the approved publishing configuration. Add it to the link hub, then build the static page again. Publish the website only if approved. Use the migration template to introduce the new clubhouse. A human authorized in the legacy server can post a redirect after approval. The builder has no permissions flow or route for the old guild. Do not transfer or sweep old membership automatically.
+
+## Competitive team resources
+
+Review the three team pictures in the [local preview](../preview/index.html#teams). The resource, server directory, roster and bulletin board posts attach each game’s local artwork and display its available guild emoji. Discord accepts multiple indexed file parts with attachment references in embeds. [Discord file uploads](https://docs.discord.com/developers/reference#uploading-files)
+
+Use the existing team invite configuration in the ignored `.local/team-invites.json` for connected previews. Its optional `tabletop` key holds the approved partner Discord invite. Without it the bulletin board directs members to an officer. Review the scoped plan from `PREVIEW_SERVER.bat live --competitive-rosters` before approving any live update.
