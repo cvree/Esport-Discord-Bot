@@ -8,6 +8,7 @@ import random
 import sqlite3
 import sys
 import traceback
+from typing import Literal
 from urllib.parse import urlsplit
 
 import discord
@@ -18,6 +19,7 @@ from src.credentials import load_token
 from src import instagram, rsvp
 from src.lfg import ClubStore, cleaned
 from src.model import BUILDER, GUILD, ROOT, SNOWFLAKE, load_config, officer_fields, read_json
+from src.media_rotation import MediaRotation
 from src.resources import SOCIAL_LINKS
 from src.role_picker import PICKER_KEY, RolePicker
 from src.tickets import TicketDesk
@@ -26,7 +28,7 @@ from src.volunteers import VolunteerPrompts
 GUILD_OBJECT = discord.Object(id=int(GUILD))
 NO_MENTIONS = discord.AllowedMentions.none()
 COMMANDS = ("help", "events", "lounge", "join", "officers", "teams", "tryouts",
-            "socials", "suggest", "clip", "randomgame", "coinflip", "trivia", "dolphin", "meta", "rsvp")
+            "socials", "suggest", "clip", "randomgame", "coinflip", "trivia", "dolphin", "meta", "rsvp", "media-rotation")
 
 
 def public_clip(raw):
@@ -105,6 +107,7 @@ class Dolphin(discord.Client):
         self.tickets = TicketDesk(self)
         self.volunteers = VolunteerPrompts(self)
         self.role_picker = RolePicker(self)
+        self.rotation = MediaRotation(self)
         register(self)
 
     async def setup_hook(self):
@@ -124,6 +127,7 @@ class Dolphin(discord.Client):
         self.sweep.start()
         self.instagram_feed.start()
         self.rsvp_reminders.start()
+        self.media_turns.start()
 
     async def on_ready(self):
         print("DOLPHIN is online. Try /help in a member chat.", flush=True)
@@ -194,6 +198,17 @@ class Dolphin(discord.Client):
 
     @rsvp_reminders.before_loop
     async def before_rsvp_reminders(self):
+        await self.wait_until_ready()
+
+    @tasks.loop(minutes=1)
+    async def media_turns(self):
+        try:
+            await self.rotation.refresh()
+        except (discord.DiscordException, ValueError, OSError, KeyError, sqlite3.Error) as error:
+            logging.getLogger("dolphin").warning("Media rotation refresh failed (%s).", type(error).__name__)
+
+    @media_turns.before_loop
+    async def before_media_turns(self):
         await self.wait_until_ready()
 
     @tasks.loop(seconds=50)
@@ -303,6 +318,12 @@ def register(bot):
     def picker_channel():
         picker = bot.channel_ids.get(PICKER_KEY)
         return f"<#{picker}>" if picker else "**Channels & Roles**"
+
+    @command("media-rotation", "Open, find or stop the staff content rotation in #media-planning.")
+    @app_commands.describe(days="Days per turn when starting a rotation (default 7)")
+    async def media_rotation(interaction: discord.Interaction, action: Literal["start", "status", "stop"],
+                            days: app_commands.Range[int, 1, 30] = 7):
+        await bot.rotation.manage(interaction, action, days)
 
     @command("rsvp", "Post an event RSVP with an opt-in reminder.")
     @app_commands.describe(title="Event name", starts="Date and time with UTC offset")

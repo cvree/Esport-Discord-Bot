@@ -631,7 +631,7 @@ class Planner:
         if key == ALERTS and (dolphin := self.cfg.get("dolphin_id")):
             desired["permission_overwrites"].append({"id": dolphin, "type": 1,
                                                        "allow": str(VOLUNTEER_BOT), "deny": "0"})
-        if key == PICKER_KEY and (dolphin := self.cfg.get("dolphin_id")):
+        if key in (PICKER_KEY, "media-planning") and (dolphin := self.cfg.get("dolphin_id")):
             desired["permission_overwrites"].append({"id": dolphin, "type": 1,
                                                        "allow": str(PICKER_BOT), "deny": "0"})
         if key == "event-announcements" and found and (dolphin := self.cfg.get("dolphin_id")):

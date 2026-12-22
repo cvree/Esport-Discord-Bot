@@ -47,3 +47,11 @@ Create a staging category named **Temporary Voice**, with Show/Connect for membe
 ## Game and alert roles
 
 Direct members to **Start Here → #pick-your-roles**. The **Events and alerts** panel covers club events, game nights, lounge news, competitive matches, tryouts, streams, and creator opportunities. Keep DOLPHIN’s role picker service role directly above the opt-in roles and below staff, verified, and team roles. [Discord role hierarchy](https://docs.discord.com/developers/topics/permissions#permission-hierarchy)
+
+## Media content rotation
+
+In private **#media-planning**, run `/media-rotation action:start days:7`. Choose a turn length from 1 to 30 days. React 🎬 on the signup message to join. DOLPHIN checks signups once a minute, shows the current producer and the upcoming order, and pings the producer in the channel to share a draft before handoff. Removing your reaction withdraws you. If the current producer withdraws, the next volunteer takes over. At the scheduled handoff the previous producer moves behind the waiting volunteers.
+
+Use `/media-rotation action:status` to find the signup message or `action:stop` to close it. The existing local SQLite database keeps the queue and handoff time across restarts. When DOLPHIN returns after a missed handoff it assigns one new turn. Staff can coordinate in the channel manually while it is offline.
+
+The reviewed builder plan grants DOLPHIN channel access, message history, posting and reactions in #media-planning. Register the new guild command with the existing DOLPHIN sync launcher after approval. [Discord reactions and allowed mentions](https://docs.discord.com/developers/resources/message) · [Discord channel permissions](https://docs.discord.com/developers/topics/permissions)
