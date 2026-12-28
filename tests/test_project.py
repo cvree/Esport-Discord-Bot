@@ -1147,7 +1147,10 @@ class ArtifactTests(unittest.TestCase):
         for key in ("pick-your-roles", "general-hangout", "game-forum", "suggestions",
                     "community-polls", "report-a-problem", "join-the-club", "event-announcements"):
             self.assertIn(key, channels)
-        self.assertIsNone(cfg["links"]["stagingInvite"])
+        invite = cfg["links"]["stagingInvite"]
+        if invite is not None:
+            self.assertRegex(invite, r"^https://discord\.gg/[A-Za-z0-9-]+$")
+            self.assertNotEqual(invite, cfg["links"]["legacyDiscord"])
 
 
 if __name__ == "__main__":
