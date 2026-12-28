@@ -59,6 +59,7 @@ PRIVATE = {
                       "graphic-designer", "broadcast-team"},
     "competitive": EXEC | {"officer", "team-captain"},
     "moderation": EXEC | {"moderator"},
+    "staff-moderation": EXEC | {"officer", "moderator", "esports-staff"},
     "club-help-alerts": EXEC | {"officer"},
     "archive": ARCHIVE_STAFF,
     "archive-extra": ARCHIVE_STAFF,
@@ -200,7 +201,7 @@ def overwrites(policy, ids, channel_type):
                 *(role(key, allow=bits("view", "history") | (P["send"] if key in TICKET_STAFF else 0))
                   for key in sorted(ESPORTS_STAFF))]
     if policy in ("read", "social"):
-        entries = [role("everyone", deny=POST)] + [
+        entries = [role("everyone", deny=POST & ~P["react"])] + [
             role(key, allow=bits("send", "threads_send", "react")) for key in sorted(PUBLISHERS)
         ]
         if policy == "social":

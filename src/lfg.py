@@ -59,6 +59,12 @@ class ClubStore:
                     member INTEGER PRIMARY KEY, prompt INTEGER NOT NULL UNIQUE,
                     kind TEXT NOT NULL, expires INTEGER NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS media_rotation (
+                    id INTEGER PRIMARY KEY CHECK(id=1), message INTEGER NOT NULL UNIQUE,
+                    days INTEGER NOT NULL CHECK(days BETWEEN 1 AND 30), queue TEXT NOT NULL DEFAULT '[]',
+                    current INTEGER, due INTEGER NOT NULL DEFAULT 0, pending INTEGER NOT NULL DEFAULT 0,
+                    revision INTEGER NOT NULL DEFAULT 0
+                );
                 CREATE TABLE IF NOT EXISTS rsvp_events (
                     message INTEGER PRIMARY KEY, title TEXT NOT NULL, starts INTEGER NOT NULL
                 );

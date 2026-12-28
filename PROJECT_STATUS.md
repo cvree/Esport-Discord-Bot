@@ -1,5 +1,7 @@
 # CSUCI Esports 2027 status
 
+The Join the Club post is ready for review. It keeps CI Sync first and adds the Overwatch, Marvel Rivals, and VALORANT teams, both team Discord buttons, and links to rosters and tryouts. The scoped dry run proposes one edit to the existing **#join-the-club** post. The local preview is refreshed and all 61 tests passed.
+
 Discord verified both approved competitive roster edits on staging. **#meet-the-crew** links to Team Information, team Discords, tryouts, and match schedules. **#team-information** links to **#esports-servers** and shows separate starting lineups and substitutes on three team cards. The approved player lists stay in ignored local data. `TEST_PROJECT.bat` passed all 59 tests.
 
 Discord verified all 48 approved media and volunteer changes on staging. The private library has 39 captioned uploads and **#media-finished** and **#media-chat** are live. DOLPHIN restarted and posted the volunteer panel with six seeded reactions plus the Officer interest and Suggestion buttons. Replies go to private **#club-help-alerts**. DOLPHIN’s startup now creates the button views inside its running event loop. The launcher dispatch test passed and DOLPHIN restarted with all four picker panels. A live member DM and reply are pending. `TEST_PROJECT.bat` passed all 60 tests. See [the refreshed local preview](preview/index.html#channel-intros).

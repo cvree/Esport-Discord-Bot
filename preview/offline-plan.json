@@ -1496,7 +1496,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -1595,7 +1595,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -1676,7 +1676,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -1757,7 +1757,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -1838,7 +1838,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -1919,7 +1919,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2000,7 +2000,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2087,7 +2087,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2168,7 +2168,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2246,7 +2246,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2549,7 +2549,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2627,7 +2627,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2708,7 +2708,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2789,7 +2789,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -2870,7 +2870,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -3886,7 +3886,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -4009,7 +4009,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -4205,59 +4205,6 @@
       "capture": "@channel:music-requests"
     },
     {
-      "label": "Create category Community Activities",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "Community Activities",
-        "permission_overwrites": [],
-        "type": 4
-      },
-      "capture": "@category:community-activities"
-    },
-    {
-      "label": "Create text bot-commands",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "bot-commands",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "562949953421312",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:community-activities",
-        "topic": "DOLPHIN commands and bot activities.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:bot-commands"
-    },
-    {
-      "label": "Create text trivia",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "trivia",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "562949953421312",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:community-activities",
-        "topic": "Post a gaming trivia question or play with DOLPHIN.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:trivia"
-    },
-    {
       "label": "Create category Support",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -4348,7 +4295,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -4846,11 +4793,11 @@
       "capture": "@channel:competitive-planning"
     },
     {
-      "label": "Create text club-help-alerts",
+      "label": "Create category Staff Moderation",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
       "body": {
-        "name": "club-help-alerts",
+        "name": "Staff Moderation",
         "permission_overwrites": [
           {
             "id": "1582189447003246694",
@@ -4860,6 +4807,18 @@
           },
           {
             "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:esports-staff",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
             "type": 0,
             "allow": "1051648",
             "deny": "0"
@@ -4895,12 +4854,9 @@
             "deny": "0"
           }
         ],
-        "parent_id": "@category:officers-and-staff",
-        "topic": "Officer applications and suggestions submitted privately to DOLPHIN.",
-        "nsfw": false,
-        "type": 0
+        "type": 4
       },
-      "capture": "@channel:club-help-alerts"
+      "capture": "@category:staff-moderation"
     },
     {
       "label": "Create text moderation-alerts",
@@ -4952,12 +4908,177 @@
             "deny": "0"
           }
         ],
-        "parent_id": "@category:officers-and-staff",
+        "parent_id": "@category:staff-moderation",
         "topic": "Private AutoMod alerts.",
         "nsfw": false,
         "type": 0
       },
       "capture": "@channel:moderation-alerts"
+    },
+    {
+      "label": "Create text club-help-alerts",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "club-help-alerts",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:officer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:staff-moderation",
+        "topic": "Officer applications and suggestions submitted privately to DOLPHIN.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:club-help-alerts"
+    },
+    {
+      "label": "Create text moderation-logs",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "moderation-logs",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:moderator",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:staff-moderation",
+        "topic": "Minimal operational moderation records.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:moderation-logs"
+    },
+    {
+      "label": "Create text bot-management",
+      "method": "POST",
+      "route": "/guilds/1582189447003246694/channels",
+      "body": {
+        "name": "bot-management",
+        "permission_overwrites": [
+          {
+            "id": "1582189447003246694",
+            "type": 0,
+            "allow": "0",
+            "deny": "1024"
+          },
+          {
+            "id": "@role:club-advisor",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:secretary",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:treasurer",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          },
+          {
+            "id": "@role:vice-president",
+            "type": 0,
+            "allow": "1051648",
+            "deny": "0"
+          }
+        ],
+        "parent_id": "@category:staff-moderation",
+        "topic": "Deployment notes and bot permissions.",
+        "nsfw": false,
+        "type": 0
+      },
+      "capture": "@channel:bot-management"
     },
     {
       "label": "Create category Club Collaboration",
@@ -5152,84 +5273,6 @@
       "capture": "@channel:tabletop-games-club"
     },
     {
-      "label": "Create category Esports Staff",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "Esports Staff",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:esports-lounge-director",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:esports-staff",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:officer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:team-captain",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "type": 4
-      },
-      "capture": "@category:esports-staff-category"
-    },
-    {
       "label": "Create text esports-staff",
       "method": "POST",
       "route": "/guilds/1582189447003246694/channels",
@@ -5303,7 +5346,7 @@
             "deny": "0"
           }
         ],
-        "parent_id": "@category:esports-staff-category",
+        "parent_id": "@category:club-collaboration",
         "topic": "Private coordination for esports staff and team captains.",
         "nsfw": false,
         "type": 0
@@ -6373,114 +6416,6 @@
       "capture": "@channel:membership-administration"
     },
     {
-      "label": "Create text moderation-logs",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "moderation-logs",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:moderator",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:archive",
-        "topic": "Minimal operational moderation records.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:moderation-logs"
-    },
-    {
-      "label": "Create text bot-management",
-      "method": "POST",
-      "route": "/guilds/1582189447003246694/channels",
-      "body": {
-        "name": "bot-management",
-        "permission_overwrites": [
-          {
-            "id": "1582189447003246694",
-            "type": 0,
-            "allow": "0",
-            "deny": "1024"
-          },
-          {
-            "id": "@role:club-advisor",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:secretary",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:treasurer",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          },
-          {
-            "id": "@role:vice-president",
-            "type": 0,
-            "allow": "1051648",
-            "deny": "0"
-          }
-        ],
-        "parent_id": "@category:archive",
-        "topic": "Deployment notes and bot permissions.",
-        "nsfw": false,
-        "type": 0
-      },
-      "capture": "@channel:bot-management"
-    },
-    {
       "label": "Configure Community, alert routing and safety settings",
       "method": "PATCH",
       "route": "/guilds/1582189447003246694",
@@ -6510,7 +6445,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -6591,7 +6526,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -6672,7 +6607,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -6774,7 +6709,7 @@
             "id": "1582189447003246694",
             "type": 0,
             "allow": "0",
-            "deny": "563327910545472"
+            "deny": "563327910545408"
           },
           {
             "id": "@role:club-advisor",
@@ -7102,15 +7037,15 @@
           "position": 11
         },
         {
-          "id": "@category:community-activities",
+          "id": "@category:support",
           "position": 12
         },
         {
-          "id": "@category:support",
+          "id": "@category:officers-and-staff",
           "position": 13
         },
         {
-          "id": "@category:officers-and-staff",
+          "id": "@category:staff-moderation",
           "position": 14
         },
         {
@@ -7118,16 +7053,12 @@
           "position": 15
         },
         {
-          "id": "@category:esports-staff-category",
+          "id": "@category:media-making",
           "position": 16
         },
         {
-          "id": "@category:media-making",
-          "position": 17
-        },
-        {
           "id": "@category:archive",
-          "position": 18
+          "position": 17
         },
         {
           "id": "@channel:welcome",
@@ -7334,14 +7265,6 @@
           "position": 5
         },
         {
-          "id": "@channel:bot-commands",
-          "position": 0
-        },
-        {
-          "id": "@channel:trivia",
-          "position": 1
-        },
-        {
           "id": "@channel:get-help",
           "position": 0
         },
@@ -7370,16 +7293,24 @@
           "position": 4
         },
         {
-          "id": "@channel:club-help-alerts",
-          "position": 5
+          "id": "@channel:staff-vc",
+          "position": 0
         },
         {
           "id": "@channel:moderation-alerts",
-          "position": 6
+          "position": 0
         },
         {
-          "id": "@channel:staff-vc",
-          "position": 0
+          "id": "@channel:club-help-alerts",
+          "position": 1
+        },
+        {
+          "id": "@channel:moderation-logs",
+          "position": 2
+        },
+        {
+          "id": "@channel:bot-management",
+          "position": 3
         },
         {
           "id": "@channel:club-collaborating",
@@ -7391,7 +7322,7 @@
         },
         {
           "id": "@channel:esports-staff",
-          "position": 0
+          "position": 2
         },
         {
           "id": "@channel:media-planning",
@@ -7440,14 +7371,6 @@
         {
           "id": "@channel:membership-administration",
           "position": 4
-        },
-        {
-          "id": "@channel:moderation-logs",
-          "position": 5
-        },
-        {
-          "id": "@channel:bot-management",
-          "position": 6
         }
       ]
     },
@@ -7807,12 +7730,12 @@
           {
             "title": "Join the Club",
             "color": 1478399,
-            "description": "**Current CSUCI students** · Tap **Join in CI Sync** and sign in with your campus account.\n\nQuestions? Use **Contact CSUCI Esports** below.",
+            "description": "**Current CSUCI students** · Tap **Join in CI Sync** and sign in with your campus account.\n\n**Competitive teams**\n• **Overwatch** and **Marvel Rivals** · OverRivals 2\n• **VALORANT** · CSUCI Esports VALORANT\n\nSee [[team-information]] for rosters, [[tryouts]] for openings, and [[esports-servers]] for the team Discords.",
             "image": {
               "url": "attachment://join-the-club.gif"
             },
             "footer": {
-              "text": "CSUCI resource · join-the-club · c7d70589861fda2f89"
+              "text": "CSUCI resource · join-the-club · c85b990d55b5a657f6"
             }
           }
         ],
@@ -7839,7 +7762,7 @@
             ]
           }
         ],
-        "nonce": "c7d70589861fda2f89",
+        "nonce": "c85b990d55b5a657f6",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -7962,21 +7885,46 @@
       "upload": "message"
     },
     {
-      "label": "Post resource: Resources",
+      "label": "Post resource: Find your CSUCI esports team",
       "method": "POST",
       "route": "/channels/@channel:resources/messages",
       "body": {
         "embeds": [
           {
-            "title": "Resources",
+            "title": "Find your CSUCI esports team",
             "color": 1478399,
-            "description": "Club, campus, and team links.\n\nSee [[esports-servers]] for the team Discords.",
-            "image": {
-              "url": "attachment://resources.gif"
-            },
+            "description": "Pick your game below. Meet the players in [[team-information]], find your team Discord in [[esports-servers]], or check [[tryouts]] for openings.",
             "footer": {
-              "text": "CSUCI resource · resources · 583d37cc27e077e266"
+              "text": "CSUCI resource · resources · 92ae555f18aa2495d4"
             }
+          },
+          {
+            "title": "Marvel Rivals · CSUCI Dolphins",
+            "color": 6968278,
+            "description": "<:game_marvel_rivals:@emoji:game_marvel_rivals> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://marvel-rivals.webp"
+            }
+          },
+          {
+            "title": "Overwatch",
+            "color": 16423965,
+            "description": "<:game_overwatch:@emoji:game_overwatch> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://overwatch.webp"
+            }
+          },
+          {
+            "title": "VALORANT · CSUCI Red",
+            "color": 16729685,
+            "description": "<:game_valorant:@emoji:game_valorant> **Team Discord** · CSUCI Esports VALORANT",
+            "image": {
+              "url": "attachment://valorant.webp"
+            }
+          },
+          {
+            "title": "CSUCI Esports website",
+            "description": "[Visit the club website](https://www.ciesports.com/) for more about CSUCI Esports."
           }
         ],
         "allowed_mentions": {
@@ -8014,18 +7962,100 @@
             ]
           }
         ],
-        "nonce": "583d37cc27e077e266",
+        "nonce": "92ae555f18aa2495d4",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "resources.gif",
-            "description": "Resources"
+            "filename": "marvel-rivals.webp"
+          },
+          {
+            "id": 1,
+            "filename": "overwatch.webp"
+          },
+          {
+            "id": 2,
+            "filename": "valorant.webp"
           }
         ]
       },
-      "file": "graphics\\export\\channel-intros\\resources.gif",
-      "sha256": "deee8ad43e913b145fdf2ac340286c8f3cd8e267fde49a965f9d45cd220a7477",
+      "gallery": {
+        "graphics/source/game-screenshots/marvel-rivals.webp": "237637055752b20f8ff638d3d8048cca173cb25566961bba4afe19752b6a935b",
+        "graphics/source/game-screenshots/overwatch.webp": "84348e3e47a33e26164f244e4fbe5985edfa2c5f2c97104a9918166ef82eed9b",
+        "graphics/source/game-screenshots/valorant.webp": "12419fb59a32826b8c1afeed11a0c0e98e82b8abc72b651f53c1606aa599a761"
+      },
+      "upload": "message"
+    },
+    {
+      "label": "Post resource: On campus with CSUCI Esports",
+      "method": "POST",
+      "route": "/channels/@channel:bulletin-board/messages",
+      "body": {
+        "embeds": [
+          {
+            "title": "On campus with CSUCI Esports",
+            "color": 1478399,
+            "description": "Meet the teams representing CI. Find their rosters in [[team-information]], join a squad’s Discord in [[esports-servers]], and watch [[tryouts]] for openings.",
+            "footer": {
+              "text": "CSUCI resource · bulletin-board · 7fa14e060eab263d95"
+            }
+          },
+          {
+            "title": "Marvel Rivals · CSUCI Dolphins",
+            "color": 6968278,
+            "description": "<:game_marvel_rivals:@emoji:game_marvel_rivals> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://marvel-rivals.webp"
+            }
+          },
+          {
+            "title": "Overwatch",
+            "color": 16423965,
+            "description": "<:game_overwatch:@emoji:game_overwatch> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://overwatch.webp"
+            }
+          },
+          {
+            "title": "VALORANT · CSUCI Red",
+            "color": 16729685,
+            "description": "<:game_valorant:@emoji:game_valorant> **Team Discord** · CSUCI Esports VALORANT",
+            "image": {
+              "url": "attachment://valorant.webp"
+            }
+          },
+          {
+            "title": "CI Tabletop Games Club",
+            "description": "Looking for a game away from the screen? Meet our friends at CI Tabletop Games Club. Ask an esports officer in [[get-help]] for their Discord invite."
+          }
+        ],
+        "allowed_mentions": {
+          "parse": [],
+          "replied_user": false
+        },
+        "components": [],
+        "nonce": "7fa14e060eab263d95",
+        "enforce_nonce": true,
+        "attachments": [
+          {
+            "id": 0,
+            "filename": "marvel-rivals.webp"
+          },
+          {
+            "id": 1,
+            "filename": "overwatch.webp"
+          },
+          {
+            "id": 2,
+            "filename": "valorant.webp"
+          }
+        ]
+      },
+      "gallery": {
+        "graphics/source/game-screenshots/marvel-rivals.webp": "237637055752b20f8ff638d3d8048cca173cb25566961bba4afe19752b6a935b",
+        "graphics/source/game-screenshots/overwatch.webp": "84348e3e47a33e26164f244e4fbe5985edfa2c5f2c97104a9918166ef82eed9b",
+        "graphics/source/game-screenshots/valorant.webp": "12419fb59a32826b8c1afeed11a0c0e98e82b8abc72b651f53c1606aa599a761"
+      },
       "upload": "message"
     },
     {
@@ -8037,7 +8067,7 @@
           {
             "title": "Meet Your Officers",
             "color": 1478399,
-            "description": "Fall 2026–Spring 2027. Open a ticket in [[get-help]].\n\n**Competitive Esports**\n[[team-information]] · [[esports-servers]]\n[[tryouts]] · [[match-schedules]]",
+            "description": "Fall 2026–Spring 2027. Open a ticket in [[get-help]].\n\n**Competitive Esports**\n[[team-information]] · [[esports-servers]]\nSee [[tryouts]] for openings.",
             "fields": [
               {
                 "name": "Executive Board",
@@ -8060,7 +8090,7 @@
               "url": "attachment://meet-the-crew.png"
             },
             "footer": {
-              "text": "CSUCI resource · meet-the-crew · 6a9795b39a55152da1"
+              "text": "CSUCI resource · meet-the-crew · 3aea97dbd1ff2a0369"
             }
           }
         ],
@@ -8081,7 +8111,7 @@
             ]
           }
         ],
-        "nonce": "6a9795b39a55152da1",
+        "nonce": "3aea97dbd1ff2a0369",
         "enforce_nonce": true,
         "attachments": [
           {
@@ -8355,11 +8385,32 @@
             "title": "Competitive Teams",
             "color": 1478399,
             "description": "**Team Discords** · [[esports-servers]]\nAsk your captain about joining a roster. Check [[tryouts]] for upcoming openings.",
-            "image": {
-              "url": "attachment://team-information.png"
-            },
             "footer": {
-              "text": "CSUCI resource · team-information · 66b248c0c837777f11"
+              "text": "CSUCI resource · team-information · cdfe4ad1af8d110581"
+            }
+          },
+          {
+            "title": "Marvel Rivals · CSUCI Dolphins",
+            "color": 6968278,
+            "description": "<:game_marvel_rivals:@emoji:game_marvel_rivals> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://marvel-rivals.webp"
+            }
+          },
+          {
+            "title": "Overwatch",
+            "color": 16423965,
+            "description": "<:game_overwatch:@emoji:game_overwatch> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://overwatch.webp"
+            }
+          },
+          {
+            "title": "VALORANT · CSUCI Red",
+            "color": 16729685,
+            "description": "<:game_valorant:@emoji:game_valorant> **Team Discord** · CSUCI Esports VALORANT",
+            "image": {
+              "url": "attachment://valorant.webp"
             }
           }
         ],
@@ -8368,18 +8419,28 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "66b248c0c837777f11",
+        "nonce": "cdfe4ad1af8d110581",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "team-information.png",
-            "description": "Competitive Teams"
+            "filename": "marvel-rivals.webp"
+          },
+          {
+            "id": 1,
+            "filename": "overwatch.webp"
+          },
+          {
+            "id": 2,
+            "filename": "valorant.webp"
           }
         ]
       },
-      "file": "graphics\\export\\channel-intros\\team-information.png",
-      "sha256": "36c8046611c5e4d3521a90c8a6324729c3e2a414b119a395f2bea1c98d7c27b2",
+      "gallery": {
+        "graphics/source/game-screenshots/marvel-rivals.webp": "237637055752b20f8ff638d3d8048cca173cb25566961bba4afe19752b6a935b",
+        "graphics/source/game-screenshots/overwatch.webp": "84348e3e47a33e26164f244e4fbe5985edfa2c5f2c97104a9918166ef82eed9b",
+        "graphics/source/game-screenshots/valorant.webp": "12419fb59a32826b8c1afeed11a0c0e98e82b8abc72b651f53c1606aa599a761"
+      },
       "upload": "message"
     },
     {
@@ -8392,11 +8453,32 @@
             "title": "Join our team servers",
             "color": 1478399,
             "description": "**OverRivals 2** · Overwatch and Marvel Rivals\n**CSUCI Esports - Valorant** · VALORANT\n\nAsk the captains about tryouts, practices, and joining a roster.",
-            "image": {
-              "url": "attachment://esports-servers.png"
-            },
             "footer": {
-              "text": "CSUCI resource · esports-servers · 9e163f6c2b6d197ef9"
+              "text": "CSUCI resource · esports-servers · a5ff2c1f4c802d2344"
+            }
+          },
+          {
+            "title": "Marvel Rivals · CSUCI Dolphins",
+            "color": 6968278,
+            "description": "<:game_marvel_rivals:@emoji:game_marvel_rivals> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://marvel-rivals.webp"
+            }
+          },
+          {
+            "title": "Overwatch",
+            "color": 16423965,
+            "description": "<:game_overwatch:@emoji:game_overwatch> **Team Discord** · OverRivals 2",
+            "image": {
+              "url": "attachment://overwatch.webp"
+            }
+          },
+          {
+            "title": "VALORANT · CSUCI Red",
+            "color": 16729685,
+            "description": "<:game_valorant:@emoji:game_valorant> **Team Discord** · CSUCI Esports VALORANT",
+            "image": {
+              "url": "attachment://valorant.webp"
             }
           }
         ],
@@ -8405,18 +8487,28 @@
           "replied_user": false
         },
         "components": [],
-        "nonce": "9e163f6c2b6d197ef9",
+        "nonce": "a5ff2c1f4c802d2344",
         "enforce_nonce": true,
         "attachments": [
           {
             "id": 0,
-            "filename": "esports-servers.png",
-            "description": "Join our team servers"
+            "filename": "marvel-rivals.webp"
+          },
+          {
+            "id": 1,
+            "filename": "overwatch.webp"
+          },
+          {
+            "id": 2,
+            "filename": "valorant.webp"
           }
         ]
       },
-      "file": "graphics\\export\\channel-intros\\esports-servers.png",
-      "sha256": "4f1cd536506e778a141b1dc921b8f00844fa47792a3c362cfe8ca795345d9548",
+      "gallery": {
+        "graphics/source/game-screenshots/marvel-rivals.webp": "237637055752b20f8ff638d3d8048cca173cb25566961bba4afe19752b6a935b",
+        "graphics/source/game-screenshots/overwatch.webp": "84348e3e47a33e26164f244e4fbe5985edfa2c5f2c97104a9918166ef82eed9b",
+        "graphics/source/game-screenshots/valorant.webp": "12419fb59a32826b8c1afeed11a0c0e98e82b8abc72b651f53c1606aa599a761"
+      },
       "upload": "message"
     },
     {
@@ -9495,5 +9587,5 @@
       }
     }
   ],
-  "approval": "96f1d9e7edb6fec8a2284ca9c82ad240ce794eaf1ce265098766c85b0367bdbc"
+  "approval": "6c81f5585823da97d2978c2ae7d244d6860e687aba96d027dadf54f68abde294"
 }

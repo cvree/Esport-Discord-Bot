@@ -153,7 +153,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual({key for key, roles in PRIVATE.items() if "tabletop-games-club" in roles},
                          {"tabletop-collaboration"})
         self.assertEqual({key for key, roles in PRIVATE.items() if "esports-staff" in roles},
-                         {"esports-staff", "staff-announcements", "staff-voice", "archive", "archive-extra"})
+                         {"esports-staff", "staff-announcements", "staff-voice", "staff-moderation", "archive", "archive-extra"})
 
     def test_offline_plan_constrains_target_and_icon(self):
         plan = Planner(self.cfg, empty_snapshot()).build(live=False)
@@ -219,7 +219,8 @@ class StructureTests(unittest.TestCase):
             self.assertIn("[[esports-servers]]", info["description"])
             self.assertEqual(len(teams), 3)
             self.assertEqual(len({team["color"] for team in teams}), 3)
-            self.assertTrue(all(team["fields"][1]["name"].startswith("Substitutes") for team in teams))
+            self.assertTrue(all([f["name"] for f in team["fields"]] == ["Starting lineup", "Substitutes"]
+                                for team in teams))
             self.assertFalse(cards["team-information"][3])
             rosters["teams"]["overwatch"]["main"] = ["@everyone"]
             save_json(path, rosters)
@@ -388,13 +389,13 @@ class BuilderIntegrationTests(unittest.TestCase):
         overwatch["colors"]["primary_color"] = 0
         forum["available_tags"][0]["emoji_id"] = None
         meeting = channels["staff-meetings"]
-        meeting["parent_id"] = channels["Esports Staff"]["id"]
+        meeting["parent_id"] = channels["Staff Moderation"]["id"]
         self.state["messages"]["esports-servers"][0]["embeds"][0]["footer"]["text"] = "old"
         plan = Planner(self.cfg, self.state).build_presentation_update()
         self.assertEqual(len(plan["actions"]), 4)
         self.assertEqual(set(plan["actions"][0]["body"]), {"colors"})
         expected = next(a for a in plan["actions"] if a["label"] == "Update resource: Join our team servers")
-        self.assertEqual(expected["body"]["embeds"][0]["image"]["url"], "attachment://esports-servers.png")
+        self.assertEqual(expected["body"]["embeds"][1]["image"]["url"], "attachment://marvel-rivals.webp")
         original_request = server.request
         deferred = []
 
@@ -476,6 +477,57 @@ class BuilderIntegrationTests(unittest.TestCase):
             execute(refreshed, planner, server)
         self.assertFalse(Planner(self.cfg, self.state).build_channel_intros()["actions"])
 
+    def test_staff_structure_only_retires_named_channels_and_protects_archive_polls(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        rows = self.state["channels"]
+        names = {row["name"]: row for row in rows}
+        officers, archive = names["Officers and Staff"], names["Archive/Extra"]
+        old_staff = server.make({"type": 4, "name": "Esports Staff"}, position=80)
+        activities = server.make({"type": 4, "name": "Community Activities"}, position=81)
+        obsolete = [server.make({"type": 0, "name": name, "parent_id": activities["id"]}, position=82 + i)
+                    for i, name in enumerate(("bot-commands", "trivia"))]
+        rows.extend([old_staff, activities, *obsolete])
+        rows.remove(names["Staff Moderation"])
+        names["esports-staff"]["parent_id"] = old_staff["id"]
+        for key in ("moderation-alerts", "club-help-alerts"):
+            names[key]["parent_id"] = officers["id"]
+        for key in ("moderation-logs", "bot-management"):
+            names[key]["parent_id"] = archive["id"]
+        names["community-polls"]["permission_overwrites"] = []
+        self.state["retired"] = {row["name"]: {"messages": 0, "member_messages": 0, "latest": None}
+                                 for row in obsolete}
+        self.state["automod_count"] = 4
+        self.state["jockie_roles"] = []
+        plan = Planner(self.cfg, self.state).build_staff_structure()
+        deletes = {action["route"] for action in plan["actions"] if action["method"] == "DELETE"}
+        self.assertEqual(deletes, {f"/channels/{row['id']}" for row in [*obsolete, old_staff, activities]})
+        poll = next(action for action in plan["actions"] if "community-polls" in action["label"])
+        self.assertEqual(poll["route"], f"/channels/{names['community-polls']['id']}")
+        self.assertTrue(int(poll["body"]["permission_overwrites"][0]["deny"]) & P["view"])
+        self.assertFalse(any("/roles" in action["route"] for action in plan["actions"]))
+
+    def test_join_the_club_keeps_registration_first_and_review_hides_invites(self):
+        server = FakeDiscord(self.state)
+        self.run_once(server)
+        invites = {"overrivals": "https://example.invalid/overrivals",
+                   "valorant": "https://example.invalid/valorant"}
+        self.cfg["team_invites"] = invites
+        planner = Planner(self.cfg, self.state)
+        plan = planner.build_join_the_club()
+        action, = plan["actions"]
+        self.assertNotIn("example.invalid", json.dumps(plan))
+        self.assertEqual(action["method"], "PATCH")
+        self.assertEqual(action["body"]["attachments"][0]["filename"], "join-the-club.gif")
+        embed = action["body"]["embeds"][0]
+        self.assertTrue(all(team in embed["description"] for team in ("Overwatch", "Marvel Rivals", "VALORANT")))
+        with patch("src.builder.log"), patch("builtins.print"):
+            execute(plan, planner, server)
+        rows = self.state["messages"]["join-the-club"][0]["components"]
+        self.assertEqual(rows[0]["components"][0]["label"], "Join in CI Sync")
+        self.assertEqual([button["url"] for button in rows[1]["components"]], list(invites.values()))
+        self.assertFalse(Planner(self.cfg, self.state).build_join_the_club()["actions"])
+
     def test_competitive_roster_dry_run_keeps_display_names_private(self):
         server = FakeDiscord(self.state)
         self.run_once(server)
@@ -491,7 +543,7 @@ class BuilderIntegrationTests(unittest.TestCase):
         with patch("src.builder.log"), patch("builtins.print"):
             execute(plan, planner, server)
         cards = self.state["messages"]["team-information"][0]["embeds"]
-        self.assertEqual(len(cards), 5)
+        self.assertEqual(len(cards), 4)
         self.assertEqual(cards[1]["fields"][0]["value"], "• Synthetic Starter")
         self.assertIn("image", cards[-1])
         self.assertFalse(Planner(self.cfg, self.state).build_competitive_rosters()["actions"])
@@ -525,7 +577,7 @@ class BuilderIntegrationTests(unittest.TestCase):
             self.assertEqual([button["url"] for row in buttons for button in row["components"]],
                              [self.cfg["team_invites"][name] for name in names])
         self.assertEqual([len(row["components"]) for row in self.state["messages"]["resources"][0]["components"]],
-                         [4, 2])
+                         [2, 4])
         self.assertFalse(Planner(self.cfg, self.state).build_channel_copy()["actions"])
 
     def test_visual_polish_keeps_existing_picker_and_event_role_permissions(self):

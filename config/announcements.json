@@ -50,7 +50,7 @@
   {
     "title": "Trivia",
     "art": "game-nights",
-    "destination": "trivia",
+    "destination": "media-and-memes",
     "copy": "Trivia prompt: [question]. Post guesses until [time]. The answer and source will be posted in a follow-up."
   },
   {
